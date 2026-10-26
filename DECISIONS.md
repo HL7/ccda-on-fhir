@@ -462,9 +462,11 @@ targetReference, matching FCD's closed slices. New extension: `author-time` on
 *D-doc-3/D-doc-6 addendum (Jay, 2026-10-26) — single source of creation provenance:*
 The Composition (header + section tree) is the sole source of document-creation
 provenance and of per-resource attribution (via the §4.4.1 conduction resolution of
-D-doc-6). The transform Provenance therefore carries **only transform-act agents** —
-the transform software (assembler/transformer) and the transmitting system/responsible
-organization. The document author is REMOVED from the Provenance agent list: the
+D-doc-6). The transform Provenance therefore carries **a single agent: the transformer**
+(the transform software). Author is removed (creation is the Composition's story);
+transmitter and assembler are removed as well — transmission belongs to the exchange
+layer (DocumentReference/transport), and assembly of the document is part of the
+creation record, not the transform act. The
 earlier "attribution floor" role is unnecessary because the shred (FCD convert
 operation) carries the Composition into the derived-resource set, so the conduction
 tree survives at every grain. Rule of thumb: one Provenance per act the Composition
