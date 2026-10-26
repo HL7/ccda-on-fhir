@@ -458,3 +458,15 @@ targetReference, matching FCD's closed slices. New extension: `author-time` on
   extensions (D-hdr-4); (b) author-time adoption (D-hdr-4); (c) the convert operation's
   reconciliation guidance should address provenance propagation and the §4.4.1 resolution
   matrix, with this IG's pattern as a worked example.
+
+*D-doc-3/D-doc-6 addendum (Jay, 2026-10-26) — single source of creation provenance:*
+The Composition (header + section tree) is the sole source of document-creation
+provenance and of per-resource attribution (via the §4.4.1 conduction resolution of
+D-doc-6). The transform Provenance therefore carries **only transform-act agents** —
+the transform software (assembler/transformer) and the transmitting system/responsible
+organization. The document author is REMOVED from the Provenance agent list: the
+earlier "attribution floor" role is unnecessary because the shred (FCD convert
+operation) carries the Composition into the derived-resource set, so the conduction
+tree survives at every grain. Rule of thumb: one Provenance per act the Composition
+cannot describe (transform; optionally the receiver's shred) — creation is the
+Composition's own story. (Reference figure: the Agents line drops doc.author.)
