@@ -472,3 +472,11 @@ operation) carries the Composition into the derived-resource set, so the conduct
 tree survives at every grain. Rule of thumb: one Provenance per act the Composition
 cannot describe (transform; optionally the receiver's shred) — creation is the
 Composition's own story. (Reference figure: the Agents line drops doc.author.)
+
+*Provenance vocabulary (2026-10-26):* `Provenance.activity` = `transform` from
+`http://terminology.hl7.org/CodeSystem/iso-21089-lifecycle` ("change the form, language
+or code system used to represent record entry content") — admitted by the extensible
+binding, whose bound value set has no covering concept; no local code needed. The single
+agent: `who` = the transform software; `type` = participant-type `assembler` (nearest
+concept: device operating on algorithms to generate a new artifact) — REVIEW: `performer`
+is the generic alternative if assembler is judged misleading.
