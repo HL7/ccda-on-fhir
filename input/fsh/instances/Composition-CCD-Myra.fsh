@@ -2,10 +2,9 @@ Instance: Composition-CCD-Myra
 InstanceOf: ContinuityOfCareDocument
 Title: "CCD Composition Example (Myra Jones)"
 Usage: #example
-Description: "Composition mapped from the Myra Jones (v8) CCD header, demonstrating the C-CDA header -> FHIR Composition maps and seeding the complete document example. Header elements absent from v8 (setId/versionNumber, legalAuthenticator, dataEnterer, informant) are noted in the decision log as v8-amendment candidates. Section entries reference the shared standalone map-example instances."
-* identifier
-  * system = "urn:ietf:rfc:3986"
-  * value = "urn:uuid:973c7e16-05dd-484f-a780-e80904fd8ff0"
+Description: "Composition mapped from the Myra Jones (v8) CCD header, demonstrating the C-CDA header -> FHIR Composition maps and seeding the complete document example. Composition.identifier is intentionally absent (no setId in v8; the document id maps to Bundle.identifier only). Header elements absent from v8 (setId/versionNumber, legalAuthenticator, dataEnterer, informant) are noted in the decision log as v8-amendment candidates. Section entries reference the shared standalone map-example instances."
+// No Composition.identifier: Myra v8 has no setId, and the document id goes to
+// Bundle.identifier only (D-hdr identifier addendum) - never substituted here.
 * status = #final
 * type = $loinc#34133-9 "Summary of episode note"
 * subject = Reference(FHIR-Output-Patient)

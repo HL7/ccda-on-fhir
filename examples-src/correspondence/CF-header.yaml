@@ -6,7 +6,7 @@ resources:
   - Composition-CCD-Myra
 rows:
   - cda: id/@root
-    fhir: Composition-CCD-Myra.identifier.value
+    fhir: Bundle-CCD-Myra.identifier.value
     transform: uuid-to-urn
     scope: header
   - cda: code/@code
