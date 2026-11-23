@@ -584,3 +584,18 @@ both cases live there.
   Myra has an authoring device (header author 2) and two Product Instances on the colonoscopy
   procedure (lines 1470, 1584) but no UDI Organizer — a Device instance with patient +
   type + carrierHRF is enough for a product-instance example.
+
+### D-hdr-6 — ServiceEvent performer: PerformerExtension deprecated — **approved (Jay, 2026-11-23)**
+
+FCD's extension set covers header participations only; `Composition.event` exists in base
+FHIR but has no performer structure, so CDA documentationOf/serviceEvent/performer was
+unaddressed. Decision: represent serviceEvent performers natively as
+**`Composition.event.detail` -> PractitionerRole** (code = functionCode, period = performer
+time, practitioner = the person; D-hdr-3 pattern, contained Location as applicable). The
+STU1-era **PerformerExtension is deprecated**: status = retired, description rewritten with
+the replacement guidance; retained only so the canonical resolves for STU1-era instances.
+USRealmHeader drops the extension slice and marks `event` MS with the guidance short.
+CF-header gains the performer row. Follow-ups: Procedure-Note-Example still instantiates
+the extension (convert to event.detail when examples are reworked); FCD tracker item (d):
+serviceEvent performer unaddressed upstream — propose event-level performer guidance with
+the PractitionerRole pattern as the worked example.

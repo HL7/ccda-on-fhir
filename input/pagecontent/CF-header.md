@@ -19,6 +19,7 @@ This page provides mappings from the C-CDA `ClinicalDocument` header to FHIR doc
 |/legalAuthenticator|.attester (mode=legal)||
 |/authenticator|.attester (mode=professional)||
 |/documentationOf/serviceEvent|.event (code, period)||
+|/documentationOf/serviceEvent/performer|.event.detail -> [PractitionerRole](CF-participations.html)|functionCode -> PractitionerRole.code; time -> PractitionerRole.period. The STU1-era PerformerExtension is deprecated.|
 |/componentOf/encompassingEncounter|.encounter → **Encounter**|See [Encounters](CF-encounters.html)|
 |/relatedDocument|.relatesTo||
 |/component/structuredBody/section|.section (code, title, text, entry references)|Section content: see the per-domain pages|

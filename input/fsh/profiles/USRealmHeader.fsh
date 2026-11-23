@@ -18,9 +18,11 @@ Description: "This profile defines constraints that represent common administrat
 // Participation extensions (data-enterer, informant, information-recipient, participant,
 // consent, basedOn) are inherited from FHIR Clinical Documents and not re-asserted here:
 // this profile provides conceptual space; deriving profiles may flag them MS.
-* extension contains PerformerExtension named performer_extension 0..* MS
-* extension[performer_extension] ^label = "performer"
-  * ^short = "performer"
+// documentationOf/serviceEvent maps to Composition.event; serviceEvent performers map to
+// event.detail references to PractitionerRole (code = functionCode, period = time, per the
+// participations page). PerformerExtension is deprecated (see its definition).
+* event MS
+  * ^short = "serviceEvent; performers via event.detail -> PractitionerRole"
 // Composition.identifier carries ClinicalDocument.setId (when present); the document id
 // maps to Bundle.identifier. R4 Composition.identifier is 0..1, so both cannot be carried.
 * identifier MS
