@@ -6,13 +6,14 @@ This page provides mappings from the C-CDA `ClinicalDocument` header to FHIR doc
 
 |C-CDA¹<br>[US Realm Header](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-USRealmHeader.html)|FHIR<br>[Composition (US Realm Header profile)](StructureDefinition-US-Realm-Header.html)|Transform Steps|
 |:----|:----|:----|
-|/id|Bundle.identifier &<br/>.identifier|[CDA id ↔ FHIR identifier](mappingGuidance.html#cda-id--fhir-identifier)|
+|/id|Bundle.identifier|Version-specific instance id: a new Bundle.identifier per document version. Never placed in Composition.identifier. [CDA id ↔ FHIR identifier](mappingGuidance.html#cda-id--fhir-identifier)|
 |/code|.type|[CDA coding ↔ FHIR CodeableConcept](mappingGuidance.html#cda-coding--fhir-codeableconcept)|
 |/title|.title||
 |/effectiveTime|.date|[CDA ↔ FHIR Time/Dates](mappingGuidance.html#cda--fhir-timedates)|
 |/confidentialityCode|.confidentiality||
 |/languageCode|.language||
-|/setId & /versionNumber|.identifier + version extension|Cross-version `Composition.version` extension (see profile)|
+|/setId|.identifier|Version-stable series id, constant across replacements. When setId is absent (common), leave Composition.identifier **absent** — do not substitute the document id (it is version-specific and would break series identity across revisions).|
+|/versionNumber|version extension|Cross-version `Composition.version` extension (see profile); omit when versionNumber is absent.|
 |/recordTarget|subject → **Patient**|See [Patient](CF-patient.html)|
 |/author|.author + **Provenance**|See [Participation](CF-participations.html)|
 |/custodian|.custodian → **Organization**||
@@ -21,7 +22,7 @@ This page provides mappings from the C-CDA `ClinicalDocument` header to FHIR doc
 |/documentationOf/serviceEvent|.event (code, period)||
 |/documentationOf/serviceEvent/performer|.event.detail -> [PractitionerRole](CF-participations.html)|functionCode -> PractitionerRole.code; time -> PractitionerRole.period. The STU1-era PerformerExtension is deprecated.|
 |/componentOf/encompassingEncounter|.encounter → **Encounter**|See [Encounters](CF-encounters.html)|
-|/relatedDocument|.relatesTo||
+|/relatedDocument|.relatesTo|`relatesTo.code` from @typeCode (RPLC → replaces, APND → appends); `targetIdentifier` = the parent document id (or setId when that is the identifier given). Version relations live here, whether or not setId/versionNumber are populated.|
 |/component/structuredBody/section|.section (code, title, text, entry references)|Section content: see the per-domain pages|
 
 1\. In a FHIR document Bundle, the Composition is the first entry and all referenced resources must be contained in the Bundle (see the document profiles).
