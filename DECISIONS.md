@@ -599,3 +599,15 @@ CF-header gains the performer row. Follow-ups: Procedure-Note-Example still inst
 the extension (convert to event.detail when examples are reworked); FCD tracker item (d):
 serviceEvent performer unaddressed upstream — propose event-level performer guidance with
 the PractitionerRole pattern as the worked example.
+
+*D-hdr addendum (Jay, 2026-11-23) — identifiers, absent-setId instruction:* the two
+identifier regimes align exactly: ClinicalDocument.id (unique per instance) ->
+**Bundle.identifier** (FCD: new per version); setId (stable across replacements) ->
+**Composition.identifier** (FCD: stable across versions); lineage ->
+relatesTo(replaces).targetIdentifier. When **setId is absent** (the common case):
+Composition.identifier is left ABSENT — the document id is never substituted (it is
+version-specific and would break the series identity when a revision or a late-appearing
+setId arrives). Identity rides Bundle.identifier; lineage is still expressible: with
+relatedDocument present, relatesTo(replaces).targetIdentifier carries the parent's
+ClinicalDocument.id (FCD's slice admits "some other identifier of a non-FHIR document").
+versionNumber -> the inherited R5-Composition-version extension when present.
