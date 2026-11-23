@@ -7,7 +7,7 @@ Description: "Supporting example instance (Observation Vitals) referenced by the
   * lastUpdated = "2020-08-12T21:30:21.122+00:00"
   * source = "#csn482LCsnDWyxbW"
 * status = #final
-* category = $observation-category#vital-signs "Vital Signs"
+* category[VSCat] = $observation-category#vital-signs "Vital Signs"
   * text = "Vital Signs"
 * code = $loinc#8310-5 "Body temperature"
   * text = "temperature"
