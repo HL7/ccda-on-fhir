@@ -4,6 +4,7 @@ selector:
   exclude: [component]
 resources:
   - Composition-CCD-Myra
+  - Bundle-CCD-Myra
 rows:
   - cda: id/@root
     fhir: Bundle-CCD-Myra.identifier.value
