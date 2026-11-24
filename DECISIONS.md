@@ -611,3 +611,10 @@ setId arrives). Identity rides Bundle.identifier; lineage is still expressible: 
 relatedDocument present, relatesTo(replaces).targetIdentifier carries the parent's
 ClinicalDocument.id (FCD's slice admits "some other identifier of a non-FHIR document").
 versionNumber -> the inherited R5-Composition-version extension when present.
+
+*Provenance agent — ballot question (Jay, 2026-11-24):* `Provenance.agent.who` for the
+transform Provenance is posed to the ballot rather than fixed: identify the **transforming
+system** (Device/software), its **responsible Organization**, or **both** (e.g., who =
+Device with onBehalfOf = Organization). The profile and the ccda-transform operation
+description carry the question; agent.type (assembler vs performer REVIEW) remains a
+separate open item.

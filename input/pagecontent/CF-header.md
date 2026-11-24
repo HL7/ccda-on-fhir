@@ -29,6 +29,6 @@ This page provides mappings from the C-CDA `ClinicalDocument` header to FHIR doc
 
 ### Example
 
-The example below is generated from the canonical Myra Jones CCD header and the published Composition example (Continuity of Care Document profile), verified on every build. The structuredBody is elided — its entries are shown on the per-domain pages, and the Composition's sections reference the same shared instances. Header elements absent from the Myra source (setId/versionNumber, legalAuthenticator, dataEnterer, informant, relatedDocument) are not yet demonstrated; see the decision log.
+The example below is generated from the canonical Myra Jones CCD header and the published Composition example (Continuity of Care Document profile), verified on every build. On both sides the body is elided to keep this a header example: the CDA structuredBody, the Composition’s sections, and the Bundle’s entries are omitted from the rendering (the underlying instances are complete and conformant); section content is shown on the per-domain pages. Header elements absent from the Myra source (setId/versionNumber, legalAuthenticator, dataEnterer, informant, relatedDocument) are not yet demonstrated; see the decision log.
 
 {% include examples/CF-header-example.xhtml %}
