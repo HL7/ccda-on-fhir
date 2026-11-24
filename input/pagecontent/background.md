@@ -1,14 +1,14 @@
 [Consolidated Clinical Document Architecture (C-CDA)](https://hl7.org/cda/us/ccda/) and [Fast Healthcare Interoperability Resources (FHIR) US Core](http://hl7.org/fhir/us/core/STU6.1/) are two of the most common standards for exchanging clinical data in the United States. But things are changing:
 
-* As FHIR adoption grows, we need an agreed way to construct FHIR documents.
-* As CMS and ONC guidance change, we face a situation where there is a great deal of existing information and capability in CDA, and a great need to consume that information with APIs. 
+* As FHIR adoption grows, we need an agreed way to construct FHIR documents. This is addressed by the [FHIR Clinical Documents](https://hl7.org/fhir/uv/fhir-clinical-document/STU1.1/en/) specification
+* As CMS and ONC guidance change, we face a situation where there is a great deal of existing information and capability in CDA, and a need to consume that information with APIs. 
 * There are also use cases for moving information from FHIR to CDA, primarily in the public health domain.
 
-This IG combines two related workstreams. The first is a specification for FHIR profiles to support transmission of a FHIR document bundle containing data conforming to the C-CDA information model. This effort is supported by the document profiles, which conform to the UV FHIR Clinical Document specification. The second is guidance on translating between XML C-CDA documents and FHIR documents. The two efforts share a common set of examples.
+This IG combines two related workstreams. The first stream is guidance on translating between XML C-CDA documents and FHIR documents, primarily from C-CDA to FHIR.  The second is a specification for FHIR profiles to support transmission of a FHIR document bundle containing data conforming to the C-CDA information model. This effort is supported at a minimal level with document profiles specifying codes. Document content is not modeled here. USCDI defines the clinical scope, and US Core and C-CDA specifications provide guidance on how to support that information in the respective guides.
 
-Note that C-CDA is a very large specification, so this guidance does not attempt to address every template. Instead, it focuses on the data elements specified in USCDI. This version supports USCDI-3, which is supported by FHIR US Core R6.1 and C-CDA 2.1 & Companion Guide 4.1. The 2.1 publication does not provide a USCDI index, so we use the index to USCDI-4 provided in C-CDA 3.0. We expect to advance these maps to keep up with USCDI in the future. The element-level index is on the [USCDI Scope and Coverage](uscdi.html) page.
+C-CDA is a very large specification, and both CDA and FHIR are extensible. We define a feasible scope by using [USCDI](https://isp.healthit.gov/united-states-core-data-interoperability-uscdi). This version supports USCDI-3, which is supported by FHIR US Core R6.1 and C-CDA 2.1 & Companion Guide 4.1. The 2.1 publication does not provide a USCDI index, so we use the index to USCDI-4 provided in C-CDA 3.0. We expect to advance these maps to keep up with USCDI in the future. 
 
-In addition to these (primarily) entry level USCDI elements, both the profiles and the maps also address the document headers.
+In addition to these (primarily) entry level USCDI elements, the maps also address the document headers.
 
 FHIR-to-C-CDA element and terminology maps are notated "FHIR->C-CDA"; C-CDA-to-FHIR as  "C-CDA->FHIR". 
 
@@ -16,7 +16,7 @@ By establishing the HL7 mapping transformation guidance, the project provides cl
 
 ### Transformation Challenges and Limitations 
 
-Some implementers may be interested in extracting FHIR resources from CDA documents without actually creating a document. This should not present any problems, as long as the implementer correctly reproduces the resource context. Entries in CDA documents inherit context from their sections and documents, as explained [here](https://build.fhir.org/ig/HL7/CDA-ccda/generalguidance.html#context-conduction), but FHIR resources are independent: they must explicitly assert context in order for it to propagate.
+Some implementers may be interested in extracting FHIR resources from CDA documents without actually creating a document. This should not present any problems, as long as the implementer correctly reproduces the resource context. Entries in CDA documents inherit context from their sections and documents, as explained [here](https://build.fhir.org/ig/HL7/CDA-ccda/generalguidance.html#context-conduction), but FHIR resources are independent: they must explicitly assert context in order for it to propagate. Note that this means that independent FHIR resources will require processing by a tool that can apply context conduction rules to provide each resource with its full and accurate context. That task is identified but not performed in [FHIR Clinical Documents](https://hl7.org/fhir/uv/fhir-clinical-document/STU1.1/en/OperationDefinition-convert-to-transaction-bundle.html).
 
 There has been more interest in mapping from C-CDA to FHIR: there are more of these maps, and they are more mature, having been tested by multiple implementer stakeholders. The FHIR-to-C-CDA direction covers the PAMPI domains (Problem, Allergy, Medication, Procedure, Immunization), but with less maturity.
 

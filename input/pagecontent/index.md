@@ -4,14 +4,14 @@
 
 Consolidated CDA (C-CDA) is one of the most widely implemented implementation guides for CDA and covers a significant scope of clinical care. Its target of the 'common/essential' elements of healthcare is closely aligned with FHIR's focus on the '80%'. There is significant interest in industry and government in the ability to interoperate between CDA and FHIR and C-CDA is a logical starting point. Implementers and regulators have both expressed an interest in the ability to map between FHIR and C-CDA.
 
-This Implementation Guide (IG) contains mapping guidance for creating FHIR resources from C-CDA documents. 
+This Implementation Guide (IG) contains mapping guidance for creating FHIR documents from C-CDA documents, as well as limited guidance for generating CDA documents from FHIR documents. 
 
 ### Clinical Document Profiles
 
-Prior versions of this IG included a series of FHIR profiles on the Composition resource to represent the various document types in C-CDA. This content has not been updated, and some of the guidance is now outdated. However, for implementers wishing to access these profiles, they are available in an older version of this IG: [C-CDA on FHIR STU 1.1](https://hl7.org/fhir/us/ccda/STU1.1/).
+Prior versions of this IG included a series of FHIR profiles on the Composition resource to represent the various document types in C-CDA. This content has not been updated, and some of the guidance is now outdated.  However, for implementers wishing to access these profiles, they are available in an older version of this IG: [C-CDA on FHIR STU 1.1](https://hl7.org/fhir/us/ccda/STU1.1/).
 
-Additionally, the [FHIR Clinical Documents](https://hl7.org/fhir/uv/fhir-clinical-document/) is an updated profile demonstrating how to transfer clinical documents (the 'CD' of CDA) using FHIR Document Bundles and Composition Resources. Should this C-CDA-on-FHIR IG resurrect document profiles, they will build upon this already-completed work.
-
+[FHIR Clinical Documents](https://hl7.org/fhir/uv/fhir-clinical-document/) is an IG demonstrating how to transfer clinical documents (the 'CD' of CDA) using FHIR Document Bundles and Composition Resources. The Composition profile that remains necessary in this IG is the one that augments the FHIR Clinical Document Composition profile with 
+elements from US Realm Header.
 
 ### Authors (C-CDA ↔ FHIR Mapping)
 

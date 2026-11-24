@@ -4,18 +4,20 @@
 
 ### FHIR Documents
 
-C-CDA on FHIR relies on the FHIR Documents paradigm. Implementers need to be aware of and follow all the rules required for FHIR Documents. Please refer to that section of the core FHIR spec.
+C-CDA on FHIR relies on the [FHIR Documents]((http://hl7.org/fhir/documents.html)) paradigm. Implementers need to be aware of and follow all the rules required for FHIR Documents.
 
-[http://hl7.org/fhir/documents.html](http://hl7.org/fhir/documents.html)
+It also follows the [FHIR Clinical Documents](https://hl7.org/fhir/uv/fhir-clinical-document/STU1.1/en/index.html) specification. 
 
 ### Actors
 
 The following actors are part of the US Core IG:
 
-* Document Source: An application that exposes a clinical document to a consumer. This actor may also be the creator of the document, but could also me an intermediary. This can be thought of as the server in a client/server interaction. 
+* Document Source: An application that exposes a clinical document to a consumer. This actor may be the creator of the document, but could also me an intermediary. This can be thought of as the server in a client/server interaction. 
 * Document Consumer: An application that consumes a clinical document. This can be thought of as the client in a client/server interaction. 
 
 The C-CDA on FHIR specification does not define additional rules for sending/receiving documents beyond what is already defined in the FHIR core spec and US Core, though it is recommended that implementers consider using the US Core DocumentReference profile as a way to index any kind of document, including those compliant with C-CDA on FHIR. 
+
+Document Transformer: A new role is that of the entity that takes a document in one paradigm and provides an equivalent document in the other paradigm. 
 
 ### Profiles and Extensions
 

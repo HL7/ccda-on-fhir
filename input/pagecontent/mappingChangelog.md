@@ -1,7 +1,10 @@
 ### 2.1.0 (Current work in progress)
+- Convert FHIR specifications to FSH
+- Consolidate examples from two lineages
 - Replace Header profile with one that inherits from FHIR Clinical Documents
 - Add entry maps to address USCDI requirements as outlined on USCID page
-- Add Bundle profile to frame expectations around boundaries
+- Add Bundle profile and translation operation to frame expectations around boundaries
+- Add balance of USCDI 3 elements and header elements to maps
 
 
 ### 2.0.0 (Current Publication)
