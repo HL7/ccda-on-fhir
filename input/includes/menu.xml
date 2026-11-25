@@ -13,6 +13,7 @@
     <ul class="dropdown-menu">
       <li><a href="the_specification.html">Document Guidance &amp; Profiles</a></li>
       <li><a href="myra-jones.html">Complete Example (Myra Jones)</a></li>
+      <li><a href="OperationDefinition-ccda-transform.html">Transform Operation</a></li>
     </ul>
   </li>
   <li class="dropdown">
@@ -50,10 +51,14 @@
   <li>
     <a href="conceptMaps.html">Terminology Maps</a>
   </li>
-  <li>
-    <a href="mappingChangelog.html">Change Log</a>
-  </li>
-  <li>
-    <a href="mappingIssues.html">Known Issues</a>
+  <li class="dropdown">
+    <a data-toggle="dropdown" class="dropdown-toggle">Resources<b class="caret">
+      </b>
+    </a>
+    <ul class="dropdown-menu">
+      <li><a href="mappingChangelog.html">Change Log</a></li>
+      <li><a href="mappingIssues.html">Known Issues</a></li>
+      <li><a href="artifacts.html">Artifacts</a></li>
+    </ul>
   </li>
 </ul>
