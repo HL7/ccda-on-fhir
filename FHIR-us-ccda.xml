@@ -200,6 +200,7 @@
 <artifact deprecated="true" id="StructureDefinition/Transfer-Summary" key="StructureDefinition-Transfer-Summary" name="Transfer Summary"/>
 <artifact deprecated="true" id="Composition/Transfer-Summary-Example" key="Composition-Transfer-Summary-Example" name="Transfer Summary Example"/>
 <artifact deprecated="true" id="ValueSet/2.16.840.1.113883.1.11.20.2.4" key="ValueSet-2.16.840.1.113883.1.11.20.2.4" name="TransferDocumentType"/>
+<artifact id="OperationDefinition/ccda-transform" key="OperationDefinition-ccda-transform" name="Transform C-CDA Document"/>
 <artifact deprecated="true" id="StructureDefinition/US-Realm-Header" key="StructureDefinition-US-Realm-Header" name="US Realm Header"/>
 <artifact deprecated="true" key="ValueSet" name="ValueSet"/>
 <artifact deprecated="true" id="StructureDefinition/VersionNumber" key="StructureDefinition-VersionNumber" name="Version Number"/>
