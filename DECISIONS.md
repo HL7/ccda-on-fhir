@@ -625,4 +625,7 @@ populated where a custodial organization is known). CDA-sourced documents are un
 CDA requires custodian, so transform output always carries one. This clears the
 profile-level blocker noted in the earlier addendum (item 4) for future patient-authored
 documents, whose header path (patient author, personal attester, optional custodian) is
-now unobstructed in this profile.
+now unobstructed in this profile. Same session: the `language 1..` assertion is also
+removed (back to base 0..1) — C-CDA's US Realm Header requires languageCode, so
+CDA-sourced output still always carries Composition.language; the profile simply no
+longer demands what the source guarantees.
