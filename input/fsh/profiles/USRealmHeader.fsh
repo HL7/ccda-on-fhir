@@ -4,13 +4,6 @@ Id: US-Realm-Header
 Title: "US Realm Header"
 Description: "This profile defines constraints that represent common administrative and demographic concepts for US Realm clinical documents produced by a C-CDA to FHIR transform. It derives from the FHIR Clinical Document Composition profile and asserts only the US Realm delta. Further specification, such as type, is provided in document profiles that conform to this profile."
 * ^status = #active
-* ^contact.name = "Rick Geimer"
-* ^contact.telecom[0].system = #phone
-* ^contact.telecom[=].value = "206-592-2443"
-* ^contact.telecom[=].use = #work
-* ^contact.telecom[+].system = #email
-* ^contact.telecom[=].value = "rick.geimer@lantanagroup.com"
-* ^contact.telecom[=].use = #work
 * ^jurisdiction = urn:iso:std:iso:3166#US
 * ^abstract = true
 * language 1.. MS
@@ -48,7 +41,7 @@ Description: "This profile defines constraints that represent common administrat
   * mode MS
   * party 1.. MS
   * party only Reference($us-core-patient or RelatedPerson)
-* custodian 1.. MS
+* custodian MS
 * custodian only Reference($us-core-organization)
   * ^label = "custodian"
   * ^short = "custodian"
