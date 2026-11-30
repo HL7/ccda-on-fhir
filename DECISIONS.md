@@ -629,3 +629,14 @@ now unobstructed in this profile. Same session: the `language 1..` assertion is 
 removed (back to base 0..1) — C-CDA's US Realm Header requires languageCode, so
 CDA-sourced output still always carries Composition.language; the profile simply no
 longer demands what the source guarantees.
+
+*D-doc-4 / D-hdr amendment — minimal header profile (Jay, 2026-11-30):* USRealmHeader is
+reduced to the three assertions FCD cannot express: (1) `event` MS with the
+serviceEvent-performer guidance (D-hdr-6); (2) the `author-time` extension on
+Composition.author (D-hdr-4); (3) the `personal_attester` slice (patient/related-person
+attestation). Removed: the US Core reference retargets (subject, encounter, author,
+attester parties, custodian), the language/custodian/identifier cardinalities and MS
+flags, and the attester party constraints — uniformly on the principle that the profile
+does not demand what the C-CDA source guarantees, and sets expectations rather than realm
+law (bucket-C ruling 3, generalized). D-doc-4's "US actor retargets" clause is superseded
+accordingly; US Core actor expectations live in the mapping pages.
