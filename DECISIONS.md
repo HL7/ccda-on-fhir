@@ -618,3 +618,11 @@ system** (Device/software), its **responsible Organization**, or **both** (e.g.,
 Device with onBehalfOf = Organization). The profile and the ccda-transform operation
 description carry the question; agent.type (assembler vs performer REVIEW) remains a
 separate open item.
+
+*D-hdr addendum amendment (Jay, 2026-11-30):* the `custodian 1..1` assertion is removed
+from USRealmHeader (Jay's edit), restoring FCD's deliberate 0..1 (custodian SHOULD be
+populated where a custodial organization is known). CDA-sourced documents are unaffected —
+CDA requires custodian, so transform output always carries one. This clears the
+profile-level blocker noted in the earlier addendum (item 4) for future patient-authored
+documents, whose header path (patient author, personal attester, optional custodian) is
+now unobstructed in this profile.
