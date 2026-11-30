@@ -13,14 +13,7 @@ A History and Physical Examination is required upon hospital admission as well a
 * ^meta.versionId = "9"
 * ^meta.lastUpdated = "2020-08-19T06:52:52.893+00:00"
 * ^meta.source = "#NprCJyaq05GzNeOJ"
-* ^publisher = "Lantana Consulting Group"
-* ^contact.name = "Sarah Gaunt"
-* ^contact.telecom[0].system = #phone
-* ^contact.telecom[=].value = "+6 141-029-2506"
-* ^contact.telecom[=].use = #work
-* ^contact.telecom[+].system = #email
-* ^contact.telecom[=].value = "sarah.gaunt@lantanagroup.com"
-* ^contact.telecom[=].use = #work
+* ^publisher = "HL7 Cross-Group Projects Working Group"
 * ^jurisdiction = urn:iso:std:iso:3166#US
 * ^abstract = false
 * type from $2.16.840.1.113883.1.11.20.22 (required)

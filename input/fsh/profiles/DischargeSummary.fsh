@@ -20,18 +20,7 @@ The best practice for a Discharge Summary is to include the discharge dispositio
 * ^meta.versionId = "9"
 * ^meta.lastUpdated = "2020-08-19T06:52:14.037+00:00"
 * ^meta.source = "#tpHisPoQwM38OhgE"
-* ^publisher = "Lantana Consulting Group"
-* ^contact[0].name = "Sarah Gaunt"
-* ^contact[=].telecom[0].system = #phone
-* ^contact[=].telecom[=].value = "+6 141-029-2506"
-* ^contact[=].telecom[=].use = #work
-* ^contact[=].telecom[+].system = #email
-* ^contact[=].telecom[=].value = "sarah.gaunt@lantanagroup.com"
-* ^contact[=].telecom[=].use = #work
-* ^contact[+].name = "Rick Geimer"
-* ^contact[=].telecom.system = #email
-* ^contact[=].telecom.value = "rick.geimer@lantanagroup.com"
-* ^contact[=].telecom.use = #work
+* ^publisher = "HL7 Cross-Group Projects Working Group"
 * ^jurisdiction = urn:iso:std:iso:3166#US
 * ^abstract = false
 * type MS

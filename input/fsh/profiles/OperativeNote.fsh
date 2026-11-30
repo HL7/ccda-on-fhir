@@ -8,14 +8,7 @@ The Operative Note is created immediately following a surgical or other high-ris
 * ^meta.versionId = "8"
 * ^meta.lastUpdated = "2020-08-19T06:53:59.107+00:00"
 * ^meta.source = "#d3bmkvD1SJvgcAtp"
-* ^publisher = "Lantana Consulting Group"
-* ^contact.name = "Sarah Gaunt"
-* ^contact.telecom[0].system = #phone
-* ^contact.telecom[=].value = "+6 141-029-2506"
-* ^contact.telecom[=].use = #work
-* ^contact.telecom[+].system = #email
-* ^contact.telecom[=].value = "sarah.gaunt@lantanagroup.com"
-* ^contact.telecom[=].use = #work
+* ^publisher = "HL7 Cross-Group Projects Working Group"
 * ^jurisdiction = urn:iso:std:iso:3166#US
 * ^abstract = false
 * type MS

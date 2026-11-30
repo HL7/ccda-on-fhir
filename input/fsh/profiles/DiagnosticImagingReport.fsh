@@ -6,14 +6,7 @@ Description: "A Diagnostic Imaging Report (DIR) is a document that contains a co
 * ^meta.versionId = "7"
 * ^meta.lastUpdated = "2020-08-19T06:51:30.422+00:00"
 * ^meta.source = "#KLkt9mqJ1KVD1c7X"
-* ^publisher = "Lantana Consulting Group"
-* ^contact.name = "Sarah Gaunt"
-* ^contact.telecom[0].system = #phone
-* ^contact.telecom[=].value = "+6 141-029-2506"
-* ^contact.telecom[=].use = #work
-* ^contact.telecom[+].system = #email
-* ^contact.telecom[=].value = "sarah.gaunt@lantanagroup.com"
-* ^contact.telecom[=].use = #work
+* ^publisher = "HL7 Cross-Group Projects Working Group"
 * ^jurisdiction = urn:iso:std:iso:3166#US
 * ^abstract = false
 * type MS

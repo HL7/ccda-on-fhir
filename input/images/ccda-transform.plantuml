@@ -1,0 +1,43 @@
+@startuml
+title C-CDA -> FHIR transform: delivery package ($ccda-transform return)
+
+skinparam shadowing false
+skinparam rectangle {
+  BackgroundColor White
+  BorderColor Black
+}
+skinparam package {
+  BackgroundColor WhiteSmoke
+  BorderColor Black
+}
+
+rectangle "Source CDA document\n(ClinicalDocument.id)" as CDA #Moccasin
+
+package "Delivery Bundle  (Bundle.type = transaction | collection)" as DB {
+
+  rectangle "FDocRef : DocumentReference (FHIR)\n--\nrelatesTo(transforms)\ncontext.related\ncontent.attachment.url" as FD
+
+  package "FHIR Document Bundle  (type = document)\nBundle.identifier = ClinicalDocument.id" as DOC {
+    rectangle "Composition\n--\nSec 1 | Sec 2 | Unmapped Section\nidentifier = setId (if present)" as COMP
+    rectangle "Transform Provenance\n--\nactivity = iso-21089 'transform'\nagent = transformer (ballot q: system | org | both)\nrecorded = transform time" as PROV
+    rectangle "Entries\n--\nPatient | Condition | Encounter | ...\nUnmapped entries" as ENT
+  }
+
+  rectangle "OperationOutcome\n--\nissue.severity = I / W / E\nissue.expression = FHIRPath (output)\nissue.diagnostics = CDA XPath (source)" as OO
+
+  rectangle "Source (optional: includeSource)\n--\nBinary (CDA XML) + CDocRef" as SRC #Moccasin
+}
+
+FD --> DOC : content.attachment.url
+FD --> OO : context.related
+FD ..> SRC : relatesTo(transforms)
+FD ..> CDA : relatesTo.target.identifier\n(when source not included)
+COMP --> ENT : section.entry
+PROV --> COMP : target
+PROV --> ENT : target
+PROV ..> CDA : entity[role=source]\n.what.identifier
+PROV ..> OO : OO-pointer extension\n(persisted flows only)
+OO ..> ENT : issue.expression
+SRC ..> CDA : same document
+
+@enduml

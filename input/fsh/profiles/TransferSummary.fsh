@@ -6,15 +6,7 @@ Description: "This profile describes constraints for a Transfer Summary. The Tra
 * ^meta.versionId = "13"
 * ^meta.lastUpdated = "2020-08-19T06:56:59.904+00:00"
 * ^meta.source = "#DpnmBKyxdzf8noQR"
-* ^publisher = "Lantana Consulting Group"
-* ^contact[0].name = "Corey Spears"
-* ^contact[=].telecom.system = #email
-* ^contact[=].telecom.value = "spears.corey@gmail.com"
-* ^contact[=].telecom.use = #work
-* ^contact[+].name = "Rick Geimer"
-* ^contact[=].telecom.system = #email
-* ^contact[=].telecom.value = "rick.geimer@lantanagroup.com"
-* ^contact[=].telecom.use = #work
+* ^publisher = "HL7 Cross-Group Projects Working Group"
 * ^jurisdiction = urn:iso:std:iso:3166#US
 * ^abstract = false
 * type MS

@@ -26,17 +26,7 @@ Key differentiators between a Care Plan profile and CCD  profile (another snapsh
 * ^meta.versionId = "6"
 * ^meta.lastUpdated = "2020-08-19T06:50:24.489+00:00"
 * ^meta.source = "#fHnxrwoyrdUYLnFF"
-* ^publisher = "HL7 Structured Documents Working Group"
-* ^contact[0].name = "Sarah Gaunt"
-* ^contact[=].telecom[0].system = #phone
-* ^contact[=].telecom[=].value = "+6-141-029-2506"
-* ^contact[=].telecom[=].use = #work
-* ^contact[=].telecom[+].system = #email
-* ^contact[=].telecom[=].value = "sarah.gaunt@lantanagroup.com"
-* ^contact[=].telecom[=].use = #work
-* ^contact[+].name = "Rick Geimer"
-* ^contact[=].telecom.system = #email
-* ^contact[=].telecom.value = "rick.geimer@lantanagroup.com"
+* ^publisher = "HL7 Cross-Group Projects Working Group"
 * ^contact[=].telecom.use = #work
 * ^jurisdiction = urn:iso:std:iso:3166#US
 * ^abstract = false

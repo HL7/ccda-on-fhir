@@ -8,18 +8,7 @@ A Consultation Note includes the reason for the referral, history of present ill
 * ^meta.versionId = "18"
 * ^meta.lastUpdated = "2020-08-19T06:51:00.403+00:00"
 * ^meta.source = "#j21iyLdl5SyihDjY"
-* ^publisher = "Lantana Consulting Group"
-* ^contact[0].name = "Sarah Gaunt"
-* ^contact[=].telecom[0].system = #phone
-* ^contact[=].telecom[=].value = "+6-141-029-2506"
-* ^contact[=].telecom[=].use = #work
-* ^contact[=].telecom[+].system = #email
-* ^contact[=].telecom[=].value = "sarah.gaunt@lantanagroup.com"
-* ^contact[=].telecom[=].use = #work
-* ^contact[+].name = "Rick Geimer"
-* ^contact[=].telecom.system = #email
-* ^contact[=].telecom.value = "rick.geimer@lantanagroup.com"
-* ^contact[=].telecom.use = #work
+* ^publisher = "HL7 Cross-Group Projects Working Group"
 * ^jurisdiction = urn:iso:std:iso:3166#US
 * ^abstract = false
 * type MS

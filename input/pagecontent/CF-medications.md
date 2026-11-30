@@ -2,6 +2,8 @@
 
 This page provides a mapping from CDA to FHIR. For the FHIR to CDA mapping, please refer to [Medications FHIR → CDA](./FC-medications.html). For guidance on how to read the table below, see [Reading the C-CDA ↔ FHIR Mapping Pages](./mappingGuidance.html)
 
+These maps obtain for Medication Activity entries in the Medications section, in the Admission Medications section (via an Act wrapper), in the Discharge Medications section (via an Act wrapper), and for Planned Medication Activity entries in the Plan of Treatment section. Completed Medication Activity entries in the Medications Administered section and the Anesthesia section do not follow these maps, but should be represented as MedicationAdministration resources (not mapped at this time). Uncompleted entries in these sections have not been mapped.
+
 <div xmlns="http://www.w3.org/1999/xhtml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 	<blockquote class="stu-note">
 		<b>Medications to MedicationRequest</b>
@@ -11,7 +13,9 @@ This page provides a mapping from CDA to FHIR. For the FHIR to CDA mapping, plea
 
 **Medication Status**
 
-C-CDA may list a medication state (`statusCode`) as “completed” (i.e. the prescription writing has been completed) but containing dates in the future. This may more align with a FHIR status of “active” than “completed” which indicates all actions implied by the prescription have been completed. C-CDA also provides ambiguous guidance with respect to mood: completed and planned cases are well-defined, but active or ongoing cases are not addressed. We provide maps for both status and mood elements, but care is necessary to ensure C-CDA authors' intentions are understood.
+C-CDA may list a medication state (`statusCode`) as “completed” (i.e. the prescription writing has been completed) but containing dates in the future. This may more align with a FHIR status of “active” than “completed” which indicates all actions implied by the prescription have been completed. 
+
+C-CDA guidance around Mood is vague; fortunately, status values seem to render Mood superfluous.
 
 **Medication Timing and Frequency**
 
@@ -28,7 +32,6 @@ The C-CDA Example Search site maintains a document of [Common Medication Frequen
 |C-CDA¹<br>[Medication Activity substanceAdministration](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-MedicationActivity.html)|FHIR<br>[MedicationRequest](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-medicationrequest.html)|Transform Steps|
 |:----|:----|:----|
 |/@negationInd="true"|set .doNotPerform=true||
-|@moodCode|.intent|[CDA coding ↔ FHIR CodeableConcept](mappingGuidance.html#cda-coding--fhir-codeableconcept) <br/>[Mood to intent](ConceptMap-CF-MedActivityMood.html)<br/>See note above on Medication Status|
 |/id|.identifier|[CDA id ↔ FHIR identifier](mappingGuidance.html#cda-id--fhir-identifier)|
 |/statusCode|.status|See note above on Medication Status<br/>Pay attention to the definitions of active and completed in the FHIR medicationrequest-status code system. <br/>[CDA statusCode → FHIR status](./ConceptMap-CF-MedicationStatus.html)|
 |/effectiveTime[1]/@value|.dosageInstruction.timing.event|**Constraint**: Use this when effectiveTime@value is populated<br/>[CDA ↔ FHIR Time/Dates](mappingGuidance.html#cda--fhir-timedates)|

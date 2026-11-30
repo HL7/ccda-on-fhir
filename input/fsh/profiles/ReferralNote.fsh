@@ -12,18 +12,7 @@ Examples of referral situations are:
 * ^meta.versionId = "16"
 * ^meta.lastUpdated = "2020-08-19T06:56:14.356+00:00"
 * ^meta.source = "#hZbRa2U1Vtc1M6i6"
-* ^publisher = "River Rock Associates"
-* ^contact[0].name = "Brett Marquard"
-* ^contact[=].telecom[0].system = #phone
-* ^contact[=].telecom[=].value = "4135496886"
-* ^contact[=].telecom[=].use = #work
-* ^contact[=].telecom[+].system = #email
-* ^contact[=].telecom[=].value = "brett@riverrockassociates.com"
-* ^contact[=].telecom[=].use = #work
-* ^contact[+].name = "Rick Geimer"
-* ^contact[=].telecom.system = #email
-* ^contact[=].telecom.value = "rick.geimer@lantanagroup.com"
-* ^contact[=].telecom.use = #work
+* ^publisher = "HL7 Cross-Group Projects Working Group"
 * ^jurisdiction = urn:iso:std:iso:3166#US
 * ^abstract = false
 * type MS
