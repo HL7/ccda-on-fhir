@@ -52,9 +52,41 @@ The general process for creating FHIR resources from CDA Participations is as fo
 - If the relatedPerson element is present (Informant only), the `<asPatientRelationship>` element is present, or Participant/@typeCode indicates a non-clinical Person, create a **[RelatedPerson](https://hl7.org/fhir/us/core/StructureDefinition-us-core-relatedperson.html)** resource. Note that RelatedPerson has no Organization component, so if CDA conveys an organization, an additional Person resource may need to be created with a `level4` link to RelatedPerson.
 - If the @typeCode (Participant only) indicates a physical location, create a **[Location](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-location.html)** resource.
 - If there is no person element present and only an organization element is present, create an **[Organization](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-organization.html)** resource.
-- If there is both a person element and either an organization or a person/code element (see below for more details), create a **[PractitionerRole](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-practitionerrole.html)** and **[Practitioner](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-practitioner.html)** resource. If there is an organization, also create an **[Organization](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-organization.html)** resource. Document authors always get a PractitionerRole, even one holding only the practitioner reference, so that `Composition.author` has a single shape.
+- If there is both a person element and either an organization or a person/code element (see below for more details), create a **[PractitionerRole](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-practitionerrole.html)** and **[Practitioner](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-practitioner.html)** resource. If there is an organization, also create an **[Organization](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-organization.html)** resource. Document authors always get a PractitionerRole, even one holding only the practitioner reference, so that `Composition.author` has a single shape. **For authors, the code's vocabulary decides whether the person is a provider at all — see [Author: Provider, Patient, or RelatedPerson](#author-provider-patient-or-relatedperson) below.**
 
 In some cases a specific FHIR resource type may not be allowed (for example, a `.recorder` that can reference Practitioner or PractitionerRole but not Device). Implementers should be aware of requirements and make adjustments accordingly.
+
+#### Author: Provider, Patient, or RelatedPerson
+
+An author is always an `assignedAuthor` containing a person, whether that person is a
+provider, the patient, or a relation or advocate — structure alone cannot distinguish
+them. The US Realm Header binds `assignedAuthor/code` (preferred) to the Healthcare
+Provider Taxonomy; the Patient Generated Document header binds it (preferred) to Personal
+And Legal Relationship Role Type. The code's vocabulary, together with identifier
+evidence, decides the target. Apply the first matching row:
+
+|#|Test on assignedAuthor|Target|
+|---|---|---|
+|1|`assignedAuthoringDevice` present|Device (see [Authoring device to Device](#authoring-device-to-device))|
+|2|an `id` matches a `recordTarget/patientRole/id` (exact root+extension)|Patient|
+|3|`code` = ONESELF|Patient|
+|4|`code` from Personal And Legal Relationship Role Type (other than ONESELF)|RelatedPerson; `relationship` = the code|
+|5|`code` from the Healthcare Provider Taxonomy (NUCC), or an `id` from a recognized provider-identifier system (NPI, root 2.16.840.1.113883.4.6, at minimum; others such as DEA or state-license roots are deployment-configurable)|PractitionerRole → Practitioner; code → `PractitionerRole.specialty`|
+|6|none of the above|PractitionerRole → Practitioner (provider presumption)|
+
+Both bindings are preferred, not required, so codes from neither vocabulary occur; rows
+2, 5, and 6 cover them. Identifier evidence (row 2) outranks role claims: a patient whose
+author entry carries a stray taxonomy code is still the patient.
+
+**Corroborating signals** — these inform the row-6 default and quality signaling but never
+override a higher row: a `representedOrganization` (typical of providers, but caregivers
+and home-health arrangements produce exceptions); the author's `id` matching a
+`documentationOf/serviceEvent/performer` or `encounterParticipant` id (near-certain
+provider); role-scoped telecom/addr `@use` (WP vs HP; weak and often defaulted). The
+Patient Generated Document header templateId likewise corroborates but does not decide:
+a PGD-headed document whose author resolves to row 6 warrants an information-level
+OperationOutcome issue, not a different mapping. Name matching against the recordTarget
+is deliberately excluded (no demographic matching, per the entity-collapse rules).
 
 ### Mapping functionCode & time
 In most cases the `<functionCode>` and `<time>` properties correspond to fields in the resource that is referencing the practitioner. For example, Encounter.participant.individual points to Practitioner, while CDA's `<functionCode>` would map to Encounter.participant.type. Likewise, `<time>` often maps to fields like `recorded` or `assertedDate`. For a document author, `<time>` maps to the `author-time` extension on `Composition.author` (see the [US Realm Header](StructureDefinition-US-Realm-Header.html) profile) and to `Provenance.recorded`.
@@ -151,7 +183,7 @@ A Practitioner carries what belongs to the person independent of any role: ident
 
 ### CDA to FHIR PractitionerRole
 
-Create a PractitionerRole whenever the participation carries role-scoped content: an organization, a role or specialty code, a role identifier, or work contact details. Document authors always get a PractitionerRole, even one holding only the practitioner reference, so that `Composition.author` has a single shape.
+Create a PractitionerRole whenever the participation carries role-scoped content: an organization, a role or specialty code, a role identifier, or work contact details. Document authors always get a PractitionerRole, even one holding only the practitioner reference, so that `Composition.author` has a single shape. **For authors, the code's vocabulary decides whether the person is a provider at all — see [Author: Provider, Patient, or RelatedPerson](#author-provider-patient-or-relatedperson) below.**
 
 The target is base R4 [PractitionerRole](https://hl7.org/fhir/R4/practitionerrole.html). Assert the [US Core PractitionerRole](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-practitionerrole.html) profile in addition when the role carries a telecom or endpoint; US Core's invariant `pd-1` rejects a role with neither.
 

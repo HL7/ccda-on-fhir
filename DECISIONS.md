@@ -640,3 +640,20 @@ flags, and the attester party constraints — uniformly on the principle that th
 does not demand what the C-CDA source guarantees, and sets expectations rather than realm
 law (bucket-C ruling 3, generalized). D-doc-4's "US actor retargets" clause is superseded
 accordingly; US Core actor expectations live in the mapping pages.
+
+### D-hdr-7 — assignedAuthor discrimination: Provider / Patient / RelatedPerson — **proposed**
+
+Authors are structurally uniform (assignedAuthor + person), so the target resource is
+decided by content predicates, first match wins: (1) assignedAuthoringDevice -> Device;
+(2) id matches recordTarget id (exact, D-hdr-5 equality) -> Patient; (3) code = ONESELF ->
+Patient; (4) code in Personal And Legal Relationship Role Type -> RelatedPerson
+(relationship = the code, verbatim); (5) code in NUCC taxonomy, or id from a recognized
+provider-identifier system (NPI minimum; DEA/state-license configurable) ->
+PractitionerRole/Practitioner (code -> specialty); (6) default -> PractitionerRole/
+Practitioner. Identifier evidence outranks role claims. Corroborators only (never
+deciding): representedOrganization, cross-header id joins to serviceEvent performers /
+encounterParticipants, telecom/addr @use, and the PGD header templateId (container
+doctrine) — a PGD document resolving to row 6 gets an information-level OO issue. Name
+matching excluded per D-hdr-5. Published as a subsection of the participations page's
+"Mapping to different FHIR resource types"; the PractitionerRole bullet defers to it
+for authors. The two source bindings pass through verbatim (no new ConceptMaps).
