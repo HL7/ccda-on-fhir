@@ -27,7 +27,6 @@ Key differentiators between a Care Plan profile and CCD  profile (another snapsh
 * ^meta.lastUpdated = "2020-08-19T06:50:24.489+00:00"
 * ^meta.source = "#fHnxrwoyrdUYLnFF"
 * ^publisher = "HL7 Cross-Group Projects Working Group"
-* ^contact[=].telecom.use = #work
 * ^jurisdiction = urn:iso:std:iso:3166#US
 * ^abstract = false
 * type MS
