@@ -6,10 +6,8 @@ These maps obtain for Medication Activity entries in the Medications section, in
 
 <div xmlns="http://www.w3.org/1999/xhtml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 	<blockquote class="stu-note">
-		<b>Medications to MedicationRequest, intent = plan</b>
-		<p>CDA and C-CDA are imprecise about the use of SubstanceAdministration. The class definition implies an actual administration, and the mood code seems to distinguish an administration (EVN) from a distinct act of ordering or instructing (INT); the same status vocabulary applies in both moods, with mood-dependent meaning. However, for ambulatory prescriptions, administration is almost never recorded: the medication record documents a state of presumed use, and its status refers to the intent (which can be discontinued or expired), not to individual administrations, any of which may be completed or missed. Neither mood nor author reliably distinguishes order, statement, and administration.</p>
-		<p>Accordingly, Medication Activity entries in the Medications section (including via the Admission and Discharge Medications wrappers) and Planned Medication Activity entries in the Plan of Treatment section map uniformly to US Core <b>MedicationRequest with <code>intent = plan</code></b> — the deliberately noncommittal representation. <code>reported[x]</code> is left unpopulated: setting it would assert knowledge (that the record is not an order) that the source does not carry.</p>
-		<p>Open question, feedback welcome: whether a negated SubstanceAdministration can mean "not taken" (as distinct from "do not take"), whether the two are distinguishable in C-CDA at all, and whether circumstances exist in which the FHIR MedicationAdministration resource is the appropriate target for these sections.</p>
+		<b>Medications to MedicationRequest</b>
+		<p>Please consult the Medications section in the <a href="mappingIssues.html#medications">Known Issues</a> page.</p>
 	</blockquote>
 </div>
 
@@ -33,9 +31,9 @@ The C-CDA Example Search site maintains a document of [Common Medication Frequen
 
 |C-CDA¹<br>[Medication Activity substanceAdministration](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-MedicationActivity.html)|FHIR<br>[MedicationRequest](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-medicationrequest.html)|Transform Steps|
 |:----|:----|:----|
-|(no CDA source)|.intent = `plan` (fixed)|See the note above: uniform for all entries in scope. `reported[x]` is not populated.|
+|(no CDA source)|.intent = `plan` (fixed)|Uniform for all entries in scope; see [Known Issues](mappingIssues.html#medications). `reported[x]` is not populated.|
 |/@moodCode|(not mapped)|Mood is not used in mapping; status suffices (see below).|
-|/@negationInd="true"|set .doNotPerform=true|Open question (see note above): whether negation can instead mean "not taken."|
+|/@negationInd="true"|set .doNotPerform=true|Open question (see [Known Issues](mappingIssues.html#medications)): whether negation can instead mean "not taken."|
 |/id|.identifier|[CDA id ↔ FHIR identifier](mappingGuidance.html#cda-id--fhir-identifier)|
 |/statusCode|.status|See note above on Medication Status<br/>Pay attention to the definitions of active and completed in the FHIR medicationrequest-status code system. <br/>[CDA statusCode → FHIR status](./ConceptMap-CF-MedicationStatus.html)|
 |/effectiveTime[1]/@value|.dosageInstruction.timing.event|**Constraint**: Use this when effectiveTime@value is populated<br/>[CDA ↔ FHIR Time/Dates](mappingGuidance.html#cda--fhir-timedates)|
