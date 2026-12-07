@@ -4,7 +4,7 @@
 
 ### FHIR Documents
 
-C-CDA on FHIR relies on the [FHIR Documents]((http://hl7.org/fhir/documents.html)) paradigm. Implementers need to be aware of and follow all the rules required for FHIR Documents.
+C-CDA on FHIR relies on the [FHIR Documents](http://hl7.org/fhir/documents.html) paradigm. Implementers need to be aware of and follow all the rules required for FHIR Documents.
 
 It also follows the [FHIR Clinical Documents](https://hl7.org/fhir/uv/fhir-clinical-document/STU1.1/en/index.html) specification. 
 

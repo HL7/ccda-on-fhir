@@ -164,10 +164,10 @@ Native FSH, no script: each document Bundle instance lists `* entry[+].resource 
 ### Build pipeline
 
 ```
-_ccdabuild.bat  =  _genexamples.bat (sushi → generate/verify all correspondence files)  →  _genonce.bat (managed)
+scripts\ccdabuild.bat  =  scripts\genexamples.bat (sushi → generate/verify all correspondence files)  →  _genonce.bat (managed)
 ```
 
-The HL7 publisher scripts (`_genonce.bat`, `_build.bat`, ...) are managed upstream (self-updating from ig-publisher-scripts) and are never modified; our controller `_ccdabuild.bat` runs our steps first and aborts before the publisher on any example-check failure. Generated files are checked in so plain CI/auto-builds (which run only the managed scripts) still build correctly without Node — the checks then run in our own CI instead.
+The HL7 publisher scripts (`_genonce.bat`, `_build.bat`, ...) are managed upstream (self-updating from ig-publisher-scripts), are not tracked in git (fetch them with `_updatePublisher.bat`; the IG Publisher rejects committed root scripts), and are never modified; our controller `scripts\ccdabuild.bat` runs our steps first and aborts before the publisher on any example-check failure. Generated files are checked in so plain CI/auto-builds (which run only the managed scripts) still build correctly without Node — the checks then run in our own CI instead.
 
 ### Tests (`npm test`, in CI before the IG build) — the verifiability core
 

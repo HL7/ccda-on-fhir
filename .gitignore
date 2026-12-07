@@ -32,3 +32,4 @@ output
 package-lock.json
 temp
 template
+_build.bat

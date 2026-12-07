@@ -1,12 +1,15 @@
 @ECHO OFF
 REM =============================================================================
-REM _genexamples.bat - generate + verify the highlighted CDA/FHIR examples.
+REM scripts\genexamples.bat - generate + verify the highlighted CDA/FHIR examples.
 REM Ours (not managed by ig-publisher-scripts; safe to maintain).
 REM Runs SUSHI (the generator reads fsh-generated/), installs script deps on
 REM first use, then runs gen-highlighted.js for every correspondence file.
 REM Exits non-zero on any value-check failure so callers can abort the build.
 REM =============================================================================
 SETLOCAL
+REM Run from the repo root regardless of where this script was invoked
+REM (SETLOCAL restores the caller's directory on every EXIT /B).
+CD /D "%~dp0.."
 
 ECHO [genexamples] Running SUSHI...
 CALL npx sushi .

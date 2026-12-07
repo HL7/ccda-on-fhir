@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Render the Myra CCD FHIR bundle as a resource-reference graph (Graphviz SVG + PNG)."""
 import json, subprocess, html
 
