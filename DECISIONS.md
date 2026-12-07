@@ -657,3 +657,19 @@ doctrine) — a PGD document resolving to row 6 gets an information-level OO iss
 matching excluded per D-hdr-5. Published as a subsection of the participations page's
 "Mapping to different FHIR resource types"; the PractitionerRole bullet defers to it
 for authors. The two source bindings pass through verbatim (no new ConceptMaps).
+
+### D-med-3 — Section rule on the medication map pages — **approved (Jay, 2026-12-07)**
+
+Supersedes D-med-2 (provisional-pending-MedMaps): the MedMaps workbook/deck apparatus is
+retired; the section decides representation. CF-medications: Medication Activity in the
+Medications section (incl. Admission/Discharge wrappers) and Planned Medication Activity
+in Plan of Treatment map uniformly to US Core MedicationRequest **intent = plan** ("a
+plan is a plan"); new fixed-intent row; moodCode row marked not-mapped; `reported[x]`
+left unpopulated (would assert knowledge the source lacks); negationInd -> doNotPerform
+kept with the open "not taken" question noted; STU note rewritten to the decided
+rationale with feedback narrowed to negation and MedicationAdministration circumstances.
+Medications Administered / Anesthesia carve-out unchanged (MedicationAdministration,
+not mapped at this time). FC-medications: moodCode asserted **INT** (no FHIR source; a
+Request is a record of intent); FHIR `.intent` and `.reported[x]` have no CDA
+representation and are carried in a **Comment Activity** (2.16.840.1.113883.10.20.22.4.64)
+to avoid loss.

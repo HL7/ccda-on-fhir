@@ -21,6 +21,9 @@ See guidance on timing mappings on [Medications CDA → FHIR](./CF-medications.h
 
 |FHIR<br>[MedicationRequest](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-medicationrequest.html)|C-CDA¹<br>[Medication Activity substanceAdministration](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-MedicationActivity.html)|Transform Steps|
 |:----|:----|:----|
+|(no FHIR source)|/@moodCode = "INT"|CDA requires a mood and MedicationRequest has no source element: the transform asserts INT (a Request is a record of intent). No semantic weight is placed on mood in the reverse (CDA → FHIR) direction.|
+|.intent|**[Comment Activity](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-CommentActivity.html)**<br/>/entryRelationship/act[code/@code="48767-8"]/text|CDA does not represent intent. To avoid loss, record it in a Comment Activity (e.g., "intent: plan").|
+|.reported[x]|**[Comment Activity](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-CommentActivity.html)**|When present: CDA cannot represent reported-ness; record in a Comment Activity.|
 |.identifier|/id|[CDA id ↔ FHIR identifier](mappingGuidance.html#cda-id--fhir-identifier)|
 |.status|/status|[FHIR status → CDA statusCode](ConceptMap-FC-MedicationStatus.html)|
 |.category|/code|[CDA coding ↔ FHIR CodeableConcept](mappingGuidance.html#cda-coding--fhir-codeableconcept)<br/>code is not generally used in CDA|
