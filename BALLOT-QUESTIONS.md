@@ -40,3 +40,8 @@ Note text needs updating to whatever MedMaps decides.
 CF-AllergyIntoleranceType deliberately maps 419511003 (and several peers) to no
 type. Confirmed as intended 2026-07-20 (example carries no type). Listed for
 ballot visibility since implementers may expect type=allergy.
+
+## Q-7 — Example inclusiveness
+
+We map elements required by USCDI-3, as well as anything required to make the artifacts conformant. But there are C-CDA templates not traced to USCDI-3, and some exist in the example. Should we remove them?
+
