@@ -701,3 +701,14 @@ unknown. Aligns with US Core Basic Provenance (resource-native preferred).
 **USCDI example pair (planned):** Condition showing the native pattern (explicitly no
 Provenance, with the why), Observation with a source-asserted entry author showing the
 overflow Provenance. Satisfies USCDI Author Time Stamp + Author Organization.
+
+*D-hdr-8 amendment (Jay, 2026-12-14):* the overflow trigger is **slot absence, not
+override presence**. Restated rule set: (1) creation header data is in the Composition;
+(2) one Provenance, for the transform only; (3) further down, prefer the resources'
+"little-p" provenance elements (recorder, recordedDate, authoredOn, requester, ...);
+(4) even conduction-identified deltas (entry-level author overrides) usually need no
+Provenance — the native slots carry them; (5) a Provenance resource may be used when the
+resource lacks the slot (e.g., Observation author date), **whether the value is a
+conduction delta or not** — a conducted author is the entry's author per CDA §4.4.1, so
+materializing it asserts nothing beyond the source. The earlier "sparse regime /
+source-asserted-only" condition is superseded.
