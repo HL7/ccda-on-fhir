@@ -2,11 +2,24 @@
 
 We solicit feedback from balloters on several complex and pervasive issues.
 
-#### Medications
-US Core specifies that medication lists be accessible via a MedicationRequest query, regardless of whether the source system has the order. This means that [CDA Medication Activity](CF-medications.html) entries are mapped to MedicationRequest, and [FHIR maps](FC-medications.html) assume that MedicationRequest manifest all relevant medication data. We are interested in whether there are cases where these assumptions introduce risk or undue complexity.
+#### Medication & US Core guidance
+CDA specification of the use of SubstanceAdministration is not well aligned with usage. The class definition implies an actual administration, and the mood code supports a distinction between administrations (EVN) and distinct acts of ordering or instructing (INT). The same status vocabulary applies in both moods, with mood-dependent meaning. However, for ambulatory prescriptions, administration is almost never recorded: the medication record documents a state of presumed use, and its status refers to the intent (which can be completed or aborted), not to individual administrations, any of which may be completed or missed. CDA does not address the case of an active medication, with probable administrations in the past (EVN) and future (INT).
+
+This implicit context informs the C-CDA instructions for the "medications" section ("current medications and pertinent medication history"), which don't prohibit "INT", but which strongly suggest that an active medication be recorded as EVN. The C-CDA guidance further defines a separate "medications administered" section, strengthening an expectation that the entries in "Medications" are records of presumed or intended use, not definitive records of administration.
+
+Accordingly, we map Medication Activity entries in the Medications section (as well as the Admission Medications and Discharge Medications sections, in their respective wrappers) and Planned Medication Activity entries in the Plan of Treatment section, irrespective of mood, to US Core MedicationRequest with <code>intent = plan</code> — the deliberately noncommittal representation. 
+
+Some team members suggest that there are circumstances under which the MedicationAdministration resource would be appropriate; most felt that a completed MedicationAdministration resource is more definitive than we can support, and that the less definitive design is preferable. 
+
+In addition, we map the negated SubstanceAdministration to "doNotPerform". It's not clear that this is distinguishable from "not taken", or whether such a fact would ever be provided in a C-CDA document. 
+
+We solicit feedback on both questions.
 
 #### [Null flavors](mappingGuidance.html#missing-data-in-c-cda-vs-fhir)
-US Core specifies that "unknown" is the generic null flavor, and should be used for, e.g., CDA "No Information." But CDA NullFlavors also has an "unknown" code. We opt, in this case, to follow the FHIR principle of not sending nulls without reason, so that a FHIR "unknown" will usually follow from a CDA "unknown." In cases where the FHIR property is required, we follow the US Core guidance, mapping "NI" to "unknown." This means that both CDA UNK and NI are mapped to FHIR UNK, but FHIR UNK is mapped to NI.
+We follow the FHIR principle of not sending nulls without reason; presence of a value in the source is a reason.
+
+US Core specifies that "unknown" is the generic null flavor. CDA has an "unknown" value, but it is a child of "No Information", which is the most generic. We map both CDA UNK and NI to FHIR UNK, but FHIR UNK to NI.
+
 
 #### Provenance
 FHIR documents do not provide context conduction, so all FHIR resources in a FHIR document should have explicit Provenance. It is permitted to also capture provenance data in resource properties, such as AllergyIntolerance.reporter. However, this property does not provide a date, so a Provenance resource seems to be required, thereby making the reporter property redundant. It may be populated for convenience, but doing so introduces opportunities for data inconsistency.
