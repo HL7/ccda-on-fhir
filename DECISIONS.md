@@ -712,3 +712,21 @@ resource lacks the slot (e.g., Observation author date), **whether the value is 
 conduction delta or not** — a conducted author is the entry's author per CDA §4.4.1, so
 materializing it asserts nothing beyond the source. The earlier "sparse regime /
 source-asserted-only" condition is superseded.
+
+*D-hdr-8 second amendment (Jay, 2026-12-14) — US Core 10 alignment:* US Core 10 leans
+away from the Provenance resource toward resource-native ("little-p") provenance
+elements, matching the native-first rule. Adopted with it: **Observation.issued accepted
+as the author-time carrier** per US Core's reading (guidance will acknowledge the
+pragmatic equivalence: issued strictly means availability, but for document-sourced
+observations the distinction is rarely expressible or clinically significant). This
+closes the Observation overflow case; surviving triggers are (a) resources with no
+authorship machinery at all and (b) more authors than a 0..1 native element admits.
+On (a), the guidance will reflect US Core's own perspective — profiles such as
+Encounter, Coverage, and CareTeam were omitted from US Core's author-data expectations
+"because they are typically not associated with individual authorship" — and state our
+corollary: when a C-CDA source nonetheless asserts entry-level authorship for such a
+resource, that atypical assertion is exactly what the Provenance resource is for.
+**Example switched from Observation to Encounter** (source-asserted entry author ->
+US Core Provenance: recorded, agent -> PractitionerRole, onBehalfOf), introduced with
+rarity language: author provenance is normally carried by recorder / recordedDate /
+authoredOn / issued; a Provenance resource is expected to be rare.
