@@ -12,7 +12,6 @@
   "dependencies": {
     "@xmldom/xmldom": "^0.9.10",
     "js-yaml": "^5.2.1",
-    "work": "file:..",
     "xpath": "^0.0.34"
   }
 }

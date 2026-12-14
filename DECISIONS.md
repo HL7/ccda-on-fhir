@@ -673,3 +673,60 @@ not mapped at this time). FC-medications: moodCode asserted **INT** (no FHIR sou
 Request is a record of intent); FHIR `.intent` and `.reported[x]` have no CDA
 representation and are carried in a **Comment Activity** (2.16.840.1.113883.10.20.22.4.64)
 to avoid loss.
+
+### D-hdr-8 — Entry-level provenance: native-first, Provenance as overflow — **approved (Jay, 2026-12-14)**
+
+Provenance inventory confirmed: ONE Provenance per document — the transform record
+(iso-21089 `transform`, agent = transformer). Document creation is described by the
+Composition header itself; no creation/authorship Provenance is minted at document level
+(reaffirms the 2026-11 "one act, one record" ruling; the USCDI document-level-Provenance
+idea considered 2026-12-14 was withdrawn). Within the document, context remains implicit
+per FHIR Clinical Documents; conduction resolution (D-doc-6) applies only if/when a
+receiver shreds — not shredding is a legitimate mode.
+
+**Entry-level rule:** a C-CDA Author Participation on an entry does NOT by itself require
+a US Core Provenance resource. Native-first: who -> recorder/asserter/requester/
+performer/expressedBy referencing a PractitionerRole (D-hdr-3); author organization ->
+that PractitionerRole.organization; when -> recordedDate/authoredOn where the resource
+has one. Complete for Condition, AllergyIntolerance, MedicationRequest, Procedure, Goal.
+**Overflow triggers** (instantiate US Core Provenance only then): no recorder-equivalent
+or no recorded-time slot (Observation is the canonical case — performer exists, no
+author-time slot, issued means something else); multiple authors where the native
+element is 0..1; an author organization the who-element cannot carry. Derived/overflow
+Provenance asserts no more than the source asserted (conducted context is never
+upgraded to entry-specific authorship); entry Provenance is emitted only where the
+SOURCE asserted entry-level authorship — sparse regime: absence means inherit, never
+unknown. Aligns with US Core Basic Provenance (resource-native preferred).
+
+**USCDI example pair (planned):** Condition showing the native pattern (explicitly no
+Provenance, with the why), Observation with a source-asserted entry author showing the
+overflow Provenance. Satisfies USCDI Author Time Stamp + Author Organization.
+
+*D-hdr-8 amendment (Jay, 2026-12-14):* the overflow trigger is **slot absence, not
+override presence**. Restated rule set: (1) creation header data is in the Composition;
+(2) one Provenance, for the transform only; (3) further down, prefer the resources'
+"little-p" provenance elements (recorder, recordedDate, authoredOn, requester, ...);
+(4) even conduction-identified deltas (entry-level author overrides) usually need no
+Provenance — the native slots carry them; (5) a Provenance resource may be used when the
+resource lacks the slot (e.g., Observation author date), **whether the value is a
+conduction delta or not** — a conducted author is the entry's author per CDA §4.4.1, so
+materializing it asserts nothing beyond the source. The earlier "sparse regime /
+source-asserted-only" condition is superseded.
+
+*D-hdr-8 second amendment (Jay, 2026-12-14) — US Core 10 alignment:* US Core 10 leans
+away from the Provenance resource toward resource-native ("little-p") provenance
+elements, matching the native-first rule. Adopted with it: **Observation.issued accepted
+as the author-time carrier** per US Core's reading (guidance will acknowledge the
+pragmatic equivalence: issued strictly means availability, but for document-sourced
+observations the distinction is rarely expressible or clinically significant). This
+closes the Observation overflow case; surviving triggers are (a) resources with no
+authorship machinery at all and (b) more authors than a 0..1 native element admits.
+On (a), the guidance will reflect US Core's own perspective — profiles such as
+Encounter, Coverage, and CareTeam were omitted from US Core's author-data expectations
+"because they are typically not associated with individual authorship" — and state our
+corollary: when a C-CDA source nonetheless asserts entry-level authorship for such a
+resource, that atypical assertion is exactly what the Provenance resource is for.
+**Example switched from Observation to Encounter** (source-asserted entry author ->
+US Core Provenance: recorded, agent -> PractitionerRole, onBehalfOf), introduced with
+rarity language: author provenance is normally carried by recorder / recordedDate /
+authoredOn / issued; a Provenance resource is expected to be rare.
