@@ -673,3 +673,31 @@ not mapped at this time). FC-medications: moodCode asserted **INT** (no FHIR sou
 Request is a record of intent); FHIR `.intent` and `.reported[x]` have no CDA
 representation and are carried in a **Comment Activity** (2.16.840.1.113883.10.20.22.4.64)
 to avoid loss.
+
+### D-hdr-8 — Entry-level provenance: native-first, Provenance as overflow — **approved (Jay, 2026-12-14)**
+
+Provenance inventory confirmed: ONE Provenance per document — the transform record
+(iso-21089 `transform`, agent = transformer). Document creation is described by the
+Composition header itself; no creation/authorship Provenance is minted at document level
+(reaffirms the 2026-11 "one act, one record" ruling; the USCDI document-level-Provenance
+idea considered 2026-12-14 was withdrawn). Within the document, context remains implicit
+per FHIR Clinical Documents; conduction resolution (D-doc-6) applies only if/when a
+receiver shreds — not shredding is a legitimate mode.
+
+**Entry-level rule:** a C-CDA Author Participation on an entry does NOT by itself require
+a US Core Provenance resource. Native-first: who -> recorder/asserter/requester/
+performer/expressedBy referencing a PractitionerRole (D-hdr-3); author organization ->
+that PractitionerRole.organization; when -> recordedDate/authoredOn where the resource
+has one. Complete for Condition, AllergyIntolerance, MedicationRequest, Procedure, Goal.
+**Overflow triggers** (instantiate US Core Provenance only then): no recorder-equivalent
+or no recorded-time slot (Observation is the canonical case — performer exists, no
+author-time slot, issued means something else); multiple authors where the native
+element is 0..1; an author organization the who-element cannot carry. Derived/overflow
+Provenance asserts no more than the source asserted (conducted context is never
+upgraded to entry-specific authorship); entry Provenance is emitted only where the
+SOURCE asserted entry-level authorship — sparse regime: absence means inherit, never
+unknown. Aligns with US Core Basic Provenance (resource-native preferred).
+
+**USCDI example pair (planned):** Condition showing the native pattern (explicitly no
+Provenance, with the why), Observation with a source-asserted entry author showing the
+overflow Provenance. Satisfies USCDI Author Time Stamp + Author Organization.
