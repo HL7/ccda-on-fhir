@@ -730,3 +730,34 @@ resource, that atypical assertion is exactly what the Provenance resource is for
 US Core Provenance: recorded, agent -> PractitionerRole, onBehalfOf), introduced with
 rarity language: author provenance is normally carried by recorder / recordedDate /
 authoredOn / issued; a Provenance resource is expected to be rare.
+
+## D-uscdi-1 — USCDI v3 coverage plan (scope + representation choices) [approved 2026-12-14]
+
+Converged scope recorded in `PLAN-uscdi3.md`. Choices adjudicated in review:
+
+- The three new v3 assessment elements (functional, disability,
+  mental/cognitive) map to the US Core **Screening Assessment** Observation
+  profile (instrument-derived; category `survey`), demonstrated from the
+  Functional Status and Mental Status sections. Pregnancy Status already
+  covered (v8 pregnancy work).
+- **SDOH Assessment** is structured by USCDI definition ("screening
+  questionnaire-based, structured evaluation"); no narrative variant exists
+  to map. Demonstrated by a Hunger Vital Sign observation in Social History
+  (categories `survey` + `sdoh`). Its v3 filing under Health
+  Status/Assessments (errata) vs. Assessment & Plan is organizational, not
+  semantic.
+- Narrative-only notes: no synthesized DocumentReference. Narrative travels
+  in `Composition.section.text`; DocRef requires a Note Activity. Explicit
+  non-map note on CF-notes.
+- SDOH procedures carry US Core category `sdoh` as the USCDI-fulfillment
+  signal (Procedure.category 0..1; US Core guidance thinnest for Procedure —
+  code-system URL to be verified before the row is written).
+- Diagnostic Imaging: both USCDI elements land on one US Core
+  DiagnosticReport (Report/Note Exchange) — "Test" = `DiagnosticReport.code`,
+  "Report" = `presentedForm`/narrative.
+- Provenance resource example rides an Encounter entry (slot-absent overflow
+  per D-hdr-8); participations guidance states the little-p native-slot
+  design for most cases.
+- Real estate: four new pages (Health Status Assessments, Care Team, Goals,
+  Insurance/Coverage); CF-social, CF-procedures, CF-medications, CF-results,
+  CF-encounters, CF-notes touched. All examples land in Myra v9.
