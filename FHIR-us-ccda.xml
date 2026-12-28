@@ -225,13 +225,17 @@
 <page key="artifacts" name="Artifacts Summary"/>
 <page deprecated="true" key="background" name="Background"/>
 <page key="CF-allergies" name="C-CDA to FHIR Allergies"/>
+<page key="CF-careteam" name="C-CDA to FHIR Care Team"/>
+<page key="CF-coverage" name="C-CDA to FHIR Coverage (Insurance)"/>
 <page key="CF-encounters" name="C-CDA to FHIR Encounters"/>
-<page key="CF-header" name="C-CDA to FHIR Header"/>
+<page key="CF-goals" name="C-CDA to FHIR Goals"/>
+<page key="CF-header" name="C-CDA to FHIR Header (Elements)"/>
+<page key="CF-participations" name="C-CDA to FHIR Header (Participations &amp; Relationships)"/>
+<page key="CF-patient" name="C-CDA to FHIR Header (Patient)"/>
+<page key="CF-assessments" name="C-CDA to FHIR Health Status Assessments"/>
 <page key="CF-immunizations" name="C-CDA to FHIR Immunizations"/>
 <page key="CF-medications" name="C-CDA to FHIR Medications"/>
 <page key="CF-notes" name="C-CDA to FHIR Notes"/>
-<page key="CF-participations" name="C-CDA to FHIR Participations"/>
-<page key="CF-patient" name="C-CDA to FHIR Patient"/>
 <page key="CF-problems" name="C-CDA to FHIR Problems"/>
 <page key="CF-procedures" name="C-CDA to FHIR Procedures"/>
 <page key="CF-results" name="C-CDA to FHIR Results"/>
