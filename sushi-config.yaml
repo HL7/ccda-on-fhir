@@ -153,11 +153,11 @@ pages:
       CF-index.md:
         title: "C-CDA → FHIR Index"
         CF-header.md:
-          title: C-CDA to FHIR Header
+          title: C-CDA to FHIR Header (Elements)
         CF-patient.md:
-          title: C-CDA to FHIR Patient
+          title: C-CDA to FHIR Header (Patient)
         CF-participations.md:
-          title: C-CDA to FHIR Participations
+          title: C-CDA to FHIR Header (Participations & Relationships)
         CF-allergies.md:
           title: C-CDA to FHIR Allergies
         CF-encounters.md:

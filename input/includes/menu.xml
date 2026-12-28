@@ -1,7 +1,13 @@
 <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
   <li><a href="index.html">IG Home</a></li>
-  <li>
-    <a href="background.html">Background</a>
+  <li class="dropdown">
+    <a data-toggle="dropdown" class="dropdown-toggle">Background<b class="caret">
+      </b>
+    </a>
+    <ul class="dropdown-menu">
+      <li><a href="background.html">Background</a></li>
+      <li><a href="uscdi.html">USCDI Scope &amp; Coverage</a></li>
+    </ul>
   </li>
   <li>
     <a href="mappingGuidance.html">Structural Guidance</a>
@@ -21,17 +27,15 @@
       </b>
     </a>
     <ul class="dropdown-menu">
-      <li><a href="uscdi.html">USCDI Scope &amp; Coverage</a></li>
-      <li class="divider"></li>
       <li class="dropdown-header">C-CDA → FHIR</li>
-      <li><a href="CF-header.html">Header (Document)</a></li>
+      <li><a href="CF-header.html">Header (Elements)</a></li>
+      <li><a href="CF-patient.html">Header (Patient)</a></li>
+      <li><a href="CF-participations.html">Header (Participations &amp; Relationships)</a></li>
       <li><a href="CF-allergies.html">Allergies</a></li>
       <li><a href="CF-encounters.html">Encounters</a></li>
       <li><a href="CF-immunizations.html">Immunizations</a></li>
       <li><a href="CF-medications.html">Medications</a></li>
       <li><a href="CF-notes.html">Notes</a></li>
-      <li><a href="CF-participations.html">Participation</a></li>
-      <li><a href="CF-patient.html">Patient</a></li>
       <li><a href="CF-problems.html">Problems</a></li>
       <li><a href="CF-procedures.html">Procedures</a></li>
       <li><a href="CF-results.html">Results</a></li>
