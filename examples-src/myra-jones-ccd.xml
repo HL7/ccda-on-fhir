@@ -17,6 +17,9 @@
     <effectiveTime value="20161003182710+0000" />
     <confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25" />
     <languageCode code="en-US" />
+    <!-- v9: setId/versionNumber added to demonstrate the document identifier regime (Composition.identifier / version extension) -->
+    <setId root="9f0a6f2c-4a2e-4e8e-9d2b-7c1b2f3a4d5e" />
+    <versionNumber value="2" />
     <recordTarget>
         <patientRole>
             <id extension="160920144139807" root="1.3.6.1.4.1.22812.3.2009316.3" />
@@ -107,6 +110,8 @@
         <time value="20161003182710+0000" />
         <assignedAuthor>
             <id extension="92698" root="1.3.6.1.4.1.22812.3.2009316.3" />
+            <!-- Entry-level authors elsewhere in the document point to this author by this id -->
+            <id root="20cf14fb-b65c-4c8c-a54d-b0cca834c18c" />
             <id extension="1234123400" root="2.16.840.1.113883.4.6" />
             <code code="260000000X" codeSystem="2.16.840.1.113883.6.101" />
             <addr use="H">
@@ -152,6 +157,37 @@
             </representedOrganization>
         </assignedAuthor>
     </author>
+    <!-- v9: dataEnterer added -->
+    <dataEnterer>
+        <assignedEntity>
+            <id root="2.16.840.1.113883.4.6" extension="5556667777" />
+            <addr use="WP">
+                <streetAddressLine>1004 Healthcare Dr.</streetAddressLine>
+                <city>Portland</city>
+                <state>OR</state>
+                <postalCode>97005</postalCode>
+            </addr>
+            <telecom use="WP" value="tel:+1(555)555-1014" />
+            <assignedPerson>
+                <name>
+                    <given>Donna</given>
+                    <family>Keyes</family>
+                </name>
+            </assignedPerson>
+        </assignedEntity>
+    </dataEnterer>
+    <!-- v9: informant (non-provider: spouse) added -->
+    <informant>
+        <relatedEntity classCode="PRS">
+            <code code="SPS" displayName="spouse" codeSystem="2.16.840.1.113883.5.111" codeSystemName="RoleCode" />
+            <relatedPerson>
+                <name>
+                    <given>Harold</given>
+                    <family>Jones</family>
+                </name>
+            </relatedPerson>
+        </relatedEntity>
+    </informant>
     <custodian>
         <assignedCustodian>
             <representedCustodianOrganization>
@@ -190,6 +226,27 @@
             </receivedOrganization>
         </intendedRecipient>
     </informationRecipient>
+    <!-- v9: legalAuthenticator added -->
+    <legalAuthenticator>
+        <time value="20161003182710+0000" />
+        <signatureCode code="S" />
+        <assignedEntity>
+            <id root="2.16.840.1.113883.4.6" extension="1234123400" />
+            <addr use="H">
+                <streetAddressLine>123 main street</streetAddressLine>
+                <city>Chicago</city>
+                <state>IL</state>
+                <postalCode>60629</postalCode>
+            </addr>
+            <telecom use="WP" value="mailto:provider@abc.com" />
+            <assignedPerson>
+                <name>
+                    <given>Provider</given>
+                    <family>abc</family>
+                </name>
+            </assignedPerson>
+        </assignedEntity>
+    </legalAuthenticator>
     <authenticator>
         <time value="20161003182710+0000" />
         <signatureCode code="S" />
@@ -236,6 +293,14 @@
             </performer>
         </serviceEvent>
     </documentationOf>
+    <!-- v9: relatedDocument added - this document replaces a prior version (same setId, versionNumber 1) -->
+    <relatedDocument typeCode="RPLC">
+        <parentDocument>
+            <id root="b7e2a9d4-3c61-47f8-8f0a-d2a4c5e6f7a8" />
+            <setId root="9f0a6f2c-4a2e-4e8e-9d2b-7c1b2f3a4d5e" />
+            <versionNumber value="1" />
+        </parentDocument>
+    </relatedDocument>
     <componentOf>
         <encompassingEncounter>
             <id root="2a620155-9d11-439e-92b3-5d9815ff4de8"/>
@@ -290,6 +355,22 @@
                                     <td/>
                                 </tr>
                             </tbody>
+                            <tbody styleCode="xRowGroup">
+                                <tr>
+                                    <td>
+                                        <content ID="Problem1">Acute pharyngitis</content>
+                                        <br />
+                                    </td>
+                                    <td>
+                                        <content styleCode="xLabel xSecondary">Onset: </content>
+                                        <content>04/02/2014</content>
+                                        <br />
+                                    </td>
+                                    <td>
+                                        <content ID="ProblemDescription1">Acute pharyngitis</content>
+                                    </td>
+                                </tr>
+                            </tbody>
                         </table>
                     </text>
                     <entry>
@@ -311,6 +392,7 @@
                                     <code code="207Q00000X" codeSystem="2.16.840.1.113883.6.101" codeSystemName="Health Care Provider Taxonomy" displayName="Allopathic &amp; Osteopathic Physicians; Family Medicine" />
                                     <telecom use="WP" value="tel:555-555-1002"/>
                                     <assignedPerson>
+                                        <!-- Name variant of Henry Seven (same NPI 99999999): illustrates identifier-based entity collapse in the transform -->
                                         <name>
                                             <given>Henri</given>
                                             <family>SevenAct</family>
@@ -352,7 +434,7 @@
                                             <assignedPerson>
                                                 <name>
                                                     <given>Henry</given>
-                                                    <family>SevenObs</family>
+                                                    <family>Seven</family>
                                                 </name>
                                             </assignedPerson>
                                         </assignedAuthor>
@@ -400,6 +482,15 @@
                                                 </assignedAuthor>
                                             </author>
                                         </observation>
+                                    </entryRelationship>
+                                    <!-- v9: Date of Diagnosis Act (77975-1) added - sources condition-assertedDate (see Q-2) -->
+                                    <entryRelationship typeCode="COMP">
+                                        <act classCode="ACT" moodCode="EVN">
+                                            <templateId root="2.16.840.1.113883.10.20.22.4.502" extension="2022-06-01"/>
+                                            <code code="77975-1" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Earliest date of diagnosis"/>
+                                            <statusCode code="completed"/>
+                                            <effectiveTime value="20120806"/>
+                                        </act>
                                     </entryRelationship>
                                 </observation>
                             </entryRelationship>
@@ -717,7 +808,7 @@
                                         </content>
                                     </td>
                                     <td>
-                                        <content styleCode="xSecondary">Criticality: high criticality</content>
+                                        <content ID="criticality" styleCode="xSecondary">Criticality: high criticality</content>
                                     </td>
                                 </tr>
                             </tbody>
@@ -960,7 +1051,7 @@
                                     <participant typeCode="CSM">
                                         <participantRole classCode="MANU">
                                             <playingEntity classCode="MMAT">
-                                                <code code="762952008" displayName="Peanut" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT"/>
+                                                <code code="227219006" displayName="Eggplant" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT"/>
                                             </playingEntity>
                                         </participantRole>
                                     </participant>
@@ -1146,7 +1237,7 @@
                                         <manufacturedProduct classCode="MANU">
                                             <templateId root="2.16.840.1.113883.10.20.22.4.23" extension="2014-06-09"/>
                                             <templateId root="2.16.840.1.113883.10.20.22.4.23"/>
-                                            <id root="2a620155-9d11-439e-92b3-5d9815ff4ee8"/>
+                                            <id root="6b1f2a30-4c5d-4e6f-8a9b-100000000001"/>
                                             <manufacturedMaterial>
                                                 <code code="1190220" codeSystem="2.16.840.1.113883.6.88" codeSystemName="RxNorm" displayName="ACTUAT albuterol 0.1 MG/ACTUAT / ipratropium bromide 0.02 MG/ACTUAT Inhalation Spray"/>
                                             </manufacturedMaterial>
@@ -1172,7 +1263,7 @@
                                 <!-- **DRUG MONITORING ACT **-->
                                 <act classCode="ACT" moodCode="INT">
                                     <templateId root="2.16.840.1.113883.10.20.22.4.123" />
-                                    <id root="2a620155-9d11-439e-92b3-5d9815ff4ee8" />
+                                    <id root="6b1f2a30-4c5d-4e6f-8a9b-100000000002" />
                                     <code code="395170001" displayName="Medication monitoring" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED-CT" />
                                     <statusCode code="completed" />
                                     <effectiveTime >
@@ -1214,6 +1305,44 @@
                                 <statusCode code="completed"/>
                             </act>
                         </entryRelationship>
+                            <!-- v9: Medication Dispense added - demonstrates medication fill status (US Core MedicationDispense) -->
+                            <entryRelationship typeCode="REFR">
+                                <supply classCode="SPLY" moodCode="EVN">
+                                    <!-- Medication Dispense -->
+                                    <templateId root="2.16.840.1.113883.10.20.22.4.18" extension="2014-06-09" />
+                                    <templateId root="2.16.840.1.113883.10.20.22.4.18" />
+                                    <id root="4b12f7e0-2a9c-4d5e-8f3b-6c7d8e9f0a1b" />
+                                    <statusCode code="completed" />
+                                    <effectiveTime value="20130911" />
+                                    <repeatNumber value="1" />
+                                    <quantity value="1" />
+                                    <product>
+                                        <manufacturedProduct classCode="MANU">
+                                            <templateId root="2.16.840.1.113883.10.20.22.4.23" extension="2014-06-09"/>
+                                            <templateId root="2.16.840.1.113883.10.20.22.4.23"/>
+                                            <id root="8e5a3c1d-7f2b-4e6a-9d0c-1b2a3c4d5e6f"/>
+                                            <manufacturedMaterial>
+                                                <code code="1190220" codeSystem="2.16.840.1.113883.6.88" codeSystemName="RxNorm" displayName="ACTUAT albuterol 0.1 MG/ACTUAT / ipratropium bromide 0.02 MG/ACTUAT Inhalation Spray"/>
+                                            </manufacturedMaterial>
+                                        </manufacturedProduct>
+                                    </product>
+                                    <performer>
+                                        <assignedEntity>
+                                            <id root="2.16.840.1.113883.4.6" extension="6665554444"/>
+                                            <addr>
+                                                <streetAddressLine>2200 Pharmacy Way</streetAddressLine>
+                                                <city>Portland</city>
+                                                <state>OR</state>
+                                                <postalCode>97005</postalCode>
+                                            </addr>
+                                            <telecom use="WP" value="tel:+1(555)555-2200"/>
+                                            <representedOrganization>
+                                                <name>Community Pharmacy</name>
+                                            </representedOrganization>
+                                        </assignedEntity>
+                                    </performer>
+                                </supply>
+                            </entryRelationship>
                             <precondition typeCode="PRCN">
                                 <criterion>
                                     <templateId root="2.16.840.1.113883.10.20.22.4.25" extension="2014-06-09" />
@@ -1295,9 +1424,9 @@
                                         <manufacturedProduct classCode="MANU">
                                             <templateId root="2.16.840.1.113883.10.20.22.4.23" extension="2014-06-09"/>
                                             <templateId root="2.16.840.1.113883.10.20.22.4.23"/>
-                                            <id root="2a620155-9d11-439e-92b3-5d9815ff4ee8"/>
+                                            <id root="6b1f2a30-4c5d-4e6f-8a9b-100000000003"/>
                                             <manufacturedMaterial>
-                                                <code code="1190220" codeSystem="2.16.840.1.113883.6.88" codeSystemName="RxNorm" displayName="ACTUAT albuterol 0.1 MG/ACTUAT / ipratropium bromide 0.02 MG/ACTUAT Inhalation Spray"/>
+                                                <code code="1657066" codeSystem="2.16.840.1.113883.6.88" codeSystemName="RxNorm" displayName="4 ML bevacizumab 25 MG/ML Injection"/>
                                             </manufacturedMaterial>
                                         </manufacturedProduct>
                                     </product>
@@ -1477,14 +1606,55 @@
                                     </scopingEntity>
                                 </participantRole>
                             </participant>
+                            <!-- v9: indication added - demonstrates Procedure.reasonCode -->
+                            <entryRelationship typeCode="RSON">
+                                <observation classCode="OBS" moodCode="EVN">
+                                    <!-- Indication (V2) -->
+                                    <templateId root="2.16.840.1.113883.10.20.22.4.19" extension="2014-06-09"/>
+                                    <templateId root="2.16.840.1.113883.10.20.22.4.19"/>
+                                    <id root="0d6f2c7e-8b4a-4b9e-9a3d-5e1f2a3b4c5d"/>
+                                    <code code="404684003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Clinical finding"/>
+                                    <statusCode code="completed"/>
+                                    <effectiveTime>
+                                        <low value="2003"/>
+                                    </effectiveTime>
+                                    <value xsi:type="CD" code="111985007" codeSystem="2.16.840.1.113883.6.96" displayName="Chronic abdominal pain"/>
+                                </observation>
+                            </entryRelationship>
+                        </procedure>
+                    </entry>
+                    <!-- v9: SDOH intervention procedure added - US Core category sdoh fulfillment example -->
+                    <entry>
+                        <procedure classCode="PROC" moodCode="EVN">
+                            <!-- Procedure Activity Procedure -->
+                            <templateId root="2.16.840.1.113883.10.20.22.4.14" extension="2014-06-09" />
+                            <templateId root="2.16.840.1.113883.10.20.22.4.14" />
+                            <id root="7c2f0a9e-6d4b-4f1a-8c3e-9b5d7e1f2a30" />
+                            <code code="464031000124101" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Referral to food pantry program" />
+                            <statusCode code="completed" />
+                            <effectiveTime value="20161003" />
+                            <entryRelationship typeCode="RSON">
+                                <observation classCode="OBS" moodCode="EVN">
+                                    <!-- Indication (V2): the food-insecurity problem (see Problems section) -->
+                                    <templateId root="2.16.840.1.113883.10.20.22.4.19" extension="2014-06-09"/>
+                                    <templateId root="2.16.840.1.113883.10.20.22.4.19"/>
+                                    <id extension="68993" root="1.2.840.114350.1.13.6289.1.7.2.768076"/>
+                                    <code code="404684003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Clinical finding"/>
+                                    <statusCode code="completed"/>
+                                    <effectiveTime>
+                                        <low value="20100909"/>
+                                    </effectiveTime>
+                                    <value xsi:type="CD" code="445281000124101" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Nutrition impaired due to limited access to healthful foods (finding)"/>
+                                </observation>
+                            </entryRelationship>
                         </procedure>
                     </entry>
                     <entry>
                         <procedure classCode="PROC" moodCode="EVN">
                             <templateId root="2.16.840.1.113883.10.20.22.4.14" extension="2014-06-09" />
                             <templateId root="2.16.840.1.113883.10.20.22.4.14" />
-                            <id root="1.3.6.1.4.1.22812.3.2009316.3.4.7" extension="545069400001" />
-                            <id root="1.3.6.1.4.1.22812.3.2009316.3.4.7" extension="545069400003" />
+                            <id root="1.3.6.1.4.1.22812.3.2009316.3.4.7" extension="545069400002" />
+                            <id root="1.3.6.1.4.1.22812.3.2009316.3.4.7" extension="545069400004" />
                             <code code="252195001" codeSystem="2.16.840.1.113883.6.96" displayName="Exercise stress test">
                                 <originalText>
                                     <reference value="#_dfcf353c-538f-498a-9a53-80dda209e457" />
@@ -1519,7 +1689,7 @@
                                             <!-- ** Medication information ** -->
                                             <templateId root="2.16.840.1.113883.10.20.22.4.23" extension="2014-06-09"/>
                                             <templateId root="2.16.840.1.113883.10.20.22.4.23"/>
-                                            <id root="2a620155-9d11-439e-92b3-5d9815ff4ee8"/>
+                                            <id root="6b1f2a30-4c5d-4e6f-8a9b-100000000004"/>
                                             <manufacturedMaterial>
                                                 <code code="1649560" displayName="albuterol 0.09 mg/actuat inhaler" codeSystem="2.16.840.1.113883.6.88" codeSystemName="RxNorm"/>
                                             </manufacturedMaterial>
@@ -1625,10 +1795,10 @@
                                     <td>Completed</td>
                                 </tr>
                                 <tr ID="immun2">
-                                    <td ID="ImmunizationProduct_200">Influenza Virus Vaccine</td>
+                                    <td ID="ImmunizationProduct_200">Hepatitis B Vaccine</td>
                                     <td>1</td>
                                     <td>11/15/2015</td>
-                                    <td>Noo given (patient objection)</td>
+                                    <td>Not given (patient objection)</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1660,7 +1830,8 @@
                                             <originalText>
                                                 <reference value="#ImmunizationProduct_100"/>
                                             </originalText>
-                                            <translation code="49281-0422-50" codeSystem="2.16.840.1.113883.6.69" codeSystemName="NDC" displayName="Influenza vaccine"/>
+                                            <!-- v9: NDC updated to a code current in the FDA NDC publication (unpadded 10-digit form as published by FDA) -->
+                                        <translation code="49281-426-50" codeSystem="2.16.840.1.113883.6.69" codeSystemName="NDC" displayName="FLUZONE TRIVALENT NORTHERN HEMISPHERE"/>
                                         </code>
                                         <lotNumberText>1</lotNumberText>
                                     </manufacturedMaterial>
@@ -1828,12 +1999,21 @@
                                     <effectiveTime value="20151110" />
                                 </act>
                             </entryRelationship>
+                            <entryRelationship typeCode="RSON">
+                                <act classCode="ACT" moodCode="EVN">
+                                    <!-- Immunization Refusal Reason -->
+                                    <templateId root="2.16.840.1.113883.10.20.22.4.53" />
+                                    <id root="4f7a1c3e-5b2d-4e8a-9c6f-0d1e2f3a4b5c" />
+                                    <code code="PATOBJ" codeSystem="2.16.840.1.113883.5.8" codeSystemName="ActNoImmunizationReason" displayName="patient objection" />
+                                    <statusCode code="completed" />
+                                </act>
+                            </entryRelationship>
                             <precondition typeCode="PRCN">
                                 <criterion>
                                     <templateId root="2.16.840.1.113883.10.20.22.4.25" extension="2014-06-09" />
                                     <templateId root="2.16.840.1.113883.10.20.22.4.25" />
                                     <code code="ASSERTION" codeSystem="2.16.840.1.113883.5.4" />
-                                    <value xsi:type="CD" code="1002253002" codeSystem="2.16.840.1.113883.6.96" displayName="Immunization series imcomplete" />
+                                    <value xsi:type="CD" code="1002253002" codeSystem="2.16.840.1.113883.6.96" displayName="Immunization series incomplete" />
                                 </criterion>
                             </precondition>
                         </substanceAdministration>
@@ -1941,6 +2121,36 @@
                             <statusCode code="completed"/>
                             <effectiveTime value="20161003"/>
                             <value xsi:type="ST">Social drinker, 1-2 drinks per week</value>
+                        </observation>
+                    </entry>
+                    <!-- v9: occupation + industry added (ODH Basic Occupation / Basic Industry observations).
+                         ODH value coding reuses the published US Core occupation example pair (the verifiable codes available). -->
+                    <entry>
+                        <observation classCode="OBS" moodCode="EVN">
+                            <templateId root="2.16.840.1.113883.10.20.22.4.503" extension="2023-05-01"/>
+                            <id root="8a1b3c5d-6e7f-4a9b-8c0d-4e5f6a7b8092"/>
+                            <code code="11341-5" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="History of occupation"/>
+                            <statusCode code="completed"/>
+                            <effectiveTime>
+                                <low value="1969"/>
+                                <high value="2009"/>
+                            </effectiveTime>
+                            <value xsi:type="CD" code="31-1014.00.007136" displayName="Certified Nursing Assistant (CNA) [Nursing Assistants]" codeSystem="2.16.840.1.114222.4.5.327" codeSystemName="Occupational Data for Health (ODH)"/>
+                            <entryRelationship typeCode="REFR">
+                                <!-- Basic Industry Observation -->
+                                <observation classCode="OBS" moodCode="EVN">
+                                    <templateId root="2.16.840.1.113883.10.20.22.4.38" extension="2022-06-01"/>
+                                    <templateId root="2.16.840.1.113883.10.20.22.4.504" extension="2023-05-01"/>
+                                    <id root="0c2d4e6f-8a9b-4c1d-9e2f-5a6b7c8d90a3"/>
+                                    <code code="86188-0" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="History of occupation industry"/>
+                                    <statusCode code="completed"/>
+                                    <effectiveTime>
+                                        <low value="1969"/>
+                                        <high value="2009"/>
+                                    </effectiveTime>
+                                    <value xsi:type="CD" code="621610.008495" displayName="Home nursing services" codeSystem="2.16.840.1.114222.4.5.327" codeSystemName="Occupational Data for Health (ODH)"/>
+                                </observation>
+                            </entryRelationship>
                         </observation>
                     </entry>
                 </section>
@@ -2163,6 +2373,50 @@
                                 </observation>
                             </component>
                             <!-- components removed to simplify example -->
+                        </organizer>
+                    </entry>
+                    <!-- v9: imaging result added - demonstrates USCDI Diagnostic Imaging (Test = DiagnosticReport.code; Report = narrative/presentedForm).
+                         Organizer author is the full representation (time, practitioner, organization): feeds DiagnosticReport.issued and performer.
+                         Real-world documents often carry partial shapes (organization-only agent, or time with a null-flavored agent); those are implied subsets of this example. -->
+                    <entry>
+                        <organizer classCode="BATTERY" moodCode="EVN">
+                            <templateId root="2.16.840.1.113883.10.20.22.4.1" extension="2015-08-01"/>
+                            <templateId root="2.16.840.1.113883.10.20.22.4.1"/>
+                            <id root="3a7e9c5b-1d2f-4a8e-b6c0-4f5a6b7c8d9e"/>
+                            <code code="36643-5" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="XR Chest 2 Views"/>
+                            <statusCode code="completed"/>
+                            <effectiveTime value="20120806"/>
+                            <author>
+                                <templateId root="2.16.840.1.113883.10.20.22.4.119"/>
+                                <time value="20120806143000-0800"/>
+                                <assignedAuthor>
+                                    <id root="2.16.840.1.113883.4.6" extension="1112223334"/>
+                                    <code code="2085R0202X" codeSystem="2.16.840.1.113883.6.101" codeSystemName="Health Care Provider Taxonomy" displayName="Diagnostic Radiology"/>
+                                    <telecom use="WP" value="tel:+1(555)555-3030"/>
+                                    <assignedPerson>
+                                        <name>
+                                            <given>Raymond</given>
+                                            <family>Reader</family>
+                                            <suffix>MD</suffix>
+                                        </name>
+                                    </assignedPerson>
+                                    <representedOrganization>
+                                        <id root="2.16.840.1.113883.4.6" extension="1098765432"/>
+                                        <name>Portland Imaging Associates</name>
+                                    </representedOrganization>
+                                </assignedAuthor>
+                            </author>
+                            <component>
+                                <observation classCode="OBS" moodCode="EVN">
+                                    <templateId root="2.16.840.1.113883.10.20.22.4.2" extension="2015-08-01"/>
+                                    <templateId root="2.16.840.1.113883.10.20.22.4.2"/>
+                                    <id root="5c8b0d2e-9f4a-4c6b-8e1d-2a3b4c5d6e7f"/>
+                                    <code code="36643-5" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="XR Chest 2 Views"/>
+                                    <statusCode code="completed"/>
+                                    <effectiveTime value="20120806"/>
+                                    <value xsi:type="ST">Focal consolidation in the right lower lobe consistent with pneumonia. No pleural effusion or pneumothorax. Stable cardiomediastinal silhouette.</value>
+                                </observation>
+                            </component>
                         </organizer>
                     </entry>
                 </section>
@@ -2403,6 +2657,26 @@
                                     </assignedPerson>
                                 </assignedEntity>
                             </performer>
+                            <!-- v9: author participation added - demonstrates the Provenance resource (overflow) example per D-hdr-8 -->
+                            <author>
+                                <templateId root="2.16.840.1.113883.10.20.22.4.119"/>
+                                <time value="201208151030-0800"/>
+                                <assignedAuthor>
+                                    <id root="2.16.840.1.113883.4.6" extension="12345678910"/>
+                                    <code code="207R00000X" codeSystem="2.16.840.1.113883.6.101" codeSystemName="Health Care Provider Taxonomy" displayName="Internal Medicine"/>
+                                    <telecom use="WP" value="tel:+1(555)555-1002"/>
+                                    <assignedPerson>
+                                        <name>
+                                            <prefix>Dr.</prefix>
+                                            <given>Samir</given>
+                                            <family>Khan</family>
+                                        </name>
+                                    </assignedPerson>
+                                    <representedOrganization>
+                                        <name>Community Urgent Care</name>
+                                    </representedOrganization>
+                                </assignedAuthor>
+                            </author>
                             <participant typeCode="LOC">
                                 <participantRole classCode="SDLOC">
                                     <templateId root="2.16.840.1.113883.10.20.22.4.32"/>
@@ -2472,7 +2746,7 @@
                                                     <assignedPerson>
                                                         <name>
                                                             <given>Henry</given>
-                                                            <family>SevenObs</family>
+                                                            <family>Seven</family>
                                                         </name>
                                                     </assignedPerson>
                                                 </assignedAuthor>
@@ -2604,7 +2878,7 @@
                             <code code="34109-9" codeSystem="2.16.840.1.113883.6.1" displayName="Note">
                                 <translation code="34117-2" codeSystem="2.16.840.1.113883.6.1" displayName="History and physical note"/>
                             </code>
-                            <text>76-year-old Hispanic female with PMH of asthma, obesity, pneumonia (resolved), and food insecurity. Currently on albuterol inhaler. Pacemaker implanted 2011. Colonoscopy 2003. Current every day smoker. Alert and oriented. BMI 32.4.</text>
+                            <text>69-year-old Hispanic female with PMH of asthma, obesity, pneumonia (resolved), and food insecurity. Currently on albuterol inhaler. Pacemaker implanted 2011. Colonoscopy 2003. Current every day smoker. Alert and oriented. BMI 32.4.</text>
                             <statusCode code="completed"/>
                             <effectiveTime value="20161003"/>
                             <author>
@@ -2755,6 +3029,41 @@
                                 </observation>
                             </entryRelationship>
                         </act>
+                    </entry>
+                </section>
+            </component>
+            <!-- v9: Goals Section added - goal references the food-insecurity problem (Goal.addresses) -->
+            <component>
+                <section>
+                    <templateId root="2.16.840.1.113883.10.20.22.2.60"/>
+                    <code code="61146-7" codeSystem="2.16.840.1.113883.6.1" displayName="Goals"/>
+                    <title>Goals</title>
+                    <text>
+                        <list>
+                            <item>Achieve food security: connect with community food resources (addresses food insecurity concern)</item>
+                        </list>
+                    </text>
+                    <entry>
+                        <observation classCode="OBS" moodCode="GOL">
+                            <!-- Goal Observation -->
+                            <templateId root="2.16.840.1.113883.10.20.22.4.121"/>
+                            <id root="2e5f7a9c-4d6b-4e8f-a0b2-3c4d5e6f7081"/>
+                            <code code="88124-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Food insecurity risk [HVS]"/>
+                            <statusCode code="active"/>
+                            <effectiveTime value="20161003"/>
+                            <value xsi:type="CD" code="1078229009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Food security"/>
+                            <!-- References the food-insecurity problem observation in the Problems section -->
+                            <entryRelationship typeCode="REFR">
+                                <act classCode="ACT" moodCode="EVN">
+                                    <!-- Entry Reference -->
+                                    <templateId root="2.16.840.1.113883.10.20.22.4.122"/>
+                                    <id extension="68993" root="1.2.840.114350.1.13.6289.1.7.2.768076"/>
+                                    <id root="093A5380-00CE-11E6-B4C5-0050568B000B" extension="1.1"/>
+                                    <code nullFlavor="NP"/>
+                                    <statusCode code="completed"/>
+                                </act>
+                            </entryRelationship>
+                        </observation>
                     </entry>
                 </section>
             </component>
@@ -2911,6 +3220,43 @@
                     </entry>
                 </section>
             </component>
+            <!-- v9: Functional Status Section added - instrument-derived functional (fall risk) and disability (ADL) assessments -->
+            <component>
+                <section>
+                    <templateId root="2.16.840.1.113883.10.20.22.2.14" extension="2014-06-09"/>
+                    <templateId root="2.16.840.1.113883.10.20.22.2.14"/>
+                    <code code="47420-5" codeSystem="2.16.840.1.113883.6.1" displayName="Functional status assessment note"/>
+                    <title>Functional Status</title>
+                    <text>
+                        <list>
+                            <item>Fall risk (Morse Fall Scale): 25 (low risk), assessed October 3, 2016</item>
+                            <item>Activities of daily living (Barthel Index): 95 (independent), assessed October 3, 2016</item>
+                        </list>
+                    </text>
+                    <entry>
+                        <observation classCode="OBS" moodCode="EVN">
+                            <templateId root="2.16.840.1.113883.10.20.22.4.69"/>
+                            <templateId root="2.16.840.1.113883.10.20.22.4.69" extension="2022-06-01"/>
+                            <id root="9b3c5e7d-2f4a-4b6c-8d0e-1a2b3c4d5e60"/>
+                            <code code="59460-6" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Fall risk total [Morse Fall Scale]"/>
+                            <statusCode code="completed"/>
+                            <effectiveTime value="20161003"/>
+                            <value xsi:type="INT" value="25"/>
+                        </observation>
+                    </entry>
+                    <entry>
+                        <observation classCode="OBS" moodCode="EVN">
+                            <templateId root="2.16.840.1.113883.10.20.22.4.69"/>
+                            <templateId root="2.16.840.1.113883.10.20.22.4.69" extension="2022-06-01"/>
+                            <id root="1d4e6f8a-3b5c-4d7e-9f0a-2b3c4d5e6f70"/>
+                            <code code="96761-2" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Total score Barthel Index"/>
+                            <statusCode code="completed"/>
+                            <effectiveTime value="20161003"/>
+                            <value xsi:type="INT" value="95"/>
+                        </observation>
+                    </entry>
+                </section>
+            </component>
             <!-- Health Status/Assessments Section (Mental Status) -->
             <component>
                 <section>
@@ -2975,6 +3321,18 @@
                         <value xsi:type="CD" code="68" displayName="Cow Creek Band of Umpqua Tribe of Indians" codeSystem="2.16.840.1.113883.5.140" codeSystemName="TribalEntityUS"/>
                     </observation>
                 </entry>
+                    <!-- v9: PHQ-2 added - instrument-derived assessment (US Core Screening Assessment Observation) -->
+                    <entry>
+                        <observation classCode="OBS" moodCode="EVN">
+                            <templateId root="2.16.840.1.113883.10.20.22.4.69"/>
+                            <templateId root="2.16.840.1.113883.10.20.22.4.69" extension="2022-06-01"/>
+                            <id root="6e2d4f8a-0b1c-4d3e-9f5a-7b8c9d0e1f2a"/>
+                            <code code="55758-7" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Patient Health Questionnaire 2 item (PHQ-2) total score [Reported]"/>
+                            <statusCode code="completed"/>
+                            <effectiveTime value="20161003"/>
+                            <value xsi:type="INT" value="1"/>
+                        </observation>
+                    </entry>
                 <!-- Pregnancy Status -->
                     <entry>
                         <observation classCode="OBS" moodCode="EVN">
