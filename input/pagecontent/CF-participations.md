@@ -88,6 +88,16 @@ a PGD-headed document whose author resolves to row 6 warrants an information-lev
 OperationOutcome issue, not a different mapping. Name matching against the recordTarget
 is deliberately excluded (no demographic matching, per the entity-collapse rules).
 
+### Author time: native elements first
+
+When an entry carries an `/author` participation, the transform prefers the target resource's own ("native") elements over a Provenance resource:
+
+1. The author's identity maps to the resource's native participation element where one exists (`Condition.recorder`, `DiagnosticReport.performer`, `MedicationRequest.requester`, `Goal.expressedBy`, …), with the author's organization carried by the referenced PractitionerRole.
+2. The author's time maps to the resource's native time element where one exists: `Condition.recordedDate`, `MedicationRequest.authoredOn`, and `issued` on Observation and DiagnosticReport.
+3. A **Provenance** resource ([US Core Provenance](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-provenance.html)) is created only when the resource has **no** native slot for the information — not when a native slot merely holds a different value. Encounter is the worked example: see [Encounters](./CF-encounters.html#entry-author--provenance). US Core 10 takes the same direction, omitting Provenance guidance for profiles "typically not associated with individual authorship."
+
+This mirrors CDA context conduction: most entries inherit the header author, and only an entry-level assertion that differs from the header needs its own representation.
+
 ### Mapping functionCode & time
 In most cases the `<functionCode>` and `<time>` properties correspond to fields in the resource that is referencing the practitioner. For example, Encounter.participant.individual points to Practitioner, while CDA's `<functionCode>` would map to Encounter.participant.type. Likewise, `<time>` often maps to fields like `recorded` or `assertedDate`. For a document author, `<time>` maps to the `author-time` extension on `Composition.author` (see the [US Realm Header](StructureDefinition-US-Realm-Header.html) profile) and to `Provenance.recorded`.
 

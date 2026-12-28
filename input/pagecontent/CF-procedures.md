@@ -32,6 +32,17 @@ Procedure Activity Observation is a CDA Observation class, and it can best be re
 
 1\. XPath abbrievated for C-CDA Procedure as: <br/> ClinicalDocument/component/structuredBody/component/section[code/@code="47519-4"]/entry/procedure
 
+### Reason
+
+|C-CDA|FHIR<br/>[Procedure](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-procedure.html)|Transform Steps|
+|:----|:----|:----|
+|/entryRelationship[@typeCode="RSON"]/observation<br/>([Indication](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-Indication.html))<br/>/value|.reasonCode|[CDA coding ↔ FHIR CodeableConcept](mappingGuidance.html#cda-coding--fhir-codeableconcept)|
+|Indication /id matching a problem entry elsewhere in the document|.reasonReference|When the indication's `id` matches a Problem Observation (identifier match), reference the resulting Condition instead of (or in addition to) `.reasonCode`.|
+
+### SDOH Intervention Procedures
+
+When the procedure `/code` is an SDOH intervention (a member of the Gravity Project intervention value sets, e.g. `464031000124101` Referral to food pantry program), add `.category` = `sdoh` from [US Core Category](https://hl7.org/fhir/us/core/CodeSystem-us-core-category.html). `Procedure.category` is 0..1 in FHIR R4, so this is the single category. US Core's category guidance for Procedure is thinner than for Observation and ServiceRequest; this IG applies the category deliberately as the USCDI-fulfillment signal (see DECISIONS D-uscdi-1).
+
 ### Example
 
 The example below is generated from the canonical Myra Jones CCD (procedure-history entry with ICD-9/ICD-10/local translations and target site) and the published FHIR example instance, verified on every build. The section also contains colonoscopy, exercise-stress-test, and SDOH education entries for future variety.

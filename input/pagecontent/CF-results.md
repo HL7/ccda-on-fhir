@@ -15,7 +15,8 @@ Observation values are generic - they can be of any CDA type in CDA, and *almost
 |/statusCode|.status|[CDA Result Status → FHIR Report Status](./ConceptMap-CF-ResultReportStatus.html)
 |/effectiveTime|.effectiveDateTime<br/>or<br/>.effectivePeriod|If low and high are identical, use effectiveDateTime. If organizer/effectiveTime is missing, use the earliest and latest observation/effectiveTime as the source of the mapping.<br/>[CDA ↔ FHIR Time/Dates](mappingGuidance.html#cda--fhir-timedates)
 |/specimen|.specimen|[See below](#c-cda-specimen-to-fhir-specimen)
-|/author|**[Provenance](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-provenance.html)**|[CDA ↔ FHIR Provenance](mappingGuidance.html#cda--fhir-provenance)|
+|/author/time|.issued|DiagnosticReport carries author time natively; no Provenance resource is created. See [author guidance](CF-participations.html#author-time-native-elements-first).
+|/author/assignedAuthor|.performer|When the agent is usable (a real person or organization), map per [Header (Participations & Relationships)](CF-participations.html). A null-flavored agent leaves `.performer` absent — the time still maps to `.issued`.
 |**[Result Observation](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-ResultObservation.html)**<br/>/component/observation|.result|See following table
 |**[Specimen Collection Procedure](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-SpecimenCollectionProcedure.html)**<br/>/component/procedure[code/@code=17636008]|.specimen|[See below](#c-cda-specimen-to-fhir-specimen)
 
@@ -39,7 +40,8 @@ Observation values are generic - they can be of any CDA type in CDA, and *almost
 |/methodCode|.method|[CDA coding ↔ FHIR CodeableConcept](mappingGuidance.html#cda-coding--fhir-codeableconcept)|
 |/targetSiteCode|.bodySite|[CDA coding ↔ FHIR CodeableConcept](mappingGuidance.html#cda-coding--fhir-codeableconcept)|
 |/specimen|.specimen|[See below](#c-cda-specimen-to-fhir-specimen)
-|/author|**[Provenance](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-provenance.html)**|[CDA ↔ FHIR Provenance](mappingGuidance.html#cda--fhir-provenance)|
+|/author/time|.issued|Observation carries author time natively; no Provenance resource is created. See [author guidance](CF-participations.html#author-time-native-elements-first).
+|/author/assignedAuthor|.performer|When the agent is usable; a null-flavored agent leaves `.performer` absent.
 |/referenceRange/observationRange/interpretationCode|**Not Supported**|FHIR expects reference ranges to be "normal" ranges. If C-CDA includes multiple reference ranges, only map the one with interpretationCode = `"N"`.
 |/referenceRange/observationRange/value[xsi:type=IVL_PQ]|.referenceRange.low<br/>&<br/>.referenceRange.high|
 |/referenceRange/observationRange/value[xsi:type=ST]<br/>or<br/>/referenceRange/observationRange/text|.referenceRange.text|
@@ -59,6 +61,17 @@ C-CDA also defines a [Specimen Collection Procedure](https://hl7.org/cda/us/ccda
 |/specimenRole/specimenPlayingEntity/desc|.note|
 |**C-CDA [Specimen Collection Procedure](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-SpecimenCollectionProcedure.html)**<br/>/targetSiteCode|.collection.bodySite|[CDA coding ↔ FHIR CodeableConcept](mappingGuidance.html#cda-coding--fhir-codeableconcept)|
 |**C-CDA [Specimen Condition Observation](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-SpecimenConditionObservation.html)**<br/>/value|.condition|[CDA coding ↔ FHIR CodeableConcept](mappingGuidance.html#cda-coding--fhir-codeableconcept)|
+
+### Diagnostic Imaging
+
+A Result Organizer whose code is from the radiology domain (LOINC class `RAD`, e.g. `36643-5` XR Chest 2 Views) routes to the [US Core DiagnosticReport for Report and Note Exchange](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-diagnosticreport-note.html) rather than the Lab profile — the same value-set-membership routing used in the organizer table above. The two USCDI Diagnostic Imaging elements land on one resource:
+
+|USCDI element|C-CDA|FHIR|Transform Steps|
+|:----|:----|:----|:----|
+|Diagnostic Imaging Test|/code|.code|What was performed; `.category` is `LP29684-5` (Radiology)|
+|Diagnostic Imaging Report|narrative text referenced by the organizer's observations<br/>or<br/>/component/observation/value[xsi:type=ST]|.presentedForm (base64 text)<br/>or<br/>.conclusion|The interpreted content. A narrative-only report needs no component result observations.|
+
+Organizer `/author` maps as in the organizer table: time → `.issued`, usable agent → `.performer`.
 
 ### Example
 

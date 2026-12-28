@@ -1,0 +1,17 @@
+<link rel="stylesheet" href="colors.css">
+
+This page provides a mapping from CDA to FHIR. For guidance on how to read the table below, see [Reading the C-CDA ↔ FHIR Mapping Pages](./mappingGuidance.html).
+
+Each [Goal Observation](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-GoalObservation.html) in the Goals Section maps to one [US Core Goal](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-goal.html).
+
+### C-CDA Goal Observation to FHIR Goal
+
+|C-CDA<br/>[Goal Observation](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-GoalObservation.html)|FHIR<br/>[Goal](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-goal.html)|Transform Steps|
+|:----|:----|:----|
+|/id|.identifier|[CDA id ↔ FHIR identifier](mappingGuidance.html#cda-id--fhir-identifier)|
+|/statusCode|.lifecycleStatus|`active` → `active`; `completed` → `completed`. C-CDA carries no achievement information, so `.achievementStatus` is not populated.|
+|/code and /value|.description|FHIR requires a single description. Prefer the `/value` when present (coded or text), carrying `/code` as an additional coding when it adds meaning; fall back to the referenced narrative text.|
+|recordTarget|.subject|The document's patient|
+|/effectiveTime|.startDate|`low/@value` or `@value`; [CDA ↔ FHIR Time/Dates](mappingGuidance.html#cda--fhir-timedates)|
+|/author|.expressedBy|A patient author becomes a Patient reference (goals are often patient-stated); a provider author becomes a Practitioner reference. Author time has no Goal slot and no native carrier; see [author guidance](CF-participations.html#author-time-native-elements-first).|
+|/entryRelationship[@typeCode="REFR"]/act<br/>([Entry Reference](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-EntryReference.html))|.addresses|Resolve the referenced `id` within the document (identifier match). A referenced problem or health concern becomes the Condition referenced here.|

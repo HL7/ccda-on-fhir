@@ -75,6 +75,22 @@ MedicationRequest (and other resources) may represent the medication as a simple
 |/consumable/manufacturedProduct/manufacturerOrganization|**[Organization](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-organization.html)**<br/>.manufacturer|
 |**[Drug Vehicle](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-DrugVehicle.html)**<br/>/participant[@typeCode="CSM"]/playingEntity/code|.ingredient.itemCodeableConcept|Set `.isActive = false`<br/>[CDA coding ↔ FHIR CodeableConcept](mappingGuidance.html#cda-coding--fhir-codeableconcept)
 
+### C-CDA to FHIR (MedicationDispense)
+
+A [Medication Dispense](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-MedicationDispense.html) (`supply` with `moodCode="EVN"`, an entryRelationship of the Medication Activity) maps to [US Core MedicationDispense](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-medicationdispense.html) and carries the USCDI medication fill status in `.status`.
+
+|C-CDA<br/>[Medication Dispense](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-MedicationDispense.html)|FHIR<br/>[MedicationDispense](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-medicationdispense.html)|Transform Steps|
+|:----|:----|:----|
+|/id|.identifier|[CDA id ↔ FHIR identifier](mappingGuidance.html#cda-id--fhir-identifier)|
+|/statusCode|.status|`completed` → `completed`; `active` → `in-progress`; `aborted` → `stopped`|
+|/effectiveTime|.whenHandedOver|[CDA ↔ FHIR Time/Dates](mappingGuidance.html#cda--fhir-timedates)|
+|/quantity|.quantity|[CDA ↔ FHIR Quantity](mappingGuidance.html#cda--fhir-quantity)|
+|/product/manufacturedProduct|.medicationCodeableConcept|Same medication mapping as the Medication Activity|
+|/performer/assignedEntity|.performer.actor|The dispensing pharmacy maps per [Header (Participations & Relationships)](CF-participations.html) — an Organization when only `representedOrganization` is populated|
+|containing Medication Activity|.authorizingPrescription|Reference the MedicationRequest produced from the containing Medication Activity|
+|recordTarget|.subject|The document's patient|
+|/repeatNumber|not mapped|FHIR models each fill as its own MedicationDispense; a single dispense event carries no fills-remaining count|
+
 ### Example
 
 The example below is generated from the canonical Myra Jones CCD and the published FHIR example instances, and is verified against them on every build (values shown are checked pairs; see the project decision log for content decisions). The medication is represented as a referenced Medication resource; the commented block illustrates the medicationCodeableConcept alternative.

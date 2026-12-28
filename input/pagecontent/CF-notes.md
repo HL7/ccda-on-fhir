@@ -19,6 +19,10 @@ Clinical Notes may appear in their own section or as an entry in any open sectio
 |/entryRelationship[@typeCode=COMP]/encounter<br/>or<br/>Parent `<encounter>` element<br/>or<br/>`<encompassingEncounter>`|.context.encounter|If the Note Activity includes an entryRelationship to an Encounter Activity (or an `<encounter>` element with an `<id>` referencing an Encounter Activity elsewhere in the document), that is the context.encounter. If no entryRelationship is present, but the Note Activity is itself an entryRelationship underneath an Encounter Activity, use that. If neither are true, but the document contains an `<encompassingEncounter>`, that is the encounter for entire document (see [context conduction](https://hl7.org/cda/stds/core/overview.html#technical-aspects-of-cda-context)) and should be used.<br/>[CDA → FHIR Encounters](CF-encounters.html)
 |/reference/externalDocument/id|.relatesTo.target.identifier|[CDA id ↔ FHIR identifier](mappingGuidance.html#cda-id--fhir-identifier)|
 
+### Narrative-only notes
+
+A note may travel in CDA as section narrative with no Note Activity entry. That is legal CDA, but there is nothing to map: the narrative travels in `Composition.section.text`, and no DocumentReference is created — synthesizing one would invent a type, date, and author the source does not assert. A DocumentReference requires a Note Activity.
+
 ### Example
 
 The example below is generated from the canonical Myra Jones CCD (consultation Note Activity) and the published FHIR example instance, verified on every build. The attachment carries the note narrative (resolved from the CDA text reference) as base64 text/plain per the narrative-conversion rule. v8's other note activities can gain instances the same way.

@@ -24,6 +24,19 @@ Encounter Activities in the Encounters Section (or elsewhere in the document, su
 |**[Encounter Diagnosis](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-EncounterDiagnosis.html)** <sup>(b)</sup><br/>/entryRelationship/act[code/@code="29308-4"]/observation|**[Encounter Diagnosis](https://hl7.org/fhir/us/core/StructureDefinition-us-core-condition-encounter-diagnosis.html)**<br/>&<br/>.diagnosis.condition|The observation maps identically to [CDA → FHIR Problems](./CF-problems.html).<br/>Since this is an encounter diagnosis, the `Observation.category` should be set to `encounter-diagnosis`.
 
 
+### Entry author → Provenance
+
+Encounter is the overflow case in this IG's author-time design: the FHIR Encounter resource has no native slot for who recorded the encounter or when. An `/author` participation on the Encounter Activity therefore maps to a [US Core Provenance](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-provenance.html) resource — the only entry-level situation on this page that creates one.
+
+|C-CDA<br/>Encounter Activity /author|FHIR<br/>[Provenance](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-provenance.html)|Transform Steps|
+|:----|:----|:----|
+||.target|The Encounter produced from this entry|
+|/time|.recorded|[CDA ↔ FHIR Time/Dates](mappingGuidance.html#cda--fhir-timedates)|
+|/assignedAuthor|.agent.who|Practitioner (or Patient / RelatedPerson / Device) per [Header (Participations & Relationships)](CF-participations.html)|
+|/assignedAuthor/representedOrganization|.agent.onBehalfOf|The author's organization|
+
+For every other resource on the element-map pages, author time lands in a native element (e.g. `recordedDate`, `issued`) and no Provenance resource is created: see [author time guidance](CF-participations.html#author-time-native-elements-first).
+
 ### Example
 
 The example below is generated from the canonical Myra Jones CCD (urgent-care encounter) and the published FHIR example instances, verified on every build. It demonstrates all five USCDI-3 Encounter Information elements; the encounter diagnosis becomes a separate Condition conforming to us-core-condition-encounter-diagnosis.

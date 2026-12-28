@@ -61,6 +61,21 @@ In US Core, Pregnancy Intent was first defined in version 6.
 |/value|.valueCodeableConcept|Value sets are the same<br/>[CDA coding ↔ FHIR CodeableConcept](mappingGuidance.html#cda-coding--fhir-codeableconcept)|
 |/value/@nullFlavor=UNK|.valueCodeableConcept|Unknown becomes an actual value with system = `http://terminology.hl7.org/CodeSystem/v3-NullFlavor`. Any other nullFlavors should use a data-absent-reason extension.
 
+### C-CDA Occupation and Industry to FHIR Occupation Observation
+
+The ODH [Basic Occupation Observation](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-BasicOccupationObservation.html) (with a nested [Basic Industry Observation](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-BasicIndustryObservation.html)) maps to a single [US Core Observation Occupation](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-occupation.html): the industry becomes a component, not a second resource.
+
+|C-CDA<br/>[Basic Occupation Observation](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-BasicOccupationObservation.html)|FHIR<br/>[Occupation Observation](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-occupation.html)|Transform Steps|
+|:----|:----|:----|
+|/id|.identifier|[CDA id ↔ FHIR identifier](mappingGuidance.html#cda-id--fhir-identifier)|
+||.category|Fixed to `social-history`|
+|/code|.code|`11341-5` on both sides|
+|/effectiveTime|.effectivePeriod|low = start of occupation; an absent high means current. [CDA ↔ FHIR Time/Dates](mappingGuidance.html#cda--fhir-timedates)|
+|/value|.valueCodeableConcept|ODH occupation coding (same code system both sides)|
+|/entryRelationship[@typeCode="REFR"]/observation<br/>([Basic Industry Observation](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-BasicIndustryObservation.html))/value|.component[code=`86188-0`].valueCodeableConcept|ODH industry coding|
+
+SDOH screening instruments hosted in Social History (e.g. Hunger Vital Sign) are Assessment Scale Observations: see [Health Status Assessments](./CF-assessments.html).
+
 ### Example
 
 The example below is generated from the canonical Myra Jones CCD (smoking status observation) and the published FHIR example instance, verified on every build. The section's other entries (tribal affiliation, sexual orientation, gender identity, pregnancy status, disability status) are candidates for further examples per the USCDI-3 coverage list.
