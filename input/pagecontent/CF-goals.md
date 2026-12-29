@@ -9,7 +9,7 @@ Each [Goal Observation](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-Go
 |C-CDA<br/>[Goal Observation](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-GoalObservation.html)|FHIR<br/>[Goal](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-goal.html)|Transform Steps|
 |:----|:----|:----|
 |/id|.identifier|[CDA id ↔ FHIR identifier](mappingGuidance.html#cda-id--fhir-identifier)|
-|/statusCode|.lifecycleStatus|`active` → `active`; `completed` → `completed`. C-CDA carries no achievement information, so `.achievementStatus` is not populated.|
+|/statusCode|.lifecycleStatus|[CDA Goal statusCode → FHIR Goal lifecycleStatus](ConceptMap-CF-GoalLifecycleStatus.html). C-CDA carries no achievement information, so `.achievementStatus` is not populated.|
 |/code and /value|.description|FHIR requires a single description. Prefer the `/value` when present (coded or text), carrying `/code` as an additional coding when it adds meaning; fall back to the referenced narrative text.|
 |recordTarget|.subject|The document's patient|
 |/effectiveTime|.startDate|`low/@value` or `@value`; [CDA ↔ FHIR Time/Dates](mappingGuidance.html#cda--fhir-timedates)|
