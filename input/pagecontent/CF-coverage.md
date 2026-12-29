@@ -8,6 +8,7 @@ In the C-CDA Payers Section, the [Coverage Activity](https://hl7.org/cda/us/ccda
 
 |C-CDA<br/>[Policy Activity](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-PolicyActivity.html)|FHIR<br/>[Coverage](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-coverage.html)|Transform Steps|
 |:----|:----|:----|
+|Coverage Activity /effectiveTime|.extension:<br/>[Coverage Verified Date](StructureDefinition-coverage-verified-date.html)|The point in time when coverage was checked; it applies to all policies in the Coverage Activity, so the same value lands on each Coverage resource produced from them. FHIR Coverage has no native element for this; this guide defines an extension.|
 |/id|.identifier|[CDA id ↔ FHIR identifier](mappingGuidance.html#cda-id--fhir-identifier)|
 |/statusCode||The act's `completed` status describes the record, not the coverage. Set `.status` to `active` when the coverage participant's time range includes the document time; otherwise `cancelled`.|
 |/code|.type|Both sides use the Source of Payment Typology; [CDA coding ↔ FHIR CodeableConcept](mappingGuidance.html#cda-coding--fhir-codeableconcept)|

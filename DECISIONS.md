@@ -775,3 +775,19 @@ inverse row due when the FHIR→CDA care team page exists. Myra's member act
 (active) will demonstrate it in the FSH stage. Related: participant.role is
 sourced from performer/sdtc:functionCode (446050000 added to Myra v9);
 assignedEntity/code maps to PractitionerRole.code.
+
+## D-cov-1 — Coverage verification date extension [approved 2026-12-29]
+
+C-CDA Coverage Activity SHOULD carry effectiveTime = "the point in time when
+the coverage was checked for a patient, and applies for all policies within
+the coverage activity" (CONF:4537-33064). FHIR Coverage has no home for it:
+period is validity, meta.lastUpdated is record maintenance, and the concept's
+native resource (CoverageEligibilityResponse) is workflow we don't fabricate
+from a document. Searched Da Vinci HRex/PDex, CARIN, core and cross-version
+extensions (2026-12): nothing standard exists. Defined IG extension
+`coverage-verified-date` (context Coverage, valueDateTime). Map row on
+CF-coverage; one Coverage Activity timestamp fans out to each Coverage
+produced from its Policy Activities. Myra v9 gains the effectiveTime
+(previously missing the SHOULD) to demonstrate. Also corrected on review:
+the Coverage wrapper's roles are payer precedence (sequenceNumber) AND the
+check-event timestamp — not ordering alone.
