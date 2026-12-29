@@ -7,7 +7,7 @@ These maps obtain for Medication Activity entries in the Medications section, in
 <div xmlns="http://www.w3.org/1999/xhtml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 	<blockquote class="stu-note">
 		<b>Medications to MedicationRequest</b>
-		<p>Please consult the Medications section in the <a href="mappingIssues.html#medications">Known Issues</a> page.</p>
+		<p>Please consult the Medications section in the <a href="mappingIssues.html#medication--us-core-guidance">Known Issues</a> page.</p>
 	</blockquote>
 </div>
 
@@ -31,9 +31,9 @@ The C-CDA Example Search site maintains a document of [Common Medication Frequen
 
 |C-CDA¹<br>[Medication Activity substanceAdministration](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-MedicationActivity.html)|FHIR<br>[MedicationRequest](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-medicationrequest.html)|Transform Steps|
 |:----|:----|:----|
-|(no CDA source)|.intent = `plan` (fixed)|Uniform for all entries in scope; see [Known Issues](mappingIssues.html#medications). `reported[x]` is not populated.|
+|(no CDA source)|.intent = `plan` (fixed)|Uniform for all entries in scope; see [Known Issues](mappingIssues.html#medication--us-core-guidance). `reported[x]` is not populated.|
 |/@moodCode|(not mapped)|Mood is not used in mapping; status suffices (see below).|
-|/@negationInd="true"|set .doNotPerform=true|Open question (see [Known Issues](mappingIssues.html#medications)): whether negation can instead mean "not taken."|
+|/@negationInd="true"|set .doNotPerform=true|Open question (see [Known Issues](mappingIssues.html#medication--us-core-guidance)): whether negation can instead mean "not taken."|
 |/id|.identifier|[CDA id ↔ FHIR identifier](mappingGuidance.html#cda-id--fhir-identifier)|
 |/statusCode|.status|See note above on Medication Status<br/>Pay attention to the definitions of active and completed in the FHIR medicationrequest-status code system. <br/>[CDA statusCode → FHIR status](./ConceptMap-CF-MedicationStatus.html)|
 |/effectiveTime[1]/@value|.dosageInstruction.timing.event|**Constraint**: Use this when effectiveTime@value is populated<br/>[CDA ↔ FHIR Time/Dates](mappingGuidance.html#cda--fhir-timedates)|
