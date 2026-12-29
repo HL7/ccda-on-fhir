@@ -72,13 +72,13 @@ Mapped elements by guide version:
 |Goals|SDOH Goals|v2|New|2.1.0|||
 |Goals|Treatment Intervention Preference|v4|Deferred||||
 |Goals|Care Experience Preference|v4|Deferred||||
-|Health Insurance|Coverage Status|v3|New|2.1.0|||
-|Health Insurance|Coverage Type|v3|New|2.1.0|||
-|Health Insurance|Relationship to Subscriber|v3|New|2.1.0|||
-|Health Insurance|Member Identifier|v3|New|2.1.0|||
-|Health Insurance|Subscriber Identifier|v3|New|2.1.0|||
-|Health Insurance|Group Identifier|v3|New|2.1.0|||
-|Health Insurance|Payer Identifier|v3|New|2.1.0|||
+|Health Insurance|Coverage Status|v3|New|2.1.0|[Coverage](CF-coverage.html)||
+|Health Insurance|Coverage Type|v3|New|2.1.0|[Coverage](CF-coverage.html)||
+|Health Insurance|Relationship to Subscriber|v3|New|2.1.0|[Coverage](CF-coverage.html)||
+|Health Insurance|Member Identifier|v3|New|2.1.0|[Coverage](CF-coverage.html)||
+|Health Insurance|Subscriber Identifier|v3|New|2.1.0|[Coverage](CF-coverage.html)||
+|Health Insurance|Group Identifier|v3|New|2.1.0|[Coverage](CF-coverage.html)||
+|Health Insurance|Payer Identifier|v3|New|2.1.0|[Coverage](CF-coverage.html)||
 |Health Status Assessments|Health Concerns|v1|Mapped|1.2.0|[Problems](CF-problems.html)|Its own class in v1–v2; moved here in v3.|
 |Health Status Assessments|Functional Status|v3|New|2.1.0|||
 |Health Status Assessments|Disability Status|v3|New|2.1.0|||

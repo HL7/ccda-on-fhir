@@ -791,3 +791,22 @@ produced from its Policy Activities. Myra v9 gains the effectiveTime
 (previously missing the SHOULD) to demonstrate. Also corrected on review:
 the Coverage wrapper's roles are payer precedence (sequenceNumber) AND the
 check-event timestamp — not ordering alone.
+
+## D-cov-2 — Coverage identifier/status/order mappings [approved 2026-12-29]
+
+- Member id: COV participantRole/id → Coverage.identifier with type MB (the US
+  Core memberid slice) AND .subscriberId — one CDA id serves both USCDI
+  elements (Member Identifier, Subscriber Identifier).
+- Group number: an /id on the Coverage Activity (Myra v9: GRP-98765 added
+  there; the Authorization Activity keeps its copy) → Coverage.identifier and
+  a Coverage.class entry whose type is `unknown` from the FHIR
+  data-absent-reason code system — C-CDA cannot distinguish group ids from
+  plan ids, so no group/plan code is guessed (per Jay: FHIR DAR, not v3 UNK).
+- Payer precedence: Coverage Activity entryRelationship/@sequenceNumber →
+  Coverage.order (native element; no extension).
+- Status: sourced from Policy Activity statusCode (Coverage Activity's fixed
+  `completed` is record boilerplate), via ConceptMaps CF/FC-CoverageStatus.
+  Notables: completed → cancelled (fm-status has no expired value; comment on
+  row); suspended → draft marked inexact (FHIR has no suspended; draft = not
+  presently in force); reverse fan-ins (cancelled, draft) marked inexact with
+  comments, consistent with the Goal status maps.
