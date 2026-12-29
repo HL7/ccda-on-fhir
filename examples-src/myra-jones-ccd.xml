@@ -3098,6 +3098,7 @@
                                         <low value="20120815"/>
                                     </effectiveTime>
                                     <performer typeCode="PRF">
+                                        <sdtc:functionCode code="446050000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Primary care physician"/>
                                         <assignedEntity>
                                             <id extension="12345678910" root="2.16.840.1.113883.4.6"/>
                                             <code code="207R00000X" codeSystem="2.16.840.1.113883.6.101" displayName="Internal Medicine"/>
