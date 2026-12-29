@@ -19,6 +19,7 @@ The C-CDA Care Teams Section carries one [Care Team Organizer](https://hl7.org/c
 |C-CDA<br/>[Care Team Member Act](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-CareTeamMemberAct.html)|FHIR<br/>CareTeam.participant|Transform Steps|
 |:----|:----|:----|
 |/performer/assignedEntity|.member|Reference a [PractitionerRole](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-practitionerrole.html) that references the [Practitioner](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-practitioner.html), per the pattern on [Header (Participations & Relationships)](CF-participations.html#practitioner-vs-practitionerrole)|
-|/performer/assignedEntity/code|.role<br/>(also PractitionerRole.code)|[CDA coding ↔ FHIR CodeableConcept](mappingGuidance.html#cda-coding--fhir-codeableconcept)|
+|/performer/sdtc:functionCode|.role|The member's function on the team (Care Team Member Function); [CDA coding ↔ FHIR CodeableConcept](mappingGuidance.html#cda-coding--fhir-codeableconcept)|
+|/performer/assignedEntity/code|PractitionerRole.code|The member's professional role/taxonomy travels on the PractitionerRole; when no `sdtc:functionCode` is sent, it may also serve as `.role`|
 |/performer/assignedEntity/representedOrganization|PractitionerRole.organization|The member's organization travels on the PractitionerRole, not on CareTeam|
 |/effectiveTime|.participant.period|[CDA ↔ FHIR Time/Dates](mappingGuidance.html#cda--fhir-timedates)|
