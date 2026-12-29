@@ -18,7 +18,7 @@ This page indexes the [USCDI](https://www.healthit.gov/isp/united-states-core-da
 |Mapped|80|
 |New (this ballot)|28|
 |Deferred|25|
-|Not planned|5|
+|Not&nbsp;planned|5|
 |**Total**|**138**|
 
 Of the 95 elements from USCDI v1–v3 that remain in USCDI, 67 are mapped and 28 are new in 2.1.0. Of the 38 elements introduced in v4–v6, 13 were mapped in the course of related work and 25 are deferred.
@@ -51,9 +51,9 @@ Mapped elements by guide version:
 |Clinical Notes|Progress Note|v1|Mapped|2.0.0|[Notes](CF-notes.html)||
 |Clinical Notes|Emergency Department Note|v5|Mapped|2.0.0|[Notes](CF-notes.html)||
 |Clinical Notes|Operative Note|v5|Mapped|2.0.0|[Notes](CF-notes.html)||
-|Clinical Notes|Imaging Narrative|v1|Not planned|||Removed from USCDI in v2.|
-|Clinical Notes|Laboratory Report Narrative|v1|Not planned|||Removed from USCDI in v2.|
-|Clinical Notes|Pathology Report Narrative|v1|Not planned|||Removed from USCDI in v2.|
+|Clinical Notes|Imaging Narrative|v1|Not&nbsp;planned|||Removed from USCDI in v2.|
+|Clinical Notes|Laboratory Report Narrative|v1|Not&nbsp;planned|||Removed from USCDI in v2.|
+|Clinical Notes|Pathology Report Narrative|v1|Not&nbsp;planned|||Removed from USCDI in v2.|
 |Clinical Tests|Clinical Test|v2|Mapped|2.0.0|[Results](CF-results.html)||
 |Clinical Tests|Clinical Test Result/Report|v2|Mapped|2.0.0|[Results](CF-results.html)||
 |Diagnostic Imaging|Diagnostic Imaging Test|v2|New|2.1.0|||
@@ -101,7 +101,7 @@ Mapped elements by guide version:
 |Laboratory|Specimen Source Site|v4|Mapped|2.0.0|[Results](CF-results.html)||
 |Laboratory|Specimen Identifier|v4|Mapped|2.0.0|[Results](CF-results.html)||
 |Laboratory|Specimen Condition Acceptability|v4|Deferred||||
-|Laboratory|Test Kit Unique Device Identifier|v5|Not planned|||Removed from USCDI in v6.|
+|Laboratory|Test Kit Unique Device Identifier|v5|Not&nbsp;planned|||Removed from USCDI in v6.|
 |Medical Devices|Unique Device Identifier – Implantable|v1|Mapped|2.1.0|[Participations](CF-participations.html#cda-to-fhir-device)|Its own class in v1–v3; moved here in v4.|
 |Medications|Medications|v1|Mapped|1.2.0|[Medications](CF-medications.html)||
 |Medications|Dose|v3|Mapped|1.2.0|[Medications](CF-medications.html)||
@@ -112,7 +112,7 @@ Mapped elements by guide version:
 |Medications|Medication Adherence|v4|Deferred||||
 |Medications|Route|v5|Mapped|1.2.0|[Medications](CF-medications.html)||
 |Observations|Advance Directive Observation|v5|Deferred||||
-|Observations|Sex Parameter for Clinical Use|v5|Not planned|||Removed from USCDI in v6.|
+|Observations|Sex Parameter for Clinical Use|v5|Not&nbsp;planned|||Removed from USCDI in v6.|
 |Orders|Medication Order|v5|Deferred||||
 |Orders|Laboratory Order|v5|Deferred||||
 |Orders|Diagnostic Imaging Order|v5|Deferred||||
