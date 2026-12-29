@@ -3051,7 +3051,7 @@
                             <code code="88124-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Food insecurity risk [HVS]"/>
                             <statusCode code="active"/>
                             <effectiveTime value="20161003"/>
-                            <value xsi:type="CD" code="1078229009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Food security"/>
+                            <value xsi:type="CD" code="LA19983-8" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="No risk"/>
                             <!-- References the food-insecurity problem observation in the Problems section -->
                             <entryRelationship typeCode="REFR">
                                 <act classCode="ACT" moodCode="EVN">
