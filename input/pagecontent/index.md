@@ -8,10 +8,9 @@ This Implementation Guide (IG) contains mapping guidance for creating FHIR docum
 
 ### Clinical Document Profiles
 
-Prior versions of this IG included a series of FHIR profiles on the Composition resource to represent the various document types in C-CDA. This content has not been updated, and some of the guidance is now outdated.  However, for implementers wishing to access these profiles, they are available in an older version of this IG: [C-CDA on FHIR STU 1.1](https://hl7.org/fhir/us/ccda/STU1.1/).
+[FHIR Clinical Documents](https://hl7.org/fhir/uv/fhir-clinical-document/) is an IG demonstrating how to transfer clinical documents (the 'CD' of CDA) using FHIR Document Bundles and Composition Resources. The Composition profile that remains necessary in this IG is the one that augments the FHIR Clinical Document Composition profile with elements from US Realm Header.
 
-[FHIR Clinical Documents](https://hl7.org/fhir/uv/fhir-clinical-document/) is an IG demonstrating how to transfer clinical documents (the 'CD' of CDA) using FHIR Document Bundles and Composition Resources. The Composition profile that remains necessary in this IG is the one that augments the FHIR Clinical Document Composition profile with 
-elements from US Realm Header.
+We also reinstate the C-CDA document profiles from the older version of this IG, [C-CDA on FHIR STU 1.1](https://hl7.org/fhir/us/ccda/STU1.1/). They now use the updated US Realm header composition. These document profiles only specify identifying LOINC codes and sections; they do not reproduce all of the content of C-CDA.
 
 ### Authors (C-CDA ↔ FHIR Mapping)
 

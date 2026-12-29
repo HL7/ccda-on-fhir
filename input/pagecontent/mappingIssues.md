@@ -2,6 +2,15 @@
 
 We solicit feedback from balloters on several complex and pervasive issues.
 
+#### Mapping vs. Profiling
+This IG provides maps to support conversion of C-CDA documents to FHIR US Core resources. 
+
+The first release of this IG was intended to provide profiles for FHIR documents that are equivalent to the C-CDA documents. Subsequent releases added increasing levels of mapping content to support the C-CDA ↔ FHIR US Core mapping project, and the document profiles were removed. They are reinstated in this release in case they are useful. Since they are not full profiles, it is possible that they are not useful and should be removed until stakeholders fund their full development. 
+
+#### Missing elements
+
+After spending too much time debating specific element inclusion criteria, we adopted USCDI as our scoping tool, since the source specifications are effectivley unbounded. We are aware that there may be commonly used and important elements outside that scope, and we invite suggestions for inclusion.
+
 #### Medication & US Core guidance
 CDA specification of the use of SubstanceAdministration is not well aligned with usage. The class definition implies an actual administration, and the mood code supports a distinction between administrations (EVN) and distinct acts of ordering or instructing (INT). The same status vocabulary applies in both moods, with mood-dependent meaning. However, for ambulatory prescriptions, administration is almost never recorded: the medication record documents a state of presumed use, and its status refers to the intent (which can be completed or aborted), not to individual administrations, any of which may be completed or missed. CDA does not address the case of an active medication, with probable administrations in the past (EVN) and future (INT).
 

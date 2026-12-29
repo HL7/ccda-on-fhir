@@ -1,12 +1,8 @@
 <div xmlns="http://www.w3.org/1999/xhtml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 	<blockquote class="stu-note">
-<p>The first release of this IG was intended to provide profiles for FHIR documents that are equivalent 
-to the C-CDA documents. Subsequent releases have added increasing levels of mapping content to support 
-the C-CDA ↔ FHIR US Core mapping project. The document profiles were removed, but are reinstated in this 
-release. Since they are not full profiles, it is possible that they are not useful and should be removed 
-until stakeholders fund their development. </p>
-
 <p>This release completes the mapping of C-CDA to US Core 3.1.1 as scoped by USCDI 3, as well as the 
 construction of the document header and bundle.</p>
+<p>For background on the history of this IG as a document profiling effort, see the question in 
+Known Issues<a href="history.html">History</a> section.</p>
 	</blockquote>
 </div>
