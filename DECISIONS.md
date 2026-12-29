@@ -761,3 +761,17 @@ Converged scope recorded in `PLAN-uscdi3.md`. Choices adjudicated in review:
 - Real estate: four new pages (Health Status Assessments, Care Team, Goals,
   Insurance/Coverage); CF-social, CF-procedures, CF-medications, CF-results,
   CF-encounters, CF-notes touched. All examples land in Myra v9.
+
+## D-ct-1 — Care team member status extension [approved 2026-12-29]
+
+CDA Care Team Member Act carries a statusCode; FHIR CareTeam.participant has
+no status element, and an open participant.period is a weaker claim than the
+source's explicit assertion. Searched core extensions and US Core: no
+participant-level status exists to reuse. Defined IG extension
+`careteam-member-status` (context CareTeam.participant, valueCodeableConcept,
+required binding to v3 ActStatus) to carry the statusCode losslessly. Map rows:
+CF-careteam /statusCode → participant.extension[careteam-member-status];
+inverse row due when the FHIR→CDA care team page exists. Myra's member act
+(active) will demonstrate it in the FSH stage. Related: participant.role is
+sourced from performer/sdtc:functionCode (446050000 added to Myra v9);
+assignedEntity/code maps to PractitionerRole.code.
