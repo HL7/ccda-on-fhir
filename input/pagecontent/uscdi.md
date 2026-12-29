@@ -39,11 +39,11 @@ Mapped elements by guide version:
 |Allergies and Intolerances|Substance (Drug Class)|v1|Mapped|1.2.0|[Allergies](CF-allergies.html)||
 |Allergies and Intolerances|Reaction|v1|Mapped|1.2.0|[Allergies](CF-allergies.html)||
 |Allergies and Intolerances|Substance (Non-Medication)|v4|Mapped|1.2.0|[Allergies](CF-allergies.html)|The map does not distinguish medication from non-medication substances.|
-|Care Team Members|Care Team Member Name|v2|New|2.1.0||USCDI v1 defined a single Care Team Member element; v2 replaced it with these five.|
-|Care Team Members|Care Team Member Identifier|v2|New|2.1.0|||
-|Care Team Members|Care Team Member Role|v2|New|2.1.0|||
-|Care Team Members|Care Team Member Location|v2|New|2.1.0|||
-|Care Team Members|Care Team Member Telecom|v2|New|2.1.0|||
+|Care Team Members|Care Team Member Name|v2|New|2.1.0|[Care Team](CF-careteam.html)|USCDI v1 defined a single Care Team Member element; v2 replaced it with these five.|
+|Care Team Members|Care Team Member Identifier|v2|New|2.1.0|[Care Team](CF-careteam.html)||
+|Care Team Members|Care Team Member Role|v2|New|2.1.0|[Care Team](CF-careteam.html)||
+|Care Team Members|Care Team Member Location|v2|New|2.1.0|[Care Team](CF-careteam.html)||
+|Care Team Members|Care Team Member Telecom|v2|New|2.1.0|[Care Team](CF-careteam.html)||
 |Clinical Notes|Consultation Note|v1|Mapped|2.0.0|[Notes](CF-notes.html)||
 |Clinical Notes|Discharge Summary Note|v1|Mapped|2.0.0|[Notes](CF-notes.html)||
 |Clinical Notes|History & Physical|v1|Mapped|2.0.0|[Notes](CF-notes.html)||

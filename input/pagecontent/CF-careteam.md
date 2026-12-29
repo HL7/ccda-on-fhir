@@ -24,3 +24,13 @@ The C-CDA Care Teams Section carries one [Care Team Organizer](https://hl7.org/c
 |/performer/assignedEntity/code|PractitionerRole.code|The member's professional role/taxonomy travels on the PractitionerRole; when no `sdtc:functionCode` is sent, it may also serve as `.role`|
 |/performer/assignedEntity/representedOrganization|PractitionerRole.organization|The member's organization travels on the PractitionerRole, not on CareTeam|
 |/effectiveTime|.participant.period|[CDA ↔ FHIR Time/Dates](mappingGuidance.html#cda--fhir-timedates)|
+
+The five USCDI Care Team Members elements land as follows (the member pattern is PractitionerRole → Practitioner per [Header (Participations & Relationships)](CF-participations.html#practitioner-vs-practitionerrole); contact details are role-scoped):
+
+|USCDI element|C-CDA|FHIR|
+|:----|:----|:----|
+|Care Team Member Name|/performer/assignedEntity/assignedPerson/name|Practitioner.name|
+|Care Team Member Identifier|/performer/assignedEntity/id|Practitioner.identifier (e.g., NPI)|
+|Care Team Member Role|/performer/sdtc:functionCode (fallback: assignedEntity/code)|.participant.role|
+|Care Team Member Location|/performer/assignedEntity/addr|PractitionerRole.location (contained Location carrying the work address) — the address belongs to the role, not the person|
+|Care Team Member Telecom|/performer/assignedEntity/telecom|PractitionerRole.telecom|
