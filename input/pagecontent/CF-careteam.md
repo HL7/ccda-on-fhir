@@ -19,6 +19,18 @@ The C-CDA Care Teams Section carries one [Care Team Organizer](https://hl7.org/c
 |C-CDA<br/>[Care Team Member Act](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-CareTeamMemberAct.html)|FHIR<br/>CareTeam.participant|Transform Steps|
 |:----|:----|:----|
 |/performer/assignedEntity|.member|Reference a [PractitionerRole](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-practitionerrole.html) that references the [Practitioner](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-practitioner.html), per the pattern on [Header (Participations & Relationships)](CF-participations.html#practitioner-vs-practitionerrole)|
-|/performer/assignedEntity/code|.role<br/>(also PractitionerRole.code)|[CDA coding ↔ FHIR CodeableConcept](mappingGuidance.html#cda-coding--fhir-codeableconcept)|
+|/statusCode|.participant.extension:<br/>[Care Team Member Status](StructureDefinition-careteam-member-status.html)|`CareTeam.participant` has no status element, and an open `.participant.period` is a weaker assertion than the act's statusCode; this guide defines an extension carrying the statusCode as a v3 ActStatus coding.|
+|/performer/sdtc:functionCode|.role|The member's function on the team (Care Team Member Function); [CDA coding ↔ FHIR CodeableConcept](mappingGuidance.html#cda-coding--fhir-codeableconcept)|
+|/performer/assignedEntity/code|PractitionerRole.code|The member's professional role/taxonomy travels on the PractitionerRole; when no `sdtc:functionCode` is sent, it may also serve as `.role`|
 |/performer/assignedEntity/representedOrganization|PractitionerRole.organization|The member's organization travels on the PractitionerRole, not on CareTeam|
 |/effectiveTime|.participant.period|[CDA ↔ FHIR Time/Dates](mappingGuidance.html#cda--fhir-timedates)|
+
+The five USCDI Care Team Members elements land as follows (the member pattern is PractitionerRole → Practitioner per [Header (Participations & Relationships)](CF-participations.html#practitioner-vs-practitionerrole); contact details are role-scoped):
+
+|USCDI element|C-CDA|FHIR|
+|:----|:----|:----|
+|Care Team Member Name|/performer/assignedEntity/assignedPerson/name|Practitioner.name|
+|Care Team Member Identifier|/performer/assignedEntity/id|Practitioner.identifier (e.g., NPI)|
+|Care Team Member Role|/performer/sdtc:functionCode (fallback: assignedEntity/code)|.participant.role|
+|Care Team Member Location|/performer/assignedEntity/addr|PractitionerRole.location (contained Location carrying the work address) — the address belongs to the role, not the person|
+|Care Team Member Telecom|/performer/assignedEntity/telecom|PractitionerRole.telecom|

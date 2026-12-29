@@ -3051,7 +3051,7 @@
                             <code code="88124-3" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Food insecurity risk [HVS]"/>
                             <statusCode code="active"/>
                             <effectiveTime value="20161003"/>
-                            <value xsi:type="CD" code="1078229009" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Food security"/>
+                            <value xsi:type="CD" code="LA19983-8" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="No risk"/>
                             <!-- References the food-insecurity problem observation in the Problems section -->
                             <entryRelationship typeCode="REFR">
                                 <act classCode="ACT" moodCode="EVN">
@@ -3098,6 +3098,7 @@
                                         <low value="20120815"/>
                                     </effectiveTime>
                                     <performer typeCode="PRF">
+                                        <sdtc:functionCode code="446050000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Primary care physician"/>
                                         <assignedEntity>
                                             <id extension="12345678910" root="2.16.840.1.113883.4.6"/>
                                             <code code="207R00000X" codeSystem="2.16.840.1.113883.6.101" displayName="Internal Medicine"/>
@@ -3149,8 +3150,12 @@
                             <templateId root="2.16.840.1.113883.10.20.22.4.60" extension="2015-08-01"/>
                             <templateId root="2.16.840.1.113883.10.20.22.4.60"/>
                             <id root="2cdadcd4-ead2-48d6-af87-83640d7aa391"/>
+                            <!-- v9: group/contract number as an id on the Coverage Activity (USCDI Group Identifier); the Authorization Activity keeps its copy -->
+                            <id root="13f64113-f22f-42d6-89cc-4e5839ab7181" extension="GRP-98765"/>
                             <code code="48768-6" codeSystem="2.16.840.1.113883.6.1" displayName="Payment sources"/>
                             <statusCode code="completed"/>
+                            <!-- v9: the point in time when coverage was checked (CONF:4537-33064) -->
+                            <effectiveTime value="20161003"/>
                             <entryRelationship typeCode="COMP">
                                 <!-- Policy Activity (V3) - contains payer details -->
                                 <act classCode="ACT" moodCode="EVN">

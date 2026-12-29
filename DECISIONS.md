@@ -761,3 +761,52 @@ Converged scope recorded in `PLAN-uscdi3.md`. Choices adjudicated in review:
 - Real estate: four new pages (Health Status Assessments, Care Team, Goals,
   Insurance/Coverage); CF-social, CF-procedures, CF-medications, CF-results,
   CF-encounters, CF-notes touched. All examples land in Myra v9.
+
+## D-ct-1 — Care team member status extension [approved 2026-12-29]
+
+CDA Care Team Member Act carries a statusCode; FHIR CareTeam.participant has
+no status element, and an open participant.period is a weaker claim than the
+source's explicit assertion. Searched core extensions and US Core: no
+participant-level status exists to reuse. Defined IG extension
+`careteam-member-status` (context CareTeam.participant, valueCodeableConcept,
+required binding to v3 ActStatus) to carry the statusCode losslessly. Map rows:
+CF-careteam /statusCode → participant.extension[careteam-member-status];
+inverse row due when the FHIR→CDA care team page exists. Myra's member act
+(active) will demonstrate it in the FSH stage. Related: participant.role is
+sourced from performer/sdtc:functionCode (446050000 added to Myra v9);
+assignedEntity/code maps to PractitionerRole.code.
+
+## D-cov-1 — Coverage verification date extension [approved 2026-12-29]
+
+C-CDA Coverage Activity SHOULD carry effectiveTime = "the point in time when
+the coverage was checked for a patient, and applies for all policies within
+the coverage activity" (CONF:4537-33064). FHIR Coverage has no home for it:
+period is validity, meta.lastUpdated is record maintenance, and the concept's
+native resource (CoverageEligibilityResponse) is workflow we don't fabricate
+from a document. Searched Da Vinci HRex/PDex, CARIN, core and cross-version
+extensions (2026-12): nothing standard exists. Defined IG extension
+`coverage-verified-date` (context Coverage, valueDateTime). Map row on
+CF-coverage; one Coverage Activity timestamp fans out to each Coverage
+produced from its Policy Activities. Myra v9 gains the effectiveTime
+(previously missing the SHOULD) to demonstrate. Also corrected on review:
+the Coverage wrapper's roles are payer precedence (sequenceNumber) AND the
+check-event timestamp — not ordering alone.
+
+## D-cov-2 — Coverage identifier/status/order mappings [approved 2026-12-29]
+
+- Member id: COV participantRole/id → Coverage.identifier with type MB (the US
+  Core memberid slice) AND .subscriberId — one CDA id serves both USCDI
+  elements (Member Identifier, Subscriber Identifier).
+- Group number: an /id on the Coverage Activity (Myra v9: GRP-98765 added
+  there; the Authorization Activity keeps its copy) → Coverage.identifier and
+  a Coverage.class entry whose type is `unknown` from the FHIR
+  data-absent-reason code system — C-CDA cannot distinguish group ids from
+  plan ids, so no group/plan code is guessed (per Jay: FHIR DAR, not v3 UNK).
+- Payer precedence: Coverage Activity entryRelationship/@sequenceNumber →
+  Coverage.order (native element; no extension).
+- Status: sourced from Policy Activity statusCode (Coverage Activity's fixed
+  `completed` is record boilerplate), via ConceptMaps CF/FC-CoverageStatus.
+  Notables: completed → cancelled (fm-status has no expired value; comment on
+  row); suspended → draft marked inexact (FHIR has no suspended; draft = not
+  presently in force); reverse fan-ins (cancelled, draft) marked inexact with
+  comments, consistent with the Goal status maps.

@@ -33,6 +33,7 @@ Encounter is the overflow case in this IG's author-time design: the FHIR Encount
 ||.target|The Encounter produced from this entry|
 |/time|.recorded|[CDA ↔ FHIR Time/Dates](mappingGuidance.html#cda--fhir-timedates)|
 |/assignedAuthor|.agent.who|Practitioner (or Patient / RelatedPerson / Device) per [Header (Participations & Relationships)](CF-participations.html)|
+||.agent.type|`author` from [provenance-participant-type](https://terminology.hl7.org/CodeSystem-provenance-participant-type.html) — this is US Core Provenance's "author" agent slice|
 |/assignedAuthor/representedOrganization|.agent.onBehalfOf|The author's organization|
 
 For every other resource on the element-map pages, author time lands in a native element (e.g. `recordedDate`, `issued`) and no Provenance resource is created: see [author time guidance](CF-participations.html#author-time-native-elements-first).

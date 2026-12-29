@@ -25,7 +25,7 @@ This maps to US Core version 6's Simple Observation. Previous versions of US Cor
 |/value[xsi:type=IVL_PQ]|.valueQuantity<br/>or<br/>.valueRange|[Ranges of Physical Quantities](mappingGuidance.html#ranges-of-physical-quantities)
 |/value[xsi:type=CD]<br/>(or CE, CV, CO, CS)|.valueCodeableConcept|[CDA coding ↔ FHIR CodeableConcept](mappingGuidance.html#cda-coding--fhir-codeableconcept)|
 |/value[xsi:type=INT]|.valueInteger|
-|/value[xsi:type=REAL]|.valueQuantity|Leave unit fields empty
+|/value[xsi:type=REAL]|.valueQuantity|Populate only `Quantity.value`. The source asserts no unit — do not supply one (not even UCUM `1`) to satisfy profile warnings.
 |/value[xsi:type=ST]|.valueString|
 
 Additional fields, such as `.interpretationCode`, `.referenceRange`, `.performer` are not documented in C-CDA but can be mapped in the same manner as [Results](./CF-results.html).

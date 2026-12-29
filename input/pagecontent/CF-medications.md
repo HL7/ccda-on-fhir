@@ -82,7 +82,7 @@ A [Medication Dispense](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-Me
 |C-CDA<br/>[Medication Dispense](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-MedicationDispense.html)|FHIR<br/>[MedicationDispense](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-medicationdispense.html)|Transform Steps|
 |:----|:----|:----|
 |/id|.identifier|[CDA id ↔ FHIR identifier](mappingGuidance.html#cda-id--fhir-identifier)|
-|/statusCode|.status|`completed` → `completed`; `active` → `in-progress`; `aborted` → `stopped`|
+|/statusCode|.status|[CDA Medication Dispense statusCode → FHIR MedicationDispense status](ConceptMap-CF-MedicationDispenseStatus.html)|
 |/effectiveTime|.whenHandedOver|[CDA ↔ FHIR Time/Dates](mappingGuidance.html#cda--fhir-timedates)|
 |/quantity|.quantity|[CDA ↔ FHIR Quantity](mappingGuidance.html#cda--fhir-quantity)|
 |/product/manufacturedProduct|.medicationCodeableConcept|Same medication mapping as the Medication Activity|
