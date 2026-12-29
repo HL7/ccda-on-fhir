@@ -3,6 +3,11 @@
 <ClinicalDocument xmlns="urn:hl7-org:v3"
     xmlns:sdtc="urn:hl7-org:sdtc"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <!-- This document is designed to provide data to illustrate the maps and transformations specified in the 
+    C-CDA to FHIR Transformation project (https://hl7.org/fhir/us/ccda/en/). The data was added incrementally 
+    over several releases. It is not designed to be clinically probable, and there are elements that may seem 
+    strange, e.g., a patient in her 60s with a Guardian but no functional issues that might explain why this 
+    might be necessary. -->
     <realmCode code="US" />
     <typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040" />
     <templateId root="2.16.840.1.113883.10.20.22.1.2" extension="2015-08-01" />
