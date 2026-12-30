@@ -24,7 +24,8 @@
                                             <originalText>
                                                 <reference value="#ImmunizationProduct_100"/>
                                             </originalText>
-                                            <translation code="49281-0422-50" codeSystem="2.16.840.1.113883.6.69" codeSystemName="NDC" displayName="Influenza vaccine"/>
+                                            <!-- v9: NDC updated to a code current in the FDA NDC publication (unpadded 10-digit form as published by FDA) -->
+                                        <translation code="49281-426-50" codeSystem="2.16.840.1.113883.6.69" codeSystemName="NDC" displayName="FLUZONE TRIVALENT NORTHERN HEMISPHERE"/>
                                         </code>
                                         <lotNumberText>1</lotNumberText>
                                     </manufacturedMaterial>

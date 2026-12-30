@@ -133,7 +133,7 @@
                                         <manufacturedProduct classCode="MANU">
                                             <templateId root="2.16.840.1.113883.10.20.22.4.23" extension="2014-06-09"/>
                                             <templateId root="2.16.840.1.113883.10.20.22.4.23"/>
-                                            <id root="2a620155-9d11-439e-92b3-5d9815ff4ee8"/>
+                                            <id root="6b1f2a30-4c5d-4e6f-8a9b-100000000001"/>
                                             <manufacturedMaterial>
                                                 <code code="1190220" codeSystem="2.16.840.1.113883.6.88" codeSystemName="RxNorm" displayName="ACTUAT albuterol 0.1 MG/ACTUAT / ipratropium bromide 0.02 MG/ACTUAT Inhalation Spray"/>
                                             </manufacturedMaterial>
@@ -159,7 +159,7 @@
                                 <!-- **DRUG MONITORING ACT **-->
                                 <act classCode="ACT" moodCode="INT">
                                     <templateId root="2.16.840.1.113883.10.20.22.4.123"/>
-                                    <id root="2a620155-9d11-439e-92b3-5d9815ff4ee8"/>
+                                    <id root="6b1f2a30-4c5d-4e6f-8a9b-100000000002"/>
                                     <code code="395170001" displayName="Medication monitoring" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED-CT"/>
                                     <statusCode code="completed"/>
                                     <effectiveTime>
@@ -201,6 +201,44 @@
                                 <statusCode code="completed"/>
                             </act>
                         </entryRelationship>
+                            <!-- v9: Medication Dispense added - demonstrates medication fill status (US Core MedicationDispense) -->
+                            <entryRelationship typeCode="REFR">
+                                <supply classCode="SPLY" moodCode="EVN">
+                                    <!-- Medication Dispense -->
+                                    <templateId root="2.16.840.1.113883.10.20.22.4.18" extension="2014-06-09"/>
+                                    <templateId root="2.16.840.1.113883.10.20.22.4.18"/>
+                                    <id root="4b12f7e0-2a9c-4d5e-8f3b-6c7d8e9f0a1b"/>
+                                    <statusCode code="completed"/>
+                                    <effectiveTime value="20130911"/>
+                                    <repeatNumber value="1"/>
+                                    <quantity value="1"/>
+                                    <product>
+                                        <manufacturedProduct classCode="MANU">
+                                            <templateId root="2.16.840.1.113883.10.20.22.4.23" extension="2014-06-09"/>
+                                            <templateId root="2.16.840.1.113883.10.20.22.4.23"/>
+                                            <id root="8e5a3c1d-7f2b-4e6a-9d0c-1b2a3c4d5e6f"/>
+                                            <manufacturedMaterial>
+                                                <code code="1190220" codeSystem="2.16.840.1.113883.6.88" codeSystemName="RxNorm" displayName="ACTUAT albuterol 0.1 MG/ACTUAT / ipratropium bromide 0.02 MG/ACTUAT Inhalation Spray"/>
+                                            </manufacturedMaterial>
+                                        </manufacturedProduct>
+                                    </product>
+                                    <performer>
+                                        <assignedEntity>
+                                            <id root="2.16.840.1.113883.4.6" extension="6665554443"/>
+                                            <addr>
+                                                <streetAddressLine>2200 Pharmacy Way</streetAddressLine>
+                                                <city>Portland</city>
+                                                <state>OR</state>
+                                                <postalCode>97005</postalCode>
+                                            </addr>
+                                            <telecom use="WP" value="tel:+1(555)555-2200"/>
+                                            <representedOrganization>
+                                                <name>Community Pharmacy</name>
+                                            </representedOrganization>
+                                        </assignedEntity>
+                                    </performer>
+                                </supply>
+                            </entryRelationship>
                             <precondition typeCode="PRCN">
                                 <criterion>
                                     <templateId root="2.16.840.1.113883.10.20.22.4.25" extension="2014-06-09"/>

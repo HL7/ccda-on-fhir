@@ -16,6 +16,7 @@
                                     <code code="207Q00000X" codeSystem="2.16.840.1.113883.6.101" codeSystemName="Health Care Provider Taxonomy" displayName="Allopathic &amp; Osteopathic Physicians; Family Medicine"/>
                                     <telecom use="WP" value="tel:555-555-1002"/>
                                     <assignedPerson>
+                                        <!-- Name variant of Henry Seven (same NPI 99999999): illustrates identifier-based entity collapse in the transform -->
                                         <name>
                                             <given>Henri</given>
                                             <family>SevenAct</family>
@@ -57,7 +58,7 @@
                                             <assignedPerson>
                                                 <name>
                                                     <given>Henry</given>
-                                                    <family>SevenObs</family>
+                                                    <family>Seven</family>
                                                 </name>
                                             </assignedPerson>
                                         </assignedAuthor>
@@ -105,6 +106,15 @@
                                                 </assignedAuthor>
                                             </author>
                                         </observation>
+                                    </entryRelationship>
+                                    <!-- v9: Date of Diagnosis Act (77975-1) added - sources condition-assertedDate (see Q-2) -->
+                                    <entryRelationship typeCode="COMP">
+                                        <act classCode="ACT" moodCode="EVN">
+                                            <templateId root="2.16.840.1.113883.10.20.22.4.502" extension="2022-06-01"/>
+                                            <code code="77975-1" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" displayName="Earliest date of diagnosis"/>
+                                            <statusCode code="completed"/>
+                                            <effectiveTime value="20120806"/>
+                                        </act>
                                     </entryRelationship>
                                 </observation>
                             </entryRelationship>
