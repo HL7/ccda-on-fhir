@@ -1,0 +1,44 @@
+# Correspondence: Coverage Activity / Policy Activity -> US Core Coverage
+# (Myra v9 Medicare). The selector takes the Coverage Activity (outer act);
+# rows reach into the Policy Activity. Coverage.status is active per the date
+# rule (open COV participant period) - the fixed statusCode is not a source.
+selector:
+  section: "48768-6"
+  element: act
+  entryId: "2cdadcd4-ead2-48d6-af87-83640d7aa391"
+resources:
+  - FHIR-Output-Coverage
+  - Myra-Organization-CMS
+rows:
+  - cda: id[@extension="GRP-98765"]/@extension
+    fhir: FHIR-Output-Coverage.identifier[1].value
+    uscdi: "Health Insurance Information / Group Identifier"
+  - cda: effectiveTime/@value
+    fhir: FHIR-Output-Coverage.extension[0].valueDateTime
+    transform: cda-date
+    note: "when coverage was checked -> coverage-verified-date extension (D-cov-1)"
+  - cda: entryRelationship/act/code/@code
+    fhir: FHIR-Output-Coverage.type.coding[0].code
+    uscdi: "Health Insurance Information / Coverage Type"
+  - cda: entryRelationship/act/participant[@typeCode="COV"]/time/low/@value
+    fhir: FHIR-Output-Coverage.period.start
+    transform: cda-date
+    uscdi: "Health Insurance Information / Coverage Status"
+    note: "status (active) is derived from this period under the date rule"
+  - cda: entryRelationship/act/participant[@typeCode="COV"]/participantRole/id/@extension
+    fhir: FHIR-Output-Coverage.identifier[0].value
+    uscdi: "Health Insurance Information / Member Identifier"
+  - cda: entryRelationship/act/participant[@typeCode="COV"]/participantRole/id/@extension
+    fhir: FHIR-Output-Coverage.subscriberId
+    uscdi: "Health Insurance Information / Subscriber Identifier"
+  - cda: entryRelationship/act/participant[@typeCode="COV"]/participantRole/code/@code
+    fhir: FHIR-Output-Coverage.relationship.coding[0].code
+    transform: display
+    uscdi: "Health Insurance Information / Relationship to Subscriber"
+    note: "SELF (v3 RoleCode) vs self (subscriber-relationship): different vocabularies; presence-checked"
+  - cda: entryRelationship/act/performer/assignedEntity/id/@extension
+    fhir: Myra-Organization-CMS.identifier[0].value
+    uscdi: "Health Insurance Information / Payer Identifier"
+  - cda: entryRelationship/act/performer/assignedEntity/representedOrganization/name
+    fhir: FHIR-Output-Coverage.payor[0].display
+    transform: trim

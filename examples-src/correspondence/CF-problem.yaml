@@ -51,3 +51,7 @@ rows:
   - cda: entryRelationship[@typeCode="SUBJ"]/observation/value/translation[3]/@codeSystem
     fhir: FHIR-Output-Condition.code.coding[3].system
     transform: oid-to-uri
+  - cda: entryRelationship[@typeCode="SUBJ"]/observation/entryRelationship[@typeCode="COMP"]/act[code/@code="77975-1"]/effectiveTime/@value
+    fhir: FHIR-Output-Condition.extension[0].valueDateTime
+    transform: cda-date
+    note: "Date of Diagnosis act (77975-1, added in Myra v9) -> condition-assertedDate; sole source per D-problem-1 (Q-2)"

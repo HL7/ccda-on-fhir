@@ -43,6 +43,14 @@ The example below is generated from the canonical Myra Jones CCD (procedure-hist
 
 {% include examples/CF-procedure-example.xhtml %}
 
+Colonoscopy with an Indication (reasonCode):
+
+{% include examples/CF-procedure-colonoscopy-example.xhtml %}
+
+SDOH intervention (category `sdoh`; the indication id-matches the food-insecurity problem, so reasonReference is populated too):
+
+{% include examples/CF-procedure-sdoh-example.xhtml %}
+
 #### Links to example content
 
 The consensus mapping example developed through multiple vendors are available below:

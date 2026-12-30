@@ -1,0 +1,24 @@
+# Correspondence: colonoscopy Procedure Activity Procedure with Indication
+# (Myra v9) -> US Core Procedure with reasonCode. The indication is not
+# id-matched to a problem entry, so reasonCode is used without reasonReference.
+selector:
+  section: "47519-4"
+  element: procedure
+  entryId: "d5b614bd-01ce-410d-8726-e1fd01dcc72a"
+resources:
+  - FHIR-Output-Procedure-Colonoscopy
+rows:
+  - cda: id/@root
+    fhir: FHIR-Output-Procedure-Colonoscopy.identifier[0].value
+    transform: uuid-to-urn
+  - cda: code/@code
+    fhir: FHIR-Output-Procedure-Colonoscopy.code.coding[0].code
+    uscdi: "Procedures / Procedures"
+  - cda: effectiveTime/@value
+    fhir: FHIR-Output-Procedure-Colonoscopy.performedDateTime
+    transform: cda-date
+  - cda: targetSiteCode/@code
+    fhir: FHIR-Output-Procedure-Colonoscopy.bodySite[0].coding[0].code
+  - cda: entryRelationship[@typeCode="RSON"]/observation/value/@code
+    fhir: FHIR-Output-Procedure-Colonoscopy.reasonCode[0].coding[0].code
+    note: "Indication -> reasonCode (USCDI Reason for Referral is the referral-note element, not this)"

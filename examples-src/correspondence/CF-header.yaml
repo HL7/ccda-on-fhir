@@ -52,3 +52,26 @@ rows:
     transform: cda-date
     note: "date precision to match start (source low lacks a zone; per-1 needs comparable bounds)"
     scope: header
+  - cda: setId/@root
+    fhir: Composition-CCD-Myra.identifier.value
+    transform: uuid-to-urn
+    scope: header
+    note: "series identity; v9 addition"
+  - cda: versionNumber/@value
+    fhir: Composition-CCD-Myra.extension[0].valueString
+    scope: header
+    note: "cross-version Composition.version extension"
+  - cda: legalAuthenticator/time/@value
+    fhir: Composition-CCD-Myra.attester[0].time
+    transform: cda-datetime
+    scope: header
+    note: "legalAuthenticator -> attester mode=legal"
+  - cda: legalAuthenticator/assignedEntity/assignedPerson/name/family
+    fhir: Composition-CCD-Myra.attester[0].party.display
+    transform: display
+    scope: header
+  - cda: relatedDocument/parentDocument/id/@root
+    fhir: Composition-CCD-Myra.relatesTo[0].targetIdentifier.value
+    transform: uuid-to-urn
+    scope: header
+    note: "RPLC -> relatesTo.code=replaces; target = the replaced document id"

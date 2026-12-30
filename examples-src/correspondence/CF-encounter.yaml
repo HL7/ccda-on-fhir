@@ -6,6 +6,7 @@ selector:
 resources:
   - FHIR-Output-Encounter
   - FHIR-Output-Condition-EncounterDx
+  - FHIR-Output-Provenance-Encounter
 rows:
   - cda: id/@root
     fhir: FHIR-Output-Encounter.identifier[0].value
@@ -43,3 +44,16 @@ rows:
   - cda: entryRelationship[@typeCode="REFR"]/act/entryRelationship/observation/value/@codeSystem
     fhir: FHIR-Output-Condition-EncounterDx.code.coding[0].system
     transform: oid-to-uri
+  - cda: author/time/@value
+    fhir: FHIR-Output-Provenance-Encounter.recorded
+    transform: cda-datetime
+    uscdi: "Provenance / Author Time Stamp"
+    note: "Encounter has no native slot for author time: the overflow case (D-hdr-8) that creates a Provenance resource"
+  - cda: author/assignedAuthor/assignedPerson/name/family
+    fhir: FHIR-Output-Provenance-Encounter.agent[0].who.display
+    transform: display
+    uscdi: "Provenance / Author"
+  - cda: author/assignedAuthor/representedOrganization/name
+    fhir: FHIR-Output-Provenance-Encounter.agent[0].onBehalfOf.display
+    transform: trim
+    uscdi: "Provenance / Author Organization"

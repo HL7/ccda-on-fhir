@@ -1,0 +1,30 @@
+# Correspondence: SDOH intervention procedure (Myra v9 food-pantry referral).
+# Procedure.category carries the single sdoh code from the US Core Category
+# code system as the USCDI-fulfillment signal (D-uscdi-1; no CDA source -
+# derived from the code's membership in the Gravity intervention value sets).
+# The indication id-matches the food-insecurity problem, so reasonCode AND
+# reasonReference are populated; the id row shows the identifier match.
+selector:
+  section: "47519-4"
+  element: procedure
+  entryId: "7c2f0a9e-6d4b-4f1a-8c3e-9b5d7e1f2a30"
+resources:
+  - FHIR-Output-Procedure-FoodPantryReferral
+  - FHIR-Output-Condition-FoodInsecurity
+rows:
+  - cda: id/@root
+    fhir: FHIR-Output-Procedure-FoodPantryReferral.identifier[0].value
+    transform: uuid-to-urn
+  - cda: code/@code
+    fhir: FHIR-Output-Procedure-FoodPantryReferral.code.coding[0].code
+    uscdi: "Procedures / SDOH Interventions"
+  - cda: statusCode/@code
+    fhir: FHIR-Output-Procedure-FoodPantryReferral.status
+  - cda: effectiveTime/@value
+    fhir: FHIR-Output-Procedure-FoodPantryReferral.performedDateTime
+    transform: cda-date
+  - cda: entryRelationship[@typeCode="RSON"]/observation/value/@code
+    fhir: FHIR-Output-Procedure-FoodPantryReferral.reasonCode[0].coding[0].code
+  - cda: entryRelationship[@typeCode="RSON"]/observation/id/@extension
+    fhir: FHIR-Output-Condition-FoodInsecurity.identifier[0].value
+    note: "indication id resolves to the food-insecurity Condition (reasonReference) by identifier match"

@@ -7,12 +7,12 @@
 | Allergies and Intolerances | Substance (Reactant) | Yes | DEMONSTRATED (CF-allergy: entryRelationship[@typeCode="SUBJ"]/observation/participant/participantRole/playingEntity/code/@code) |
 | Allergies and Intolerances | Reaction | Yes | DEMONSTRATED (CF-allergy: .//entryRelationship[@typeCode="MFST"]/observation/value/@code) |
 | Assessment and Plan of Treatment | Assessment and Plan of Treatment | Yes | domain not yet converted |
-| Assessment and Plan of Treatment | SDOH Assessment | Yes | domain not yet converted |
-| Care Team Member(s) | Care Team Member Name | Yes | domain not yet converted |
-| Care Team Member(s) | Care Team Member Identifier | Yes | domain not yet converted |
-| Care Team Member(s) | Care Team Member Location | Yes | domain not yet converted |
-| Care Team Member(s) | Care Team Member Telecom | Yes | domain not yet converted |
-| Care Team Member(s) | Care Team Member Role | Yes | domain not yet converted |
+| Assessment and Plan of Treatment | SDOH Assessment | Yes | DEMONSTRATED (CF-assessment-hvs: code/@code) |
+| Care Team Member(s) | Care Team Member Name | Yes | DEMONSTRATED (CF-careteam: component/act/performer/assignedEntity/assignedPerson/name/family) |
+| Care Team Member(s) | Care Team Member Identifier | Yes | DEMONSTRATED (CF-careteam: component/act/performer/assignedEntity/id/@extension) |
+| Care Team Member(s) | Care Team Member Location | Yes | DEMONSTRATED (CF-careteam: component/act/performer/assignedEntity/addr/streetAddressLine) |
+| Care Team Member(s) | Care Team Member Telecom | Yes | DEMONSTRATED (CF-careteam: component/act/performer/assignedEntity/telecom/@value) |
+| Care Team Member(s) | Care Team Member Role | Yes | DEMONSTRATED (CF-careteam: component/act/performer/sdtc:functionCode/@code) |
 | Clinical Notes | Consultation Note | Yes | DEMONSTRATED (CF-note: code/translation/@code) |
 | Clinical Notes | Discharge Summary Note | Yes | domain not yet converted |
 | Clinical Notes | History & Physical | Yes | domain not yet converted |
@@ -26,20 +26,20 @@
 | Encounter Information | Encounter Location | Yes | DEMONSTRATED (CF-encounter: participant[@typeCode="LOC"]/participantRole/playingEntity/name) |
 | Encounter Information | Encounter Time | Yes | DEMONSTRATED (CF-encounter: effectiveTime/@value) |
 | Encounter Information | Encounter Type | Yes | DEMONSTRATED (CF-encounter: code/@code) |
-| Goals | Patient Goals | Yes | domain not yet converted |
-| Goals | SDOH Goals | Yes | domain not yet converted |
+| Goals | Patient Goals | Yes | DEMONSTRATED (CF-goal: code/@code) |
+| Goals | SDOH Goals | Yes | DEMONSTRATED (CF-goal: value/@code) |
 | Health Concerns | Health Concerns | Yes | domain not yet converted |
-| Health Concerns | SDOH Problems/Health Concerns | Yes | domain not yet converted |
-| Health Insurance Information | Coverage Status | Yes | domain not yet converted |
-| Health Insurance Information | Coverage Type | Yes | domain not yet converted |
-| Health Insurance Information | Group Identifier | Yes | domain not yet converted |
-| Health Insurance Information | Member Identifier | Yes | domain not yet converted |
-| Health Insurance Information | Payer Identifier | Yes | domain not yet converted |
-| Health Insurance Information | Relationship to Subscriber | Yes | domain not yet converted |
-| Health Insurance Information | Subscriber Identifier | Yes | domain not yet converted |
-| Health Status/Assessments | Disability Status | Yes | domain not yet converted |
-| Health Status/Assessments | Functional Status | Yes | domain not yet converted |
-| Health Status/Assessments | Mental/Cognitive Status | Yes | domain not yet converted |
+| Health Concerns | SDOH Problems/Health Concerns | Yes | DEMONSTRATED (CF-problem-foodinsecurity: value/@code) |
+| Health Insurance Information | Coverage Status | Yes | DEMONSTRATED (CF-coverage: entryRelationship/act/participant[@typeCode="COV"]/time/low/@value) |
+| Health Insurance Information | Coverage Type | Yes | DEMONSTRATED (CF-coverage: entryRelationship/act/code/@code) |
+| Health Insurance Information | Group Identifier | Yes | DEMONSTRATED (CF-coverage: id[@extension="GRP-98765"]/@extension) |
+| Health Insurance Information | Member Identifier | Yes | DEMONSTRATED (CF-coverage: entryRelationship/act/participant[@typeCode="COV"]/participantRole/id/@extension) |
+| Health Insurance Information | Payer Identifier | Yes | DEMONSTRATED (CF-coverage: entryRelationship/act/performer/assignedEntity/id/@extension) |
+| Health Insurance Information | Relationship to Subscriber | Yes | DEMONSTRATED (CF-coverage: entryRelationship/act/participant[@typeCode="COV"]/participantRole/code/@code) |
+| Health Insurance Information | Subscriber Identifier | Yes | DEMONSTRATED (CF-coverage: entryRelationship/act/participant[@typeCode="COV"]/participantRole/id/@extension) |
+| Health Status/Assessments | Disability Status | Yes | DEMONSTRATED (CF-assessment-adl: code/@code) |
+| Health Status/Assessments | Functional Status | Yes | DEMONSTRATED (CF-assessment-fallrisk: code/@code) |
+| Health Status/Assessments | Mental/Cognitive Status | Yes | DEMONSTRATED (CF-assessment-phq2: code/@code) |
 | Health Status/Assessments | Pregnancy Status | Yes | domain not yet converted |
 | Immunizations | Immunizations | Yes | DEMONSTRATED (CF-immunization: consumable/manufacturedProduct/manufacturedMaterial/code/@code) |
 | Laboratory | Tests | Yes | DEMONSTRATED (CF-result: component/observation/code/@code) |
@@ -52,7 +52,7 @@
 | Medications | Dose | Yes | DEMONSTRATED (CF-medication: doseQuantity/@value) |
 | Medications | Dose Unit of Measure | Yes | **IN SOURCE, NOT DEMONSTRATED** |
 | Medications | Indication | Yes | DEMONSTRATED (CF-medication: entryRelationship[@typeCode="RSON"]/observation/value/@code) |
-| Medications | Fill Status | Yes | **IN SOURCE, NOT DEMONSTRATED** |
+| Medications | Fill Status | Yes | DEMONSTRATED (CF-medication-dispense: statusCode/@code) |
 | Patient Demographics/Information | Current Address | Yes | DEMONSTRATED (CF-patient: addr[1]/streetAddressLine) |
 | Patient Demographics/Information | Date of Birth | Yes | DEMONSTRATED (CF-patient: patient/birthTime/@value) |
 | Patient Demographics/Information | Email Address | Yes | DEMONSTRATED (CF-patient: telecom[2]/@value) |
@@ -76,12 +76,12 @@
 | Problems | Problems | Yes | DEMONSTRATED (CF-problem: entryRelationship[@typeCode="SUBJ"]/observation/value/@code) |
 | Problems | Date of Diagnosis | Yes | **IN SOURCE, NOT DEMONSTRATED** |
 | Problems | Date of Resolution | Yes | **IN SOURCE, NOT DEMONSTRATED** |
-| Procedures | Procedures | Yes | DEMONSTRATED (CF-procedure: code/@code) |
-| Procedures | SDOH Interventions | Yes | **IN SOURCE, NOT DEMONSTRATED** |
+| Procedures | Procedures | Yes | DEMONSTRATED (CF-procedure-colonoscopy: code/@code) |
+| Procedures | SDOH Interventions | Yes | DEMONSTRATED (CF-procedure-sdoh: code/@code) |
 | Procedures | Performance Time | Yes | DEMONSTRATED (CF-procedure: effectiveTime/@value) |
 | Procedures | Reason for Referral | Yes | **IN SOURCE, NOT DEMONSTRATED** |
-| Provenance | Author | Yes | DEMONSTRATED (CF-header: author/assignedAuthor/assignedPerson/name/given) |
-| Provenance | Author Organization | Yes | **IN SOURCE, NOT DEMONSTRATED** |
+| Provenance | Author | Yes | DEMONSTRATED (CF-encounter: author/assignedAuthor/assignedPerson/name/family) |
+| Provenance | Author Organization | Yes | DEMONSTRATED (CF-encounter: author/assignedAuthor/representedOrganization/name) |
 | Provenance | Author Role | Yes | **IN SOURCE, NOT DEMONSTRATED** |
 | Provenance | Author Time Stamp | Yes | DEMONSTRATED (CF-allergy: author/time/@value) |
 | Smoking Status | Smoking Status | Yes | DEMONSTRATED (CF-social: value/@code) |
@@ -101,7 +101,7 @@
 | Vital Signs | Pulse Oximetry | Yes | **IN SOURCE, NOT DEMONSTRATED** |
 | Vital Signs | Respiratory Rate | Yes | **IN SOURCE, NOT DEMONSTRATED** |
 
-Summary: 37 demonstrated, 25 in source but not demonstrated, 3 not in source, 31 awaiting domain conversion.
+Summary: 59 demonstrated, 22 in source but not demonstrated, 3 not in source, 12 awaiting domain conversion.
 
 ## Secondary: per-domain detail (heuristic; review fodder, not verdicts)
 
@@ -116,9 +116,80 @@ Map-table gap candidates:
 - `/entryRelationship[@typeCode="MFST"]/observation/...`
 - `/entryRelationship/act[code/@code="48767-8"]/text`
 
+### CF-assessment-adl
+
+Demonstrated rows: 5. Waivers: 0. Map-table gap candidates: 6. Undemonstrated values: 2 (run with --inventory to list).
+
+Map-table gap candidates:
+- `/ ADL instruments`
+- `/statusCode`
+- `/interpretationCode`
+- `/entryRelationship[@typeCode="COMP"]/observation`
+- `/author/time`
+- `/author/assignedAuthor`
+
+### CF-assessment-fallrisk
+
+Demonstrated rows: 6. Waivers: 0. Map-table gap candidates: 6. Undemonstrated values: 1 (run with --inventory to list).
+
+Map-table gap candidates:
+- `/ ADL instruments`
+- `/statusCode`
+- `/interpretationCode`
+- `/entryRelationship[@typeCode="COMP"]/observation`
+- `/author/time`
+- `/author/assignedAuthor`
+
+### CF-assessment-hvs
+
+Demonstrated rows: 6. Waivers: 0. Map-table gap candidates: 6. Undemonstrated values: 3 (run with --inventory to list).
+
+Map-table gap candidates:
+- `/ ADL instruments`
+- `/statusCode`
+- `/interpretationCode`
+- `/entryRelationship[@typeCode="COMP"]/observation`
+- `/author/time`
+- `/author/assignedAuthor`
+
+### CF-assessment-phq2
+
+Demonstrated rows: 5. Waivers: 0. Map-table gap candidates: 6. Undemonstrated values: 2 (run with --inventory to list).
+
+Map-table gap candidates:
+- `/ ADL instruments`
+- `/statusCode`
+- `/interpretationCode`
+- `/entryRelationship[@typeCode="COMP"]/observation`
+- `/author/time`
+- `/author/assignedAuthor`
+
+### CF-careteam
+
+Demonstrated rows: 11. Waivers: 0. Map-table gap candidates: 1. Undemonstrated values: 12 (run with --inventory to list).
+
+Map-table gap candidates:
+- `/performer/assignedEntity/representedOrganization`
+
+### CF-coverage
+
+Demonstrated rows: 9. Waivers: 0. Map-table gap candidates: 2. Undemonstrated values: 14 (run with --inventory to list).
+
+Map-table gap candidates:
+- `/@sequenceNumber`
+- `/statusCode`
+
+### CF-goal
+
+Demonstrated rows: 7. Waivers: 0. Map-table gap candidates: 2. Undemonstrated values: 4 (run with --inventory to list).
+
+Map-table gap candidates:
+- `/code and /value`
+- `/author`
+
 ### CF-immunization
 
-Demonstrated rows: 17. Waivers: 0. Map-table gap candidates: 11. Undemonstrated values: 40 (run with --inventory to list).
+Demonstrated rows: 19. Waivers: 0. Map-table gap candidates: 11. Undemonstrated values: 38 (run with --inventory to list).
 
 Map-table gap candidates:
 - `/@negationInd="true"`
@@ -133,9 +204,46 @@ Map-table gap candidates:
 - `/entryRelationship[@typeCode="MFST"]/observation/value`
 - `/entryRelationship/act[code/@code="48767-8"]/text`
 
+### CF-medication-dispense
+
+Demonstrated rows: 6. Waivers: 0. Map-table gap candidates: 31. Undemonstrated values: 4 (run with --inventory to list).
+
+Map-table gap candidates:
+- `/@moodCode`
+- `/@negationInd="true"`
+- `/effectiveTime[1]/low`
+- `/effectiveTime[1]/high`
+- `/effectiveTime[operator="A" and xsi:type="PIVL_TS"] .../@institutionSpecified .../period/@value .../period/@unit`
+- `/effectiveTime[operator="A" and xsi:type="EIVL_TS"] .../event/@code .../offset`
+- `/routeCode`
+- `/approachSiteCode`
+- `/doseQuantity`
+- `/rateQuantity`
+- `/maxDoseQuantity/numerator`
+- `/maxDoseQuantity/denominator`
+- `/administrationUnitCode`
+- `/consumable/manufacturedProduct/manufacturedMaterial/code`
+- `/consumable/manufacturedProduct/manufacturerOrganization`
+- `/author`
+- `/author/time`
+- `/participant[@typeCode="CSM"]/playingEntity/code`
+- `/entryRelationship[@typeCode="RSON"]/observation/value`
+- `/entryRelationship/substanceAdministration[code/@code="76662-6"]/text`
+- `/entryRelationship[@typeCode="SUBJ" and @inversionInd="true"]/act`
+- `/entryRelationship[@typeCode="REFR"]/substanceAdministration[@moodCode="INT"]`
+- `/effectiveTime/high`
+- `/repeatNumber`
+- `/entryRelationship/act[code/@code="48767-8"]/text`
+- `/precondition`
+- `/administrationUnitCode`
+- `/consumable/manufacturedProduct/manufacturedMaterial/code`
+- `/consumable/manufacturedProduct/manufacturerOrganization`
+- `/participant[@typeCode="CSM"]/playingEntity/code`
+- `/repeatNumber`
+
 ### CF-medication
 
-Demonstrated rows: 37. Waivers: 0. Map-table gap candidates: 10. Undemonstrated values: 49 (run with --inventory to list).
+Demonstrated rows: 37. Waivers: 0. Map-table gap candidates: 12. Undemonstrated values: 55 (run with --inventory to list).
 
 Map-table gap candidates:
 - `/@negationInd="true"`
@@ -148,6 +256,8 @@ Map-table gap candidates:
 - `/entryRelationship/substanceAdministration[code/@code="76662-6"]/text`
 - `/entryRelationship[@typeCode="REFR"]/substanceAdministration[@moodCode="INT"]`
 - `/participant[@typeCode="CSM"]/playingEntity/code`
+- `/product/manufacturedProduct`
+- `/performer/assignedEntity`
 
 ### CF-patient
 
@@ -169,20 +279,66 @@ Map-table gap candidates:
 - `/patient/languageCommunication/proficiencyLevelCode`
 - `/providerOrganization`
 
+### CF-problem-foodinsecurity
+
+Demonstrated rows: 5. Waivers: 0. Map-table gap candidates: 10. Undemonstrated values: 41 (run with --inventory to list).
+
+Map-table gap candidates:
+- `/statusCode`
+- `/entryRelationship[@typeCode="SUBJ"]/observation prefix to rows below`
+- `/@negationInd=true`
+- `/effectiveTime/high`
+- `/author`
+- `/author/time`
+- `/entryRelationship/observation[code/@code="33999-4"]/value`
+- `/entryRelationship/act[code/@code="48767-8"]/text`
+- `/entryRelationship[@typeCode="SUBJ" and @inversionInd="true"]/observation[code/@code="445518008"]/value`
+- `/entryRelationship[@typeCode="SPRT"]/observation`
+
 ### CF-problem
 
-Demonstrated rows: 15. Waivers: 0. Map-table gap candidates: 5. Undemonstrated values: 45 (run with --inventory to list).
+Demonstrated rows: 16. Waivers: 0. Map-table gap candidates: 4. Undemonstrated values: 49 (run with --inventory to list).
 
 Map-table gap candidates:
 - `/entryRelationship[@typeCode="SUBJ"]/observation prefix to rows below`
 - `/@negationInd=true`
 - `/effectiveTime/high`
-- `/entryRelationship/act[code/@code="77975-1"]/effectiveTime`
+- `/entryRelationship/act[code/@code="48767-8"]/text`
+
+### CF-procedure-colonoscopy
+
+Demonstrated rows: 5. Waivers: 0. Map-table gap candidates: 10. Undemonstrated values: 19 (run with --inventory to list).
+
+Map-table gap candidates:
+- `/@negationInd="true"`
+- `/statusCode`
+- `/effectiveTime/low`
+- `/effectiveTime/high`
+- `/author`
+- `/performer/assignedEntity`
+- `/participant[@typeCode="LOC"]/participantRole`
+- `/participant[@typeCode="DEV"]/participantRole`
+- `/entryRelationship[@typeCode="RSON"]/observation/id`
+- `/entryRelationship/act[code/@code="48767-8"]/text`
+
+### CF-procedure-sdoh
+
+Demonstrated rows: 6. Waivers: 0. Map-table gap candidates: 9. Undemonstrated values: 9 (run with --inventory to list).
+
+Map-table gap candidates:
+- `/@negationInd="true"`
+- `/effectiveTime/low`
+- `/effectiveTime/high`
+- `/targetSiteCode`
+- `/author`
+- `/performer/assignedEntity`
+- `/participant[@typeCode="LOC"]/participantRole`
+- `/participant[@typeCode="DEV"]/participantRole`
 - `/entryRelationship/act[code/@code="48767-8"]/text`
 
 ### CF-procedure
 
-Demonstrated rows: 18. Waivers: 0. Map-table gap candidates: 7. Undemonstrated values: 25 (run with --inventory to list).
+Demonstrated rows: 18. Waivers: 0. Map-table gap candidates: 9. Undemonstrated values: 25 (run with --inventory to list).
 
 Map-table gap candidates:
 - `/@negationInd="true"`
@@ -190,8 +346,45 @@ Map-table gap candidates:
 - `/effectiveTime/high`
 - `/author`
 - `/participant[@typeCode="LOC"]/participantRole`
+- `/participant[@typeCode="DEV"]/participantRole`
 - `/entryRelationship[@typeCode="RSON"]/observation/value`
+- `/entryRelationship[@typeCode="RSON"]/observation/id`
 - `/entryRelationship/act[code/@code="48767-8"]/text`
+
+### CF-result-imaging
+
+Demonstrated rows: 6. Waivers: 0. Map-table gap candidates: 18. Undemonstrated values: 11 (run with --inventory to list).
+
+Map-table gap candidates:
+- `/statusCode`
+- `/specimen`
+- `/component/observation`
+- `/component/procedure[code/@code=17636008]`
+- `/statusCode`
+- `/interpretationCode`
+- `/methodCode`
+- `/targetSiteCode`
+- `/specimen`
+- `/referenceRange/observationRange/interpretationCode`
+- `/referenceRange/observationRange/value[xsi:type=IVL_PQ]`
+- `/referenceRange/observationRange/value[xsi:type=ST] or /referenceRange/observationRange/text`
+- `/specimenRole/id`
+- `/specimenRole/specimenPlayingEntity/code`
+- `/specimenRole/specimenPlayingEntity/name`
+- `/specimenRole/specimenPlayingEntity/quantity`
+- `/specimenRole/specimenPlayingEntity/desc`
+- `/targetSiteCode`
+
+### CF-social-occupation
+
+Demonstrated rows: 7. Waivers: 0. Map-table gap candidates: 5. Undemonstrated values: 12 (run with --inventory to list).
+
+Map-table gap candidates:
+- `/statusCode`
+- `/@moodCode`
+- `/value/@nullFlavor=UNK`
+- `/@moodCode`
+- `/value/@nullFlavor=UNK`
 
 ### CF-vital
 

@@ -82,3 +82,9 @@ The example below is generated from the canonical Myra Jones CCD (smoking status
 
 {% include examples/CF-social-example.xhtml %}
 
+Occupation and industry (one Observation; industry as component):
+
+{% include examples/CF-social-occupation-example.xhtml %}
+
+For the Hunger Vital Sign screening example (hosted beneath the food-insecurity problem), see [Health Status Assessments](CF-assessments.html#examples).
+

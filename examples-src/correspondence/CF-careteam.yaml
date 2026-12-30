@@ -1,0 +1,48 @@
+# Correspondence: Care Team Organizer -> US Core CareTeam (Myra v9).
+# Member pattern: participant.member -> PractitionerRole -> Practitioner
+# (D-hdr-3); the member's work address rides a Location contained in the
+# PractitionerRole; participant.role comes from performer/sdtc:functionCode;
+# the member act's statusCode rides the careteam-member-status extension.
+selector:
+  section: "85847-2"
+  element: organizer
+  entryId: "d7507566-df7a-44cf-a185-7e329104fdd4"
+resources:
+  - FHIR-Output-CareTeam
+  - Myra-PractitionerRole-Khan
+  - Myra-Practitioner-Khan
+rows:
+  - cda: id/@root
+    fhir: FHIR-Output-CareTeam.identifier[0].value
+    transform: uuid-to-urn
+  - cda: statusCode/@code
+    fhir: FHIR-Output-CareTeam.status
+  - cda: effectiveTime/low/@value
+    fhir: FHIR-Output-CareTeam.period.start
+    transform: cda-date
+  - cda: component/act/performer/sdtc:functionCode/@code
+    fhir: FHIR-Output-CareTeam.participant[0].role[0].coding[0].code
+    uscdi: "Care Team Member(s) / Care Team Member Role"
+  - cda: component/act/performer/sdtc:functionCode/@displayName
+    fhir: FHIR-Output-CareTeam.participant[0].role[0].coding[0].display
+    transform: display
+  - cda: component/act/statusCode/@code
+    fhir: FHIR-Output-CareTeam.participant[0].extension[0].valueCodeableConcept.coding[0].code
+    note: "member act statusCode -> careteam-member-status extension (D-ct-1)"
+  - cda: component/act/performer/assignedEntity/assignedPerson/name/family
+    fhir: FHIR-Output-CareTeam.participant[0].member.display
+    transform: display
+    uscdi: "Care Team Member(s) / Care Team Member Name"
+  - cda: component/act/performer/assignedEntity/id/@extension
+    fhir: Myra-Practitioner-Khan.identifier[0].value
+    uscdi: "Care Team Member(s) / Care Team Member Identifier"
+  - cda: component/act/performer/assignedEntity/code/@code
+    fhir: Myra-PractitionerRole-Khan.code[0].coding[0].code
+  - cda: component/act/performer/assignedEntity/telecom/@value
+    fhir: Myra-PractitionerRole-Khan.telecom[0].value
+    transform: tel-value
+    uscdi: "Care Team Member(s) / Care Team Member Telecom"
+  - cda: component/act/performer/assignedEntity/addr/streetAddressLine
+    fhir: Myra-PractitionerRole-Khan.contained[0].address.line[0]
+    transform: trim
+    uscdi: "Care Team Member(s) / Care Team Member Location"

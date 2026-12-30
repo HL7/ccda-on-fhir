@@ -40,6 +40,10 @@ The example below is generated from the canonical Myra Jones CCD (pneumonia prob
 
 {% include examples/CF-problem-example.xhtml %}
 
+SDOH problem (sdoh category; condition-assertedDate from the Date of Diagnosis act):
+
+{% include examples/CF-problem-foodinsecurity-example.xhtml %}
+
 #### Links to example content
 
 The consensus mapping example developed through multiple vendors are available below:

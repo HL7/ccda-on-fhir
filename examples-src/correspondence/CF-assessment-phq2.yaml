@@ -1,0 +1,23 @@
+# Correspondence: Health Status Assessments - PHQ-2 scale observation (Myra v9, Mental Status section)
+selector:
+  section: "10190-7"
+  element: observation
+  entryId: "6e2d4f8a-0b1c-4d3e-9f5a-7b8c9d0e1f2a"
+resources:
+  - FHIR-Output-Observation-PHQ2
+rows:
+  - cda: id/@root
+    fhir: FHIR-Output-Observation-PHQ2.identifier[0].value
+    transform: uuid-to-urn
+  - cda: code/@code
+    fhir: FHIR-Output-Observation-PHQ2.code.coding[0].code
+    uscdi: "Health Status/Assessments / Mental/Cognitive Status"
+  - cda: code/@codeSystem
+    fhir: FHIR-Output-Observation-PHQ2.code.coding[0].system
+    transform: oid-to-uri
+  - cda: effectiveTime/@value
+    fhir: FHIR-Output-Observation-PHQ2.effectiveDateTime
+    transform: cda-date
+  - cda: value/@value
+    fhir: FHIR-Output-Observation-PHQ2.valueInteger
+    transform: number

@@ -1,0 +1,29 @@
+# Correspondence: SDOH screening - Hunger Vital Sign risk observation (Myra v9).
+# The entry is NESTED: an Assessment Scale Observation supporting the
+# food-insecurity Problem Observation in the Problems section; the selector's
+# descendant search finds it by id. The two HVS question observations are
+# referenced from the FHIR side via hasMember (not row-checked).
+selector:
+  section: "11450-4"
+  element: observation
+  entryId: "0e9c5b7c-9def-11ee-8c90-0242ac120002"
+resources:
+  - FHIR-Output-Observation-FoodInsecurityRisk
+rows:
+  - cda: id/@root
+    fhir: FHIR-Output-Observation-FoodInsecurityRisk.identifier[0].value
+    transform: uuid-to-urn
+  - cda: code/@code
+    fhir: FHIR-Output-Observation-FoodInsecurityRisk.code.coding[0].code
+    uscdi: "Assessment and Plan of Treatment / SDOH Assessment"
+  - cda: code/@codeSystem
+    fhir: FHIR-Output-Observation-FoodInsecurityRisk.code.coding[0].system
+    transform: oid-to-uri
+  - cda: effectiveTime/@value
+    fhir: FHIR-Output-Observation-FoodInsecurityRisk.effectiveDateTime
+    transform: cda-date
+  - cda: value/@code
+    fhir: FHIR-Output-Observation-FoodInsecurityRisk.valueCodeableConcept.coding[0].code
+  - cda: value/@displayName
+    fhir: FHIR-Output-Observation-FoodInsecurityRisk.valueCodeableConcept.coding[0].display
+    transform: display

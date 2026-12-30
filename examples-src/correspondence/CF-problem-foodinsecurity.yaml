@@ -1,0 +1,24 @@
+# Correspondence: food-insecurity SDOH problem (Myra v9 Problems section) ->
+# US Core Condition with the sdoh domain classifier and condition-assertedDate
+# sourced from the Date of Diagnosis act (77975-1).
+selector:
+  section: "11450-4"
+  element: observation
+  entryId: "093A5380-00CE-11E6-B4C5-0050568B000B"
+resources:
+  - FHIR-Output-Condition-FoodInsecurity
+rows:
+  - cda: id[@extension="68993"]/@extension
+    fhir: FHIR-Output-Condition-FoodInsecurity.identifier[0].value
+  - cda: value/@code
+    fhir: FHIR-Output-Condition-FoodInsecurity.code.coding[0].code
+    uscdi: "Health Concerns / SDOH Problems/Health Concerns"
+  - cda: value/translation/@code
+    fhir: FHIR-Output-Condition-FoodInsecurity.code.coding[1].code
+  - cda: effectiveTime/low/@value
+    fhir: FHIR-Output-Condition-FoodInsecurity.onsetDateTime
+    transform: cda-date
+  - cda: entryRelationship[@typeCode="COMP"]/act/effectiveTime/@value
+    fhir: FHIR-Output-Condition-FoodInsecurity.extension[0].valueDateTime
+    transform: cda-date
+    note: "Date of Diagnosis act (77975-1) -> condition-assertedDate (D-problem-1 / Q-2)"

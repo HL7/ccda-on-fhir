@@ -1,0 +1,26 @@
+# Correspondence: Health Status Assessments - fall risk (Morse) scale observation (Myra v9)
+selector:
+  section: "47420-5"
+  element: observation
+  entryId: "9b3c5e7d-2f4a-4b6c-8d0e-1a2b3c4d5e60"
+resources:
+  - FHIR-Output-Observation-FallRisk
+rows:
+  - cda: id/@root
+    fhir: FHIR-Output-Observation-FallRisk.identifier[0].value
+    transform: uuid-to-urn
+  - cda: code/@code
+    fhir: FHIR-Output-Observation-FallRisk.code.coding[0].code
+    uscdi: "Health Status/Assessments / Functional Status"
+  - cda: code/@codeSystem
+    fhir: FHIR-Output-Observation-FallRisk.code.coding[0].system
+    transform: oid-to-uri
+  - cda: code/@displayName
+    fhir: FHIR-Output-Observation-FallRisk.code.coding[0].display
+    transform: display
+  - cda: effectiveTime/@value
+    fhir: FHIR-Output-Observation-FallRisk.effectiveDateTime
+    transform: cda-date
+  - cda: value/@value
+    fhir: FHIR-Output-Observation-FallRisk.valueInteger
+    transform: number

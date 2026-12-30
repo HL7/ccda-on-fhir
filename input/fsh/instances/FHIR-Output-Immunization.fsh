@@ -7,6 +7,7 @@ Description: "FHIR resource produced by the CDA-to-FHIR mapping example for Immu
   * system = "urn:ietf:rfc:3986"
 * status = #completed
 * vaccineCode.coding[0] = $cvx#88 "influenza virus vaccine, unspecified formulation"
+* vaccineCode.coding[1] = http://hl7.org/fhir/sid/ndc#49281-426-50 "FLUZONE TRIVALENT NORTHERN HEMISPHERE"
 * vaccineCode.text = "Influenza Virus Vaccine"
 * patient = Reference(FHIR-Output-Patient)
 * occurrenceDateTime = "2010-08-15"

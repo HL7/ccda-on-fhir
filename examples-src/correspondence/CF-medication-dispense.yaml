@@ -1,0 +1,30 @@
+# Correspondence: Medication Dispense (Myra v9). The entry is NESTED: a
+# supply (EVN) entryRelationship of the albuterol Medication Activity; the
+# selector's descendant search finds it by id.
+selector:
+  section: "10160-0"
+  element: supply
+  entryId: "4b12f7e0-2a9c-4d5e-8f3b-6c7d8e9f0a1b"
+resources:
+  - FHIR-Output-MedicationDispense
+rows:
+  - cda: id/@root
+    fhir: FHIR-Output-MedicationDispense.identifier[0].value
+    transform: uuid-to-urn
+  - cda: statusCode/@code
+    fhir: FHIR-Output-MedicationDispense.status
+    uscdi: "Medications / Fill Status"
+    note: "completed -> completed per ConceptMap CF-MedicationDispenseStatus"
+  - cda: effectiveTime/@value
+    fhir: FHIR-Output-MedicationDispense.whenHandedOver
+    transform: cda-date
+  - cda: quantity/@value
+    fhir: FHIR-Output-MedicationDispense.quantity.value
+    transform: number
+  - cda: product/manufacturedProduct/manufacturedMaterial/code/@code
+    fhir: FHIR-Output-MedicationDispense.medicationReference.reference
+    transform: display
+    note: "same product as the containing Medication Activity; resolves to the shared Medication resource (code checked on the Medications example)"
+  - cda: performer/assignedEntity/representedOrganization/name
+    fhir: FHIR-Output-MedicationDispense.performer[0].actor.display
+    transform: trim

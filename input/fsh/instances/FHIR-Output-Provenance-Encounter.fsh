@@ -8,4 +8,4 @@ Description: "FHIR resource produced by the CDA-to-FHIR mapping example for the 
 * agent
   * type = http://terminology.hl7.org/CodeSystem/provenance-participant-type#author
   * who = Reference(Myra-Practitioner-Khan) "Dr. Samir Khan"
-  * onBehalfOf = Reference(Myra-Organization-UrgentCare)
+  * onBehalfOf = Reference(Myra-Organization-UrgentCare) "Community Urgent Care"

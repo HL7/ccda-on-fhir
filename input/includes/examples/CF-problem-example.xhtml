@@ -60,7 +60,7 @@
           &lt;<span class="field">assignedPerson</span>&gt;
             &lt;<span class="field">name</span>&gt;
               &lt;<span class="field">given</span>&gt;Henry&lt;/<span class="field">given</span>&gt;
-              &lt;<span class="field">family</span>&gt;SevenObs&lt;/<span class="field">family</span>&gt;
+              &lt;<span class="field">family</span>&gt;Seven&lt;/<span class="field">family</span>&gt;
             &lt;/<span class="field">name</span>&gt;
           &lt;/<span class="field">assignedPerson</span>&gt;
         &lt;/<span class="field">assignedAuthor</span>&gt;
@@ -99,6 +99,14 @@
             &lt;/<span class="field">assignedAuthor</span>&gt;
           &lt;/<span class="field">author</span>&gt;
         &lt;/<span class="field">observation</span>&gt;
+      &lt;/<span class="field">entryRelationship</span>&gt;
+      &lt;<span class="field">entryRelationship</span> <span class="attrib">typeCode=</span><span class="value">"COMP"</span>&gt;
+        &lt;<span class="field">act</span> <span class="attrib">classCode=</span><span class="value">"ACT"</span> <span class="attrib">moodCode=</span><span class="value">"EVN"</span>&gt;
+          &lt;<span class="field">templateId</span> <span class="attrib">root=</span><span class="value">"2.16.840.1.113883.10.20.22.4.502"</span> <span class="attrib">extension=</span><span class="value">"2022-06-01"</span>/&gt;
+          &lt;<span class="field">code</span> <span class="attrib">code=</span><span class="value">"77975-1"</span> <span class="attrib">codeSystem=</span><span class="value">"2.16.840.1.113883.6.1"</span> <span class="attrib">codeSystemName=</span><span class="value">"LOINC"</span> <span class="attrib">displayName=</span><span class="value">"Earliest date of diagnosis"</span>/&gt;
+          &lt;<span class="field">statusCode</span> <span class="attrib">code=</span><span class="value">"completed"</span>/&gt;
+          &lt;<span class="field">effectiveTime</span> <span class="attrib">value=</span><span class="value">"<mark class="color25">20120806</mark>"</span>/&gt;
+        &lt;/<span class="field">act</span>&gt;
       &lt;/<span class="field">entryRelationship</span>&gt;
     &lt;/<span class="field">observation</span>&gt;
   &lt;/<span class="field">entryRelationship</span>&gt;
@@ -180,6 +188,12 @@
     "<span class="field">reference</span>": "<span class="value">Patient/FHIR-Output-Patient</span>"
   },
   "<span class="field">onsetDateTime</span>": <mark class="color14">"<span class="value">2012-08-06</span>"</mark>,
-  "<span class="field">recordedDate</span>": <mark class="color15">"<span class="value">2010-08-15</span>"</mark>
+  "<span class="field">recordedDate</span>": <mark class="color15">"<span class="value">2010-08-15</span>"</mark>,
+  "<span class="field">extension</span>": [
+    {
+      "<span class="field">url</span>": "<span class="value">http://hl7.org/fhir/StructureDefinition/condition-assertedDate</span>",
+      "<span class="field">valueDateTime</span>": <mark class="color25">"<span class="value">2012-08-06</span>"</mark>
+    }
+  ]
 }</div>
 </td></tr></table>
