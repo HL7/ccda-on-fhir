@@ -98,6 +98,10 @@ The example below is generated from the canonical Myra Jones CCD and the publish
 
 {% include examples/CF-medication-example.xhtml %}
 
+The dispense example below is generated from the Medication Dispense entry nested in the same Medication Activity:
+
+{% include examples/CF-medication-dispense-example.xhtml %}
+
 #### Links to example content
 
 * [CDA Input entry](./Binary-CDA-Input-MedicationRequest.html) (from the Myra Jones master CCD)

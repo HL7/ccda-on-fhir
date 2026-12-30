@@ -79,3 +79,7 @@ The example below is generated from the canonical Myra Jones CCD (urinalysis org
 
 {% include examples/CF-result-example.xhtml %}
 
+The imaging example below is generated from the chest X-ray organizer (Diagnostic Imaging subsection above):
+
+{% include examples/CF-result-imaging-example.xhtml %}
+

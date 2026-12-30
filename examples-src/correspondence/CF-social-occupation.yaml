@@ -1,0 +1,29 @@
+# Correspondence: occupation + industry (Myra v9 Social History, ODH Basic
+# Occupation Observation with nested Basic Industry Observation -> one
+# US Core Occupation Observation; industry becomes a component).
+selector:
+  section: "29762-2"
+  element: observation
+  entryId: "8a1b3c5d-6e7f-4a9b-8c0d-4e5f6a7b8092"
+resources:
+  - FHIR-Output-Observation-Occupation
+rows:
+  - cda: id/@root
+    fhir: FHIR-Output-Observation-Occupation.identifier[0].value
+    transform: uuid-to-urn
+  - cda: code/@code
+    fhir: FHIR-Output-Observation-Occupation.code.coding[0].code
+  - cda: effectiveTime/low/@value
+    fhir: FHIR-Output-Observation-Occupation.effectivePeriod.start
+    transform: cda-date
+  - cda: effectiveTime/high/@value
+    fhir: FHIR-Output-Observation-Occupation.effectivePeriod.end
+    transform: cda-date
+  - cda: value/@code
+    fhir: FHIR-Output-Observation-Occupation.valueCodeableConcept.coding[0].code
+  - cda: value/@displayName
+    fhir: FHIR-Output-Observation-Occupation.valueCodeableConcept.coding[0].display
+    transform: display
+  - cda: entryRelationship/observation/value/@code
+    fhir: FHIR-Output-Observation-Occupation.component[0].valueCodeableConcept.coding[0].code
+    note: "Basic Industry Observation -> component"

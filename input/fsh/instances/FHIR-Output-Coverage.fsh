@@ -21,7 +21,7 @@ Description: "FHIR resource produced by the CDA-to-FHIR mapping example for the 
 * beneficiary = Reference(FHIR-Output-Patient)
 * relationship = http://terminology.hl7.org/CodeSystem/subscriber-relationship#self "Self"
 * period.start = "2010-01-01"
-* payor = Reference(Myra-Organization-CMS)
+* payor = Reference(Myra-Organization-CMS) "Centers for Medicare and Medicaid Services"
 * class
   * type = http://terminology.hl7.org/CodeSystem/data-absent-reason#unknown "Unknown"
   * value = "GRP-98765"

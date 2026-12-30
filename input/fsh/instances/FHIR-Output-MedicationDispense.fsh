@@ -9,7 +9,7 @@ Description: "FHIR resource produced by the CDA-to-FHIR mapping example for the 
 * status = #completed
 * medicationReference = Reference(FHIR-Output-Medication)
 * subject = Reference(FHIR-Output-Patient)
-* performer.actor = Reference(Myra-Organization-CommunityPharmacy)
+* performer.actor = Reference(Myra-Organization-CommunityPharmacy) "Community Pharmacy"
 * authorizingPrescription = Reference(FHIR-Output-MedicationRequest)
 * quantity.value = 1
 * whenHandedOver = "2013-09-11"

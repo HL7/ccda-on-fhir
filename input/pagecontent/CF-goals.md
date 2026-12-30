@@ -17,3 +17,9 @@ Each [Goal Observation](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-Go
 |/effectiveTime|.startDate|`low/@value` or `@value`; [CDA ↔ FHIR Time/Dates](mappingGuidance.html#cda--fhir-timedates)|
 |/author|.expressedBy|A patient author becomes a Patient reference (goals are often patient-stated); a provider author becomes a Practitioner reference. Author time has no Goal slot and no native carrier; see [author guidance](CF-participations.html#author-time-native-elements-first).|
 |/entryRelationship[@typeCode="REFR"]/act<br/>([Entry Reference](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-EntryReference.html))|.addresses|Resolve the referenced `id` within the document (identifier match). A referenced problem or health concern becomes the Condition referenced here.|
+
+### Example
+
+Generated from the canonical Myra Jones CCD and the published FHIR instances, verified on every build. `description.text` is composed from the display text of the goal's code and value; the Entry Reference row shows the identifier match that resolves `Goal.addresses` to the food-insecurity Condition.
+
+{% include examples/CF-goal-example.xhtml %}

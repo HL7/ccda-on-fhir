@@ -21,3 +21,9 @@ In the C-CDA Payers Section, the [Coverage Activity](https://hl7.org/cda/us/ccda
 |/participant[@typeCode="COV"]/participantRole/code|.relationship|e.g. `SELF` → `self` from [subscriber-relationship](https://terminology.hl7.org/CodeSystem-subscriber-relationship.html)|
 |/participant[@typeCode="HLD"]/participantRole|.policyHolder|When the holder is the patient (self coverage), `.subscriber` references the patient as well|
 |Authorization Activity (entryRelationship REFR)|not mapped|Prior-authorization content is outside the USCDI Coverage scope; it remains available in the section narrative.|
+
+### Example
+
+Generated from the canonical Myra Jones CCD and the published FHIR instances, verified on every build. `Coverage.status` is `active` by the date rule (open coverage period); the fixed `statusCode` is not a source.
+
+{% include examples/CF-coverage-example.xhtml %}

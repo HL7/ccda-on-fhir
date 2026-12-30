@@ -1,0 +1,23 @@
+# Correspondence: Health Status Assessments - ADL (Barthel) scale observation (Myra v9)
+selector:
+  section: "47420-5"
+  element: observation
+  entryId: "1d4e6f8a-3b5c-4d7e-9f0a-2b3c4d5e6f70"
+resources:
+  - FHIR-Output-Observation-ADL
+rows:
+  - cda: id/@root
+    fhir: FHIR-Output-Observation-ADL.identifier[0].value
+    transform: uuid-to-urn
+  - cda: code/@code
+    fhir: FHIR-Output-Observation-ADL.code.coding[0].code
+    uscdi: "Health Status/Assessments / Disability Status"
+  - cda: code/@codeSystem
+    fhir: FHIR-Output-Observation-ADL.code.coding[0].system
+    transform: oid-to-uri
+  - cda: effectiveTime/@value
+    fhir: FHIR-Output-Observation-ADL.effectiveDateTime
+    transform: cda-date
+  - cda: value/@value
+    fhir: FHIR-Output-Observation-ADL.valueInteger
+    transform: number

@@ -16,6 +16,8 @@
   &lt;<span class="field">effectiveTime</span> <span class="attrib">value=</span><span class="value">"<mark class="color14">20161003182710+0000</mark>"</span>/&gt;
   &lt;<span class="field">confidentialityCode</span> <span class="attrib">code=</span><span class="value">"<mark class="color15">N</mark>"</span> <span class="attrib">codeSystem=</span><span class="value">"2.16.840.1.113883.5.25"</span>/&gt;
   &lt;<span class="field">languageCode</span> <span class="attrib">code=</span><span class="value">"<mark class="color16">en-US</mark>"</span>/&gt;
+  &lt;<span class="field">setId</span> <span class="attrib">root=</span><span class="value">"<mark class="color21">9f0a6f2c-4a2e-4e8e-9d2b-7c1b2f3a4d5e</mark>"</span>/&gt;
+  &lt;<span class="field">versionNumber</span> <span class="attrib">value=</span><span class="value">"<mark class="color22">2</mark>"</span>/&gt;
   &lt;<span class="field">recordTarget</span>&gt;
     &lt;<span class="field">patientRole</span>&gt;
       &lt;<span class="field">id</span> <span class="attrib">extension=</span><span class="value">"160920144139807"</span> <span class="attrib">root=</span><span class="value">"1.3.6.1.4.1.22812.3.2009316.3"</span>/&gt;
@@ -103,6 +105,7 @@
     &lt;<span class="field">time</span> <span class="attrib">value=</span><span class="value">"20161003182710+0000"</span>/&gt;
     &lt;<span class="field">assignedAuthor</span>&gt;
       &lt;<span class="field">id</span> <span class="attrib">extension=</span><span class="value">"92698"</span> <span class="attrib">root=</span><span class="value">"1.3.6.1.4.1.22812.3.2009316.3"</span>/&gt;
+      &lt;<span class="field">id</span> <span class="attrib">root=</span><span class="value">"20cf14fb-b65c-4c8c-a54d-b0cca834c18c"</span>/&gt;
       &lt;<span class="field">id</span> <span class="attrib">extension=</span><span class="value">"1234123400"</span> <span class="attrib">root=</span><span class="value">"2.16.840.1.113883.4.6"</span>/&gt;
       &lt;<span class="field">code</span> <span class="attrib">code=</span><span class="value">"260000000X"</span> <span class="attrib">codeSystem=</span><span class="value">"2.16.840.1.113883.6.101"</span>/&gt;
       &lt;<span class="field">addr</span> <span class="attrib">use=</span><span class="value">"H"</span>&gt;
@@ -148,6 +151,35 @@
       &lt;/<span class="field">representedOrganization</span>&gt;
     &lt;/<span class="field">assignedAuthor</span>&gt;
   &lt;/<span class="field">author</span>&gt;
+  &lt;<span class="field">dataEnterer</span>&gt;
+    &lt;<span class="field">assignedEntity</span>&gt;
+      &lt;<span class="field">id</span> <span class="attrib">root=</span><span class="value">"2.16.840.1.113883.4.6"</span> <span class="attrib">extension=</span><span class="value">"5556667777"</span>/&gt;
+      &lt;<span class="field">addr</span> <span class="attrib">use=</span><span class="value">"WP"</span>&gt;
+        &lt;<span class="field">streetAddressLine</span>&gt;1004 Healthcare Dr.&lt;/<span class="field">streetAddressLine</span>&gt;
+        &lt;<span class="field">city</span>&gt;Portland&lt;/<span class="field">city</span>&gt;
+        &lt;<span class="field">state</span>&gt;OR&lt;/<span class="field">state</span>&gt;
+        &lt;<span class="field">postalCode</span>&gt;97005&lt;/<span class="field">postalCode</span>&gt;
+      &lt;/<span class="field">addr</span>&gt;
+      &lt;<span class="field">telecom</span> <span class="attrib">use=</span><span class="value">"WP"</span> <span class="attrib">value=</span><span class="value">"tel:+1(555)555-1014"</span>/&gt;
+      &lt;<span class="field">assignedPerson</span>&gt;
+        &lt;<span class="field">name</span>&gt;
+          &lt;<span class="field">given</span>&gt;Donna&lt;/<span class="field">given</span>&gt;
+          &lt;<span class="field">family</span>&gt;Keyes&lt;/<span class="field">family</span>&gt;
+        &lt;/<span class="field">name</span>&gt;
+      &lt;/<span class="field">assignedPerson</span>&gt;
+    &lt;/<span class="field">assignedEntity</span>&gt;
+  &lt;/<span class="field">dataEnterer</span>&gt;
+  &lt;<span class="field">informant</span>&gt;
+    &lt;<span class="field">relatedEntity</span> <span class="attrib">classCode=</span><span class="value">"PRS"</span>&gt;
+      &lt;<span class="field">code</span> <span class="attrib">code=</span><span class="value">"SPS"</span> <span class="attrib">displayName=</span><span class="value">"spouse"</span> <span class="attrib">codeSystem=</span><span class="value">"2.16.840.1.113883.5.111"</span> <span class="attrib">codeSystemName=</span><span class="value">"RoleCode"</span>/&gt;
+      &lt;<span class="field">relatedPerson</span>&gt;
+        &lt;<span class="field">name</span>&gt;
+          &lt;<span class="field">given</span>&gt;Harold&lt;/<span class="field">given</span>&gt;
+          &lt;<span class="field">family</span>&gt;Jones&lt;/<span class="field">family</span>&gt;
+        &lt;/<span class="field">name</span>&gt;
+      &lt;/<span class="field">relatedPerson</span>&gt;
+    &lt;/<span class="field">relatedEntity</span>&gt;
+  &lt;/<span class="field">informant</span>&gt;
   &lt;<span class="field">custodian</span>&gt;
     &lt;<span class="field">assignedCustodian</span>&gt;
       &lt;<span class="field">representedCustodianOrganization</span>&gt;
@@ -186,6 +218,26 @@
       &lt;/<span class="field">receivedOrganization</span>&gt;
     &lt;/<span class="field">intendedRecipient</span>&gt;
   &lt;/<span class="field">informationRecipient</span>&gt;
+  &lt;<span class="field">legalAuthenticator</span>&gt;
+    &lt;<span class="field">time</span> <span class="attrib">value=</span><span class="value">"<mark class="color23">20161003182710+0000</mark>"</span>/&gt;
+    &lt;<span class="field">signatureCode</span> <span class="attrib">code=</span><span class="value">"S"</span>/&gt;
+    &lt;<span class="field">assignedEntity</span>&gt;
+      &lt;<span class="field">id</span> <span class="attrib">root=</span><span class="value">"2.16.840.1.113883.4.6"</span> <span class="attrib">extension=</span><span class="value">"1234123400"</span>/&gt;
+      &lt;<span class="field">addr</span> <span class="attrib">use=</span><span class="value">"H"</span>&gt;
+        &lt;<span class="field">streetAddressLine</span>&gt;123 main street&lt;/<span class="field">streetAddressLine</span>&gt;
+        &lt;<span class="field">city</span>&gt;Chicago&lt;/<span class="field">city</span>&gt;
+        &lt;<span class="field">state</span>&gt;IL&lt;/<span class="field">state</span>&gt;
+        &lt;<span class="field">postalCode</span>&gt;60629&lt;/<span class="field">postalCode</span>&gt;
+      &lt;/<span class="field">addr</span>&gt;
+      &lt;<span class="field">telecom</span> <span class="attrib">use=</span><span class="value">"WP"</span> <span class="attrib">value=</span><span class="value">"mailto:provider@abc.com"</span>/&gt;
+      &lt;<span class="field">assignedPerson</span>&gt;
+        &lt;<span class="field">name</span>&gt;
+          &lt;<span class="field">given</span>&gt;Provider&lt;/<span class="field">given</span>&gt;
+          &lt;<span class="field">family</span>&gt;<mark class="color24">abc</mark>&lt;/<span class="field">family</span>&gt;
+        &lt;/<span class="field">name</span>&gt;
+      &lt;/<span class="field">assignedPerson</span>&gt;
+    &lt;/<span class="field">assignedEntity</span>&gt;
+  &lt;/<span class="field">legalAuthenticator</span>&gt;
   &lt;<span class="field">authenticator</span>&gt;
     &lt;<span class="field">time</span> <span class="attrib">value=</span><span class="value">"20161003182710+0000"</span>/&gt;
     &lt;<span class="field">signatureCode</span> <span class="attrib">code=</span><span class="value">"S"</span>/&gt;
@@ -232,6 +284,13 @@
       &lt;/<span class="field">performer</span>&gt;
     &lt;/<span class="field">serviceEvent</span>&gt;
   &lt;/<span class="field">documentationOf</span>&gt;
+  &lt;<span class="field">relatedDocument</span> <span class="attrib">typeCode=</span><span class="value">"RPLC"</span>&gt;
+    &lt;<span class="field">parentDocument</span>&gt;
+      &lt;<span class="field">id</span> <span class="attrib">root=</span><span class="value">"<mark class="color25">b7e2a9d4-3c61-47f8-8f0a-d2a4c5e6f7a8</mark>"</span>/&gt;
+      &lt;<span class="field">setId</span> <span class="attrib">root=</span><span class="value">"9f0a6f2c-4a2e-4e8e-9d2b-7c1b2f3a4d5e"</span>/&gt;
+      &lt;<span class="field">versionNumber</span> <span class="attrib">value=</span><span class="value">"1"</span>/&gt;
+    &lt;/<span class="field">parentDocument</span>&gt;
+  &lt;/<span class="field">relatedDocument</span>&gt;
   &lt;<span class="field">componentOf</span>&gt;
     &lt;<span class="field">encompassingEncounter</span>&gt;
       &lt;<span class="field">id</span> <span class="attrib">root=</span><span class="value">"2a620155-9d11-439e-92b3-5d9815ff4de8"</span>/&gt;
@@ -298,6 +357,41 @@
       "<span class="field">period</span>": {
         "<span class="field">start</span>": <mark class="color19">"<span class="value">2016-10-03</span>"</mark>,
         "<span class="field">end</span>": <mark class="color20">"<span class="value">2016-10-03</span>"</mark>
+      }
+    }
+  ],
+  "<span class="field">identifier</span>": {
+    "<span class="field">system</span>": "<span class="value">urn:ietf:rfc:3986</span>",
+    "<span class="field">value</span>": <mark class="color21">"<span class="value">urn:uuid:9f0a6f2c-4a2e-4e8e-9d2b-7c1b2f3a4d5e</span>"</mark>
+  },
+  "<span class="field">extension</span>": [
+    {
+      "<span class="field">url</span>": "<span class="value">http://hl7.org/fhir/5.0/StructureDefinition/extension-Composition.version</span>",
+      "<span class="field">valueString</span>": <mark class="color22">"<span class="value">2</span>"</mark>
+    }
+  ],
+  "<span class="field">attester</span>": [
+    {
+      "<span class="field">mode</span>": "<span class="value">legal</span>",
+      "<span class="field">time</span>": <mark class="color23">"<span class="value">2016-10-03T18:27:10+00:00</span>"</mark>,
+      "<span class="field">party</span>": {
+        "<span class="field">display</span>": <mark class="color24">"<span class="value">Provider abc</span>"</mark>
+      }
+    },
+    {
+      "<span class="field">mode</span>": "<span class="value">professional</span>",
+      "<span class="field">time</span>": "<span class="value">2016-10-03T18:27:10+00:00</span>",
+      "<span class="field">party</span>": {
+        "<span class="field">display</span>": "<span class="value">Provider abc</span>"
+      }
+    }
+  ],
+  "<span class="field">relatesTo</span>": [
+    {
+      "<span class="field">code</span>": "<span class="value">replaces</span>",
+      "<span class="field">targetIdentifier</span>": {
+        "<span class="field">system</span>": "<span class="value">urn:ietf:rfc:3986</span>",
+        "<span class="field">value</span>": <mark class="color25">"<span class="value">urn:uuid:b7e2a9d4-3c61-47f8-8f0a-d2a4c5e6f7a8</span>"</mark>
       }
     }
   ]

@@ -1,0 +1,30 @@
+# Correspondence: imaging result organizer -> US Core DiagnosticReport
+# (Report and Note Exchange) (Myra v9 chest X-ray). The radiology-domain
+# organizer code routes to the note profile; USCDI "Test" = code, "Report" =
+# the narrative carried in presentedForm (base64; not row-checked). Organizer
+# author time -> issued; the full author -> performer (native-first, D-hdr-8).
+selector:
+  section: "30954-2"
+  element: organizer
+  entryId: "3a7e9c5b-1d2f-4a8e-b6c0-4f5a6b7c8d9e"
+resources:
+  - FHIR-Output-DiagnosticReport-CXR
+rows:
+  - cda: id/@root
+    fhir: FHIR-Output-DiagnosticReport-CXR.identifier[0].value
+    transform: uuid-to-urn
+  - cda: code/@code
+    fhir: FHIR-Output-DiagnosticReport-CXR.code.coding[0].code
+  - cda: code/@displayName
+    fhir: FHIR-Output-DiagnosticReport-CXR.code.coding[0].display
+    transform: display
+  - cda: effectiveTime/@value
+    fhir: FHIR-Output-DiagnosticReport-CXR.effectiveDateTime
+    transform: cda-date
+  - cda: author/time/@value
+    fhir: FHIR-Output-DiagnosticReport-CXR.issued
+    transform: cda-datetime
+  - cda: author/assignedAuthor/assignedPerson/name/family
+    fhir: FHIR-Output-DiagnosticReport-CXR.performer[0].display
+    transform: display
+    note: "usable agent -> performer; a null-flavored agent would leave performer absent while time still maps to issued"

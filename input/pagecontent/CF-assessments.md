@@ -34,3 +34,15 @@ The classifier follows the instrument's domain; the hosting section is the usual
 |/author/assignedAuthor|.performer|When the agent is usable (a person or organization), map per [Header (Participations & Relationships)](CF-participations.html); a null-flavored agent leaves `.performer` absent while the time still maps to `.issued`.|
 
 Assessment Scale Observations can also appear as supporting observations (`entryRelationship[@typeCode="SPRT"]`) beneath a Problem Observation — for example, Hunger Vital Sign questions supporting a food-insecurity problem. They map to Screening Assessment Observations all the same; the problem itself maps per [Problems](./CF-problems.html).
+
+### Examples
+
+Generated from the canonical Myra Jones CCD and the published FHIR instances, verified on every build. The Hunger Vital Sign example's source entry is nested beneath the food-insecurity problem in the Problems section (see [Social History](CF-social.html) for the narrative context); its two question observations are referenced via `hasMember`.
+
+{% include examples/CF-assessment-fallrisk-example.xhtml %}
+
+{% include examples/CF-assessment-adl-example.xhtml %}
+
+{% include examples/CF-assessment-phq2-example.xhtml %}
+
+{% include examples/CF-assessment-hvs-example.xhtml %}

@@ -34,3 +34,9 @@ The five USCDI Care Team Members elements land as follows (the member pattern is
 |Care Team Member Role|/performer/sdtc:functionCode (fallback: assignedEntity/code)|.participant.role|
 |Care Team Member Location|/performer/assignedEntity/addr|PractitionerRole.location (contained Location carrying the work address) — the address belongs to the role, not the person|
 |Care Team Member Telecom|/performer/assignedEntity/telecom|PractitionerRole.telecom|
+
+### Example
+
+Generated from the canonical Myra Jones CCD and the published FHIR instances, verified on every build. The member renders as three panes: the CareTeam, the member's PractitionerRole (carrying the role-scoped telecom and the contained work Location), and the Practitioner.
+
+{% include examples/CF-careteam-example.xhtml %}

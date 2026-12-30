@@ -1,0 +1,33 @@
+# Correspondence: Goal Observation -> US Core Goal (Myra v9).
+# description.text is COMPOSED from the display of /code plus /value (not a
+# single-source row); the Entry Reference act's id resolves to the
+# food-insecurity Condition (Goal.addresses) by identifier match.
+selector:
+  section: "61146-7"
+  element: observation
+  entryId: "2e5f7a9c-4d6b-4e8f-a0b2-3c4d5e6f7081"
+resources:
+  - FHIR-Output-Goal
+  - FHIR-Output-Condition-FoodInsecurity
+rows:
+  - cda: id/@root
+    fhir: FHIR-Output-Goal.identifier[0].value
+    transform: uuid-to-urn
+  - cda: statusCode/@code
+    fhir: FHIR-Output-Goal.lifecycleStatus
+    note: "active -> active per ConceptMap CF-GoalLifecycleStatus"
+  - cda: effectiveTime/@value
+    fhir: FHIR-Output-Goal.startDate
+    transform: cda-date
+  - cda: code/@code
+    fhir: FHIR-Output-Goal.target[0].measure.coding[0].code
+    uscdi: "Goals / Patient Goals"
+  - cda: value/@code
+    fhir: FHIR-Output-Goal.target[0].detailCodeableConcept.coding[0].code
+    uscdi: "Goals / SDOH Goals"
+  - cda: value/@displayName
+    fhir: FHIR-Output-Goal.target[0].detailCodeableConcept.coding[0].display
+    transform: display
+  - cda: entryRelationship/act/id/@extension
+    fhir: FHIR-Output-Condition-FoodInsecurity.identifier[0].value
+    note: "Entry Reference id resolves to the Condition referenced by Goal.addresses (identifier match)"
