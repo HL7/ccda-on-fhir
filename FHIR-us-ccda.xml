@@ -21,6 +21,9 @@
 <artifact deprecated="true" key="AuditEvent" name="AuditEvent"/>
 <artifact id="StructureDefinition/author-time" key="StructureDefinition-author-time" name="Author Time"/>
 <artifact deprecated="true" id="StructureDefinition/AuthorizationExtension" key="StructureDefinition-AuthorizationExtension" name="Authorization Extension"/>
+<artifact id="Basic/Basic-DrugMonitoring" key="Basic-Basic-DrugMonitoring" name="Basic-DrugMonitoring"/>
+<artifact id="Basic/Basic-HealthConcern" key="Basic-Basic-HealthConcern" name="Basic-HealthConcern"/>
+<artifact id="Basic/Basic-ReferralReason" key="Basic-Basic-ReferralReason" name="Basic-ReferralReason"/>
 <artifact id="ConceptMap/CF-GoalLifecycleStatus" key="ConceptMap-CF-GoalLifecycleStatus" name="C-CDA Goal Observation statusCode to FHIR Goal lifecycleStatus"/>
 <artifact deprecated="true" id="ConceptMap/CF-ImmunizationRefusal" key="ConceptMap-CF-ImmunizationRefusal" name="C-CDA Immunization Refusal to FHIR Immunization Status Reason"/>
 <artifact deprecated="true" id="ConceptMap/CF-ImmunizationSite" key="ConceptMap-CF-ImmunizationSite" name="C-CDA Immunization approachSiteCode to FHIR Immunization Site"/>
@@ -42,6 +45,7 @@
 <artifact id="ConceptMap/CF-TelecomUse" key="ConceptMap-CF-TelecomUse" name="C-CDA to FHIR Telecom Use"/>
 <artifact id="Composition/Composition-CCD-Myra" key="Composition-Composition-CCD-Myra" name="CCD Composition Example (Myra Jones)"/>
 <artifact id="Bundle/Bundle-CCD-Myra" key="Bundle-Bundle-CCD-Myra" name="CCD Document Bundle Example (Myra Jones)"/>
+<artifact id="Bundle/Bundle-Transaction-CCD-Myra" key="Bundle-Bundle-Transaction-CCD-Myra" name="CCD Transform Delivery Bundle Example (Myra Jones)"/>
 <artifact id="ConceptMap/CF-Criticality" key="ConceptMap-CF-Criticality" name="CCDA Criticality to FHIR Criticality"/>
 <artifact id="ConceptMap/CF-MedActivityMood" key="ConceptMap-CF-MedActivityMood" name="CCDA Medication Activity Mood to FHIR MedicationRequest.intent"/>
 <artifact id="ConceptMap/CF-ConditionClinicalStatus" key="ConceptMap-CF-ConditionClinicalStatus" name="CCDA Problem Concern Status to FHIR Condition Clinical Status"/>
@@ -166,11 +170,14 @@
 <artifact id="DocumentReference/FHIR-Output-DocumentReference" key="DocumentReference-FHIR-Output-DocumentReference" name="FHIR-Output-DocumentReference"/>
 <artifact id="Encounter/FHIR-Output-Encounter" key="Encounter-FHIR-Output-Encounter" name="FHIR-Output-Encounter"/>
 <artifact id="Goal/FHIR-Output-Goal" key="Goal-FHIR-Output-Goal" name="FHIR-Output-Goal"/>
+<artifact id="Goal/FHIR-Output-Goal-FoodSecurityPlan" key="Goal-FHIR-Output-Goal-FoodSecurityPlan" name="FHIR-Output-Goal-FoodSecurityPlan"/>
+<artifact id="Goal/FHIR-Output-Goal-Weight" key="Goal-FHIR-Output-Goal-Weight" name="FHIR-Output-Goal-Weight"/>
 <artifact id="Immunization/FHIR-Output-Immunization" key="Immunization-FHIR-Output-Immunization" name="FHIR-Output-Immunization"/>
 <artifact id="Medication/FHIR-Output-Medication" key="Medication-FHIR-Output-Medication" name="FHIR-Output-Medication"/>
 <artifact id="MedicationDispense/FHIR-Output-MedicationDispense" key="MedicationDispense-FHIR-Output-MedicationDispense" name="FHIR-Output-MedicationDispense"/>
 <artifact id="MedicationRequest/FHIR-Output-MedicationRequest" key="MedicationRequest-FHIR-Output-MedicationRequest" name="FHIR-Output-MedicationRequest"/>
 <artifact id="Observation/FHIR-Output-Observation-ADL" key="Observation-FHIR-Output-Observation-ADL" name="FHIR-Output-Observation-ADL"/>
+<artifact id="Observation/FHIR-Output-Observation-AgeAtOnset" key="Observation-FHIR-Output-Observation-AgeAtOnset" name="FHIR-Output-Observation-AgeAtOnset"/>
 <artifact id="Observation/FHIR-Output-Observation-FallRisk" key="Observation-FHIR-Output-Observation-FallRisk" name="FHIR-Output-Observation-FallRisk"/>
 <artifact id="Observation/FHIR-Output-Observation-FoodInsecurityRisk" key="Observation-FHIR-Output-Observation-FoodInsecurityRisk" name="FHIR-Output-Observation-FoodInsecurityRisk"/>
 <artifact id="Observation/FHIR-Output-Observation-HVS-Q1" key="Observation-FHIR-Output-Observation-HVS-Q1" name="FHIR-Output-Observation-HVS-Q1"/>
@@ -179,12 +186,15 @@
 <artifact id="Observation/FHIR-Output-Observation-Lab" key="Observation-FHIR-Output-Observation-Lab" name="FHIR-Output-Observation-Lab"/>
 <artifact id="Observation/FHIR-Output-Observation-Occupation" key="Observation-FHIR-Output-Observation-Occupation" name="FHIR-Output-Observation-Occupation"/>
 <artifact id="Observation/FHIR-Output-Observation-PHQ2" key="Observation-FHIR-Output-Observation-PHQ2" name="FHIR-Output-Observation-PHQ2"/>
+<artifact id="Observation/FHIR-Output-Observation-PriorityPreference" key="Observation-FHIR-Output-Observation-PriorityPreference" name="FHIR-Output-Observation-PriorityPreference"/>
+<artifact id="Observation/FHIR-Output-Observation-Prognosis" key="Observation-FHIR-Output-Observation-Prognosis" name="FHIR-Output-Observation-Prognosis"/>
 <artifact id="Observation/FHIR-Output-Observation-SmokingStatus" key="Observation-FHIR-Output-Observation-SmokingStatus" name="FHIR-Output-Observation-SmokingStatus"/>
 <artifact id="Patient/FHIR-Output-Patient" key="Patient-FHIR-Output-Patient" name="FHIR-Output-Patient"/>
 <artifact id="Procedure/FHIR-Output-Procedure" key="Procedure-FHIR-Output-Procedure" name="FHIR-Output-Procedure"/>
 <artifact id="Procedure/FHIR-Output-Procedure-Colonoscopy" key="Procedure-FHIR-Output-Procedure-Colonoscopy" name="FHIR-Output-Procedure-Colonoscopy"/>
 <artifact id="Procedure/FHIR-Output-Procedure-FoodPantryReferral" key="Procedure-FHIR-Output-Procedure-FoodPantryReferral" name="FHIR-Output-Procedure-FoodPantryReferral"/>
 <artifact id="Provenance/FHIR-Output-Provenance-Encounter" key="Provenance-FHIR-Output-Provenance-Encounter" name="FHIR-Output-Provenance-Encounter"/>
+<artifact id="Provenance/FHIR-Output-Provenance-Transform" key="Provenance-FHIR-Output-Provenance-Transform" name="FHIR-Output-Provenance-Transform"/>
 <artifact id="Specimen/FHIR-Output-Specimen" key="Specimen-FHIR-Output-Specimen" name="FHIR-Output-Specimen"/>
 <artifact deprecated="true" id="ConceptMap/F2C-AllergyIntolerance" key="ConceptMap-F2C-AllergyIntolerance" name="FHIR-to-CCDA map for AllergyIntolerance"/>
 <artifact deprecated="true" id="ConceptMap/F2C-Condition" key="ConceptMap-F2C-Condition" name="FHIR-to-CCDA map for Condition"/>
@@ -207,6 +217,7 @@
 <artifact id="Practitioner/Myra-Practitioner-Sixer" key="Practitioner-Myra-Practitioner-Sixer" name="Myra-Practitioner-Sixer"/>
 <artifact id="PractitionerRole/Myra-PractitionerRole-Khan" key="PractitionerRole-Myra-PractitionerRole-Khan" name="Myra-PractitionerRole-Khan"/>
 <artifact id="PractitionerRole/Myra-PractitionerRole-Reader" key="PractitionerRole-Myra-PractitionerRole-Reader" name="Myra-PractitionerRole-Reader"/>
+<artifact id="OperationOutcome/OperationOutcome-CCD-Myra-Transform" key="OperationOutcome-OperationOutcome-CCD-Myra-Transform" name="OperationOutcome-CCD-Myra-Transform"/>
 <artifact deprecated="true" id="StructureDefinition/Operative-Note" key="StructureDefinition-Operative-Note" name="Operative Note"/>
 <artifact deprecated="true" id="Composition/Operative-Note-Example" key="Composition-Operative-Note-Example" name="Operative Note Example"/>
 <artifact deprecated="true" id="StructureDefinition/OrderExtension" key="StructureDefinition-OrderExtension" name="Order Extension"/>
@@ -232,6 +243,7 @@
 <artifact deprecated="true" id="ValueSet/2.16.840.1.113883.1.11.20.2.4" key="ValueSet-2.16.840.1.113883.1.11.20.2.4" name="TransferDocumentType"/>
 <artifact id="OperationDefinition/ccda-transform" key="OperationDefinition-ccda-transform" name="Transform C-CDA Document"/>
 <artifact deprecated="true" id="StructureDefinition/US-Realm-Header" key="StructureDefinition-US-Realm-Header" name="US Realm Header"/>
+<artifact id="StructureDefinition/unmapped-source" key="StructureDefinition-unmapped-source" name="Unmapped Source Fragment"/>
 <artifact deprecated="true" key="ValueSet" name="ValueSet"/>
 <artifact deprecated="true" id="StructureDefinition/VersionNumber" key="StructureDefinition-VersionNumber" name="Version Number"/>
 <artifact deprecated="true" id="AllergyIntolerance/allergy-intolerance" key="AllergyIntolerance-allergy-intolerance" name="allergy-intolerance"/>
@@ -270,6 +282,7 @@
 <page key="CF-procedures" name="C-CDA to FHIR Procedures"/>
 <page key="CF-results" name="C-CDA to FHIR Results"/>
 <page key="CF-social" name="C-CDA to FHIR Social History"/>
+<page key="CF-unmapped" name="C-CDA to FHIR Unmapped Content"/>
 <page key="CF-vitals" name="C-CDA to FHIR Vital Signs"/>
 <page key="CF-index" name="C-CDA → FHIR Index"/>
 <page key="mappingChangelog" name="Change Log"/>
