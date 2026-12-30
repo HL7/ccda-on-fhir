@@ -5,7 +5,7 @@ Description: "Shared Myra Jones persona instance: Community Pharmacy (dispensing
 * meta.profile = "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization"
 * identifier
   * system = "http://hl7.org/fhir/sid/us-npi"
-  * value = "6665554444"
+  * value = "6665554443"
 * active = true
 * name = "Community Pharmacy"
 * telecom

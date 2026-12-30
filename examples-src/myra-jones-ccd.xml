@@ -1333,7 +1333,7 @@
                                     </product>
                                     <performer>
                                         <assignedEntity>
-                                            <id root="2.16.840.1.113883.4.6" extension="6665554444"/>
+                                            <id root="2.16.840.1.113883.4.6" extension="6665554443"/>
                                             <addr>
                                                 <streetAddressLine>2200 Pharmacy Way</streetAddressLine>
                                                 <city>Portland</city>
@@ -2395,7 +2395,7 @@
                                 <templateId root="2.16.840.1.113883.10.20.22.4.119"/>
                                 <time value="20120806143000-0800"/>
                                 <assignedAuthor>
-                                    <id root="2.16.840.1.113883.4.6" extension="1112223334"/>
+                                    <id root="2.16.840.1.113883.4.6" extension="1112223338"/>
                                     <code code="2085R0202X" codeSystem="2.16.840.1.113883.6.101" codeSystemName="Health Care Provider Taxonomy" displayName="Diagnostic Radiology"/>
                                     <telecom use="WP" value="tel:+1(555)555-3030"/>
                                     <assignedPerson>
@@ -2406,7 +2406,7 @@
                                         </name>
                                     </assignedPerson>
                                     <representedOrganization>
-                                        <id root="2.16.840.1.113883.4.6" extension="1098765432"/>
+                                        <id root="2.16.840.1.113883.4.6" extension="1098765435"/>
                                         <name>Portland Imaging Associates</name>
                                     </representedOrganization>
                                 </assignedAuthor>
@@ -2645,8 +2645,8 @@
                             <!-- Not specified in test data, but could infer Dr. Khan from the test scenario narrative-->
                             <performer>
                                 <assignedEntity>
-                                    <!-- Fake Provider NPI "12345678910" -->
-                                    <id root="2.16.840.1.113883.4.6" extension="12345678910"/>
+                                    <!-- Fake Provider NPI "1234567893" -->
+                                    <id root="2.16.840.1.113883.4.6" extension="1234567893"/>
                                     <code code="207R00000X" codeSystem="2.16.840.1.113883.6.101" codeSystemName="Health Care Provider Taxonomy" displayName="Internal Medicine">
                                         <originalText>
                                             <reference value="Encounter1_performer_type"/>
@@ -2667,7 +2667,7 @@
                                 <templateId root="2.16.840.1.113883.10.20.22.4.119"/>
                                 <time value="201208151030-0800"/>
                                 <assignedAuthor>
-                                    <id root="2.16.840.1.113883.4.6" extension="12345678910"/>
+                                    <id root="2.16.840.1.113883.4.6" extension="1234567893"/>
                                     <code code="207R00000X" codeSystem="2.16.840.1.113883.6.101" codeSystemName="Health Care Provider Taxonomy" displayName="Internal Medicine"/>
                                     <telecom use="WP" value="tel:+1(555)555-1002"/>
                                     <assignedPerson>
@@ -3105,7 +3105,7 @@
                                     <performer typeCode="PRF">
                                         <sdtc:functionCode code="446050000" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED CT" displayName="Primary care physician"/>
                                         <assignedEntity>
-                                            <id extension="12345678910" root="2.16.840.1.113883.4.6"/>
+                                            <id extension="1234567893" root="2.16.840.1.113883.4.6"/>
                                             <code code="207R00000X" codeSystem="2.16.840.1.113883.6.101" displayName="Internal Medicine"/>
                                             <addr>
                                                 <streetAddressLine>1004 Healthcare Dr.</streetAddressLine>

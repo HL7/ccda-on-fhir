@@ -95,4 +95,5 @@ Usage: #definition
     * target
       * code = #on-hold
       * display = "On Hold"
-      * equivalence = #equivalent
+      * equivalence = #wider
+      * comment = "on-hold also receives v3 held."
