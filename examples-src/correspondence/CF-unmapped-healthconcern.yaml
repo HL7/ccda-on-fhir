@@ -1,0 +1,16 @@
+# Correspondence: Health Concern Act -> Basic (Myra v9) - the residual rule of
+# the Unmapped Content page. Basic.code carries the act's code; the
+# unmapped-source extension (not row-checked: base64 fragment) carries the
+# verbatim CDA, sub-entries included.
+selector:
+  section: "75310-3"
+  element: act
+  entryId: "5eef94b5-4ddd-455e-a0f9-5be9ebfdc256"
+resources:
+  - Basic-HealthConcern
+rows:
+  - cda: id/@root
+    fhir: Basic-HealthConcern.identifier[0].value
+    transform: uuid-to-urn
+  - cda: code/@code
+    fhir: Basic-HealthConcern.code.coding[0].code

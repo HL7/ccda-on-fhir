@@ -1,0 +1,12 @@
+Instance: FHIR-Output-Observation-AgeAtOnset
+InstanceOf: Observation
+Usage: #example
+Description: "Generic conversion (D-doc-7) of the age-at-onset observation nested under the pneumonia problem (Myra v9). Condition has no slot for an age observation, so the sub-entry converts standalone and the flattened containment is recorded in the transform OperationOutcome (Q-7 incidental)."
+* status = #final
+* code = $sct#445518008 "Age At Onset"
+* subject = Reference(FHIR-Output-Patient)
+* valueQuantity
+  * value = 65
+  * unit = "a"
+  * system = "http://unitsofmeasure.org"
+  * code = #a

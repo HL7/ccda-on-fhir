@@ -43,3 +43,9 @@ Every unmapped or lossy event gets one `OperationOutcome.issue`:
 |details.text|plain-language description|
 
 Per the document architecture, the transform Provenance travels **inside** the document bundle; the OperationOutcome travels **outside** it, alongside the document bundle in the delivery (transaction) bundle — it is observation about the document, not attested content.
+
+### Example
+
+Generated from the canonical Myra Jones CCD and the published FHIR instances, verified on every build. The Health Concern Act converts by the residual rule (act → Basic); the `unmapped-source` attachment (base64, elided from row checking) carries the verbatim fragment. The complete delivery package — document bundle with the transform Provenance inside, OperationOutcome alongside — is [Bundle-Transaction-CCD-Myra](Bundle-Bundle-Transaction-CCD-Myra.html); its OperationOutcome ([OperationOutcome-CCD-Myra-Transform](OperationOutcome-OperationOutcome-CCD-Myra-Transform.html)) shows the record conventions, one issue per unmapped or lossy event.
+
+{% include examples/CF-unmapped-healthconcern-example.xhtml %}

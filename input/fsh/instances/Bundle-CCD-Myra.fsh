@@ -132,3 +132,30 @@ Description: "Complete FHIR document for the Myra Jones CCD: Composition-CCD-Myr
 * entry[+]
   * fullUrl = "http://example.org/fhir/Provenance/FHIR-Output-Provenance-Encounter"
   * resource = FHIR-Output-Provenance-Encounter
+* entry[+]
+  * fullUrl = "http://example.org/fhir/Goal/FHIR-Output-Goal-Weight"
+  * resource = FHIR-Output-Goal-Weight
+* entry[+]
+  * fullUrl = "http://example.org/fhir/Goal/FHIR-Output-Goal-FoodSecurityPlan"
+  * resource = FHIR-Output-Goal-FoodSecurityPlan
+* entry[+]
+  * fullUrl = "http://example.org/fhir/Observation/FHIR-Output-Observation-Prognosis"
+  * resource = FHIR-Output-Observation-Prognosis
+* entry[+]
+  * fullUrl = "http://example.org/fhir/Observation/FHIR-Output-Observation-PriorityPreference"
+  * resource = FHIR-Output-Observation-PriorityPreference
+* entry[+]
+  * fullUrl = "http://example.org/fhir/Observation/FHIR-Output-Observation-AgeAtOnset"
+  * resource = FHIR-Output-Observation-AgeAtOnset
+* entry[+]
+  * fullUrl = "http://example.org/fhir/Basic/Basic-HealthConcern"
+  * resource = Basic-HealthConcern
+* entry[+]
+  * fullUrl = "http://example.org/fhir/Basic/Basic-ReferralReason"
+  * resource = Basic-ReferralReason
+* entry[+]
+  * fullUrl = "http://example.org/fhir/Basic/Basic-DrugMonitoring"
+  * resource = Basic-DrugMonitoring
+* entry[+]
+  * fullUrl = "http://example.org/fhir/Provenance/FHIR-Output-Provenance-Transform"
+  * resource = FHIR-Output-Provenance-Transform
