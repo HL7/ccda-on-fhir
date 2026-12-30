@@ -810,3 +810,27 @@ check-event timestamp — not ordering alone.
   row); suspended → draft marked inexact (FHIR has no suspended; draft = not
   presently in force); reverse fan-ins (cancelled, draft) marked inexact with
   comments, consistent with the Goal status maps.
+
+## D-cov-2 addendum — fixed statusCode and the hybrid status rule [approved 2026-12-30]
+
+Verified (Jay): the Policy Activity template fixes statusCode to `completed`
+(CONF:4537-19109), in 2.1 and the 3.x releases. Conformant documents therefore
+always send completed, and the approved completed → cancelled row would turn
+every conformant policy into cancelled Coverage. Adopted hybrid rule (option 1):
+the CF-CoverageStatus completed row becomes `unmatched` with the derivation
+instruction — Coverage.status from the COV participant's time range (open or
+current → active; ended → cancelled) — while the other rows stand for
+real-world documents that vary from the template. FHIR-Output-Coverage created
+with status active (open period from 2010-01-01). OPEN: the FC direction has
+the mirror problem — writing any status other than completed produces a
+non-conformant Policy Activity — FC-CoverageStatus to be reconciled.
+
+## D-cov-2 second addendum — Coverage status ConceptMaps removed [approved 2026-12-30]
+
+With Policy Activity statusCode fixed to completed, a status ConceptMap maps a
+constant and is pointless. Both CF-CoverageStatus and FC-CoverageStatus removed.
+Coverage.status derives from the COV participant's time range alone: past
+period → cancelled; currently in force (or open) → active; not yet begun →
+draft. FHIR→CDA writes statusCode completed always (template-fixed), with
+coverage currency expressed through the COV participant time — this also
+resolves the OPEN mirror item from the first addendum.
