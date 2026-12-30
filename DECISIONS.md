@@ -834,3 +834,39 @@ period → cancelled; currently in force (or open) → active; not yet begun →
 draft. FHIR→CDA writes statusCode completed always (template-fixed), with
 coverage currency expressed through the COV participant time — this also
 resolves the OPEN mirror item from the first addendum.
+
+## D-doc-7 — Unmapped-content rules (sections, entries, participations, OO) [approved 2026-12-30]
+
+Scope: content with no decided map, encountered during document transform.
+Documented on the Unmapped Content page (CF-unmapped); the transform example
+demonstrates them.
+
+1. Unmapped sections become their own Composition.section: code and title from
+   the CDA section, text per the narrative rule, entries per rule 2. Nothing is
+   dropped at section level.
+2. Unmapped entries convert template-first, then by CDA class:
+   known organizer templates route to their maps (Result -> DiagnosticReport,
+   Vitals -> panel Observation, Care Team -> CareTeam, Family History ->
+   FamilyMemberHistory); residual organizer -> Observation grouper (hasMember).
+   observation -> Observation (status final); procedure -> Procedure;
+   encounter -> Encounter; substanceAdministration -> MedicationRequest
+   intent=plan (any mood; D-med-3); supply -> MedicationDispense (EVN) /
+   SupplyRequest (INT); residual act and anything else -> Basic with the act's
+   code plus the unmapped-source extension (valueAttachment, text/xml, the
+   verbatim CDA fragment base64) — fidelity by carriage, not modeling; no
+   per-RIM-element extension family; queryability not promised.
+3. Unmapped participations: build the persona per Header (Participations &
+   Relationships); attach to the target's slot when one exists; residual ->
+   Provenance agent with agent.type = the v3 ParticipationType code
+   (extensible binding).
+4. Sub-entries convert individually by the same table; linkage by typeCode
+   where FHIR has a native edge (RSON -> reason[x], COMP -> hasMember/partOf,
+   REFR by identifier match); no native edge -> the parent's unmapped-source
+   fragment already carries the sub-entry verbatim; OO information record
+   notes the flattened containment.
+5. Every unmapped or lossy event gets an OperationOutcome issue: severity
+   information (clean generic conversion) / warning (lossy) / error (dropped);
+   code not-supported or informational; expression = output-side FHIRPath;
+   diagnostics = source CDA XPath; details.text = plain language. Transform
+   Provenance lives inside the document bundle (D-doc-3); OO outside it in the
+   transaction wrapper (D-doc-4).
