@@ -6,7 +6,7 @@ Description: "Shared Myra Jones persona instance: Dr. Khan's role at Community U
 * contained = KhanWorkLocation
 * practitioner = Reference(Myra-Practitioner-Khan)
 * organization = Reference(Myra-Organization-UrgentCare)
-* code = http://nucc.org/provider-taxonomy#207R00000X "Internal Medicine"
+* code = http://nucc.org/provider-taxonomy#207R00000X "Internal Medicine Physician"
 * telecom
   * system = #phone
   * value = "+1(555)555-1002"
