@@ -8,7 +8,7 @@ Description: "FHIR resource produced by the CDA-to-FHIR mapping example for the 
   * value = "urn:uuid:7c2f0a9e-6d4b-4f1a-8c3e-9b5d7e1f2a30"
 * status = #completed
 * category = http://hl7.org/fhir/us/core/CodeSystem/us-core-category#sdoh
-* code = $sct#464031000124101 "Referral to food pantry program"
+* code = http://snomed.info/sct|http://snomed.info/sct/731000124108#464031000124101 "Referral to food pantry program"
 * subject = Reference(FHIR-Output-Patient)
 * performedDateTime = "2016-10-03"
 * reasonCode = $sct#445281000124101 "Nutrition impaired due to limited access to healthful foods (finding)"

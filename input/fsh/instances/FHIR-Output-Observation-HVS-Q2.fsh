@@ -9,7 +9,7 @@ Description: "FHIR resource produced by the CDA-to-FHIR mapping example for the 
 * status = #final
 * category[0] = $observation-category#survey
 * category[+] = http://hl7.org/fhir/us/core/CodeSystem/us-core-category#sdoh
-* code = $loinc#88123-5 "Within the past 12 months the food we bought just didn't last and we didn't have money to get more [U.S. FSS]"
+* code = $loinc#88123-5 "Within the past 12 months the food we bought just didn't last and we didn't have money to get more"
 * subject = Reference(FHIR-Output-Patient)
 * effectiveDateTime = "2010-09-09"
 * valueCodeableConcept = $loinc#LA28397-0 "Often true"

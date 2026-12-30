@@ -14,6 +14,6 @@ Description: "FHIR resource produced by the CDA-to-FHIR mapping example for the 
   * extension
     * url = "http://hl7.org/fhir/us/ccda/StructureDefinition/careteam-member-status"
     * valueCodeableConcept = http://terminology.hl7.org/CodeSystem/v3-ActStatus#active "active"
-  * role = $sct#446050000 "Patient-focused primary care physician"
+  * role = $sct#446050000 "Primary care physician"
   * member = Reference(Myra-PractitionerRole-Khan) "Dr. Samir Khan"
   * period.start = "2012-08-15"

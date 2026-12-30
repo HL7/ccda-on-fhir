@@ -82,7 +82,8 @@ A [Medication Dispense](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-Me
 |C-CDA<br/>[Medication Dispense](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-MedicationDispense.html)|FHIR<br/>[MedicationDispense](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-medicationdispense.html)|Transform Steps|
 |:----|:----|:----|
 |/id|.identifier|[CDA id ↔ FHIR identifier](mappingGuidance.html#cda-id--fhir-identifier)|
-|/statusCode|.status|[CDA Medication Dispense statusCode → FHIR MedicationDispense status](ConceptMap-CF-MedicationDispenseStatus.html)|
+|/statusCode (C-CDA 2.1)|.status|[CDA Medication Dispense statusCode → FHIR MedicationDispense status](ConceptMap-CF-MedicationDispenseStatus.html)|
+|/code (C-CDA 3.0)|.status|C-CDA 3.0 fixes statusCode to `completed` and carries the dispense status in `supply.code`, bound to the FHIR MedicationDispense status value set itself — an identity map.|
 |/effectiveTime|.whenHandedOver|[CDA ↔ FHIR Time/Dates](mappingGuidance.html#cda--fhir-timedates)|
 |/quantity|.quantity|[CDA ↔ FHIR Quantity](mappingGuidance.html#cda--fhir-quantity)|
 |/product/manufacturedProduct|.medicationCodeableConcept|Same medication mapping as the Medication Activity|

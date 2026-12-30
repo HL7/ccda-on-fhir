@@ -22,9 +22,9 @@ Usage: #definition
 * url = "http://hl7.org/fhir/us/ccda/ConceptMap/FC-MedicationDispenseStatus"
 * name = "FHIRtoCCDAMedicationDispenseStatus"
 * title = "FHIR MedicationDispense status to C-CDA Medication Dispense statusCode"
-* description = "FHIR MedicationDispense status to C-CDA Medication Dispense (supply, EVN) statusCode (v3 ActStatus). The unknown status has no ActStatus code and is sent as statusCode nullFlavor=UNK (unmatched row). Row comments carry the semantic reasoning where the vocabularies diverge."
+* description = "FHIR MedicationDispense status to C-CDA Medication Dispense (supply, EVN) statusCode, targeting the C-CDA 2.1 binding (Medication Fill Status). When writing C-CDA 3.0, instead fix statusCode to completed and carry the FHIR status verbatim in supply.code (identity map). The unknown status has no ActStatus code and is sent as statusCode nullFlavor=UNK (unmatched row). Row comments carry the semantic reasoning where the vocabularies diverge."
 * sourceUri = "http://hl7.org/fhir/ValueSet/medicationdispense-status"
-* targetUri = "http://terminology.hl7.org/ValueSet/v3-ActStatus"
+* targetUri = "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.88.12.80.64"
 * group
   * source = "http://terminology.hl7.org/CodeSystem/medicationdispense-status"
   * target = "http://terminology.hl7.org/CodeSystem/v3-ActStatus|4.0.0"

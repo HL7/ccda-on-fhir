@@ -22,8 +22,8 @@ Usage: #definition
 * url = "http://hl7.org/fhir/us/ccda/ConceptMap/CF-MedicationDispenseStatus"
 * name = "CCDAtoFHIRMedicationDispenseStatus"
 * title = "C-CDA Medication Dispense statusCode to FHIR MedicationDispense status"
-* description = "C-CDA Medication Dispense (supply, EVN) statusCode (v3 ActStatus) to FHIR MedicationDispense status. Row comments carry the semantic reasoning where the vocabularies diverge."
-* sourceUri = "http://terminology.hl7.org/ValueSet/v3-ActStatus"
+* description = "C-CDA Medication Dispense (supply, EVN) statusCode to FHIR MedicationDispense status, scoped to the C-CDA 2.1 binding (Medication Fill Status, a HITSP-limited ActStatus of completed and aborted; the other rows cover documents that vary from it). C-CDA 3.0 moved the dispense status out of statusCode (fixed completed) into supply.code, bound to the FHIR MedicationDispense status value set itself — for 3.0-style content, code maps to status identically and this map does not apply. Row comments carry the semantic reasoning where the vocabularies diverge."
+* sourceUri = "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.88.12.80.64"
 * targetUri = "http://hl7.org/fhir/ValueSet/medicationdispense-status"
 * group
   * source = "http://terminology.hl7.org/CodeSystem/v3-ActStatus|4.0.0"
@@ -95,4 +95,5 @@ Usage: #definition
     * target
       * code = #on-hold
       * display = "On Hold"
-      * equivalence = #equivalent
+      * equivalence = #wider
+      * comment = "on-hold also receives v3 held."
