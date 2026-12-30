@@ -13,6 +13,12 @@ One patient — Myra Jones — provides the canonical example content for this g
 * [Composition](Composition-Composition-CCD-Myra.html) — mapped from the CCD header ([see the header map](CF-header.html)), conforming to the [Continuity of Care Document profile](StructureDefinition-Continuity-of-Care-Document.html); its sections reference the standalone mapped resources shown on the element-map pages.
 * [Document Bundle](Bundle-Bundle-CCD-Myra.html) — the complete FHIR document: the Composition plus every referenced resource, conforming to the FHIR Clinical Documents bundle profile. The entries are build-time copies of the standalone example instances, so the bundle cannot drift from the per-domain examples.
 
+**The transform delivery package:**
+
+* [Transform Delivery Bundle](Bundle-Bundle-Transaction-CCD-Myra.html) — the package the [transform operation](OperationDefinition-ccda-transform.html) returns: a transaction Bundle carrying the document Bundle and the transform OperationOutcome.
+* [Transform Provenance](Provenance-FHIR-Output-Provenance-Transform.html) — the one document-level Provenance (the transform record), travelling **inside** the document Bundle: attested lineage.
+* [Transform OperationOutcome](OperationOutcome-OperationOutcome-CCD-Myra-Transform.html) — one issue per unmapped or lossy event, per the [Unmapped Content rules](CF-unmapped.html), travelling **outside** the document Bundle: observation about the document, not attested content.
+
 **The document at a glance:**
 
 <figure>
