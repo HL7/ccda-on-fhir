@@ -172,6 +172,8 @@ pages:
           title: C-CDA to FHIR Care Team
         CF-coverage.md:
           title: C-CDA to FHIR Coverage (Insurance)
+        CF-unmapped.md:
+          title: C-CDA to FHIR Unmapped Content
         CF-encounters.md:
           title: C-CDA to FHIR Encounters
         CF-goals.md:

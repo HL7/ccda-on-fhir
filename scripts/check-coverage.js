@@ -39,7 +39,8 @@ const PAGE = { 'CF-medication':'CF-medications','CF-allergy':'CF-allergies','CF-
   'CF-assessment-fallrisk':'CF-assessments','CF-assessment-adl':'CF-assessments','CF-assessment-phq2':'CF-assessments',
   'CF-assessment-hvs':'CF-assessments','CF-social-occupation':'CF-social','CF-medication-dispense':'CF-medications',
   'CF-careteam':'CF-careteam','CF-goal':'CF-goals','CF-coverage':'CF-coverage','CF-result-imaging':'CF-results',
-  'CF-procedure-colonoscopy':'CF-procedures','CF-procedure-sdoh':'CF-procedures','CF-problem-foodinsecurity':'CF-problems' };
+  'CF-procedure-colonoscopy':'CF-procedures','CF-procedure-sdoh':'CF-procedures','CF-problem-foodinsecurity':'CF-problems',
+  'CF-unmapped-healthconcern':'CF-unmapped' };
 
 /** stripMd: remove links/markup from a table cell, keep path-ish text. */
 const stripMd = s => s.replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/<[^>]+>/g,' ').replace(/[*`]/g,'').trim();

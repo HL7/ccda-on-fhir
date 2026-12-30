@@ -52,6 +52,7 @@ Description: "Composition mapped from the Myra Jones (v9) CCD header, demonstrat
   * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Albuterol/ipratropium inhalation spray, 2 puffs every 4-6 hours as needed.</div>"
   * entry[0] = Reference(FHIR-Output-MedicationRequest)
   * entry[+] = Reference(FHIR-Output-MedicationDispense)
+  * entry[+] = Reference(Basic-DrugMonitoring)
 * section[problem_section]
   * title = "Problems"
   * code = $loinc#11450-4
@@ -59,6 +60,9 @@ Description: "Composition mapped from the Myra Jones (v9) CCD header, demonstrat
   * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Pneumonia (active, onset 2012-08-06); additional problems in source.</div>"
   * entry[0] = Reference(FHIR-Output-Condition)
   * entry[+] = Reference(FHIR-Output-Condition-FoodInsecurity)
+  * entry[+] = Reference(FHIR-Output-Observation-Prognosis)
+  * entry[+] = Reference(FHIR-Output-Observation-PriorityPreference)
+  * entry[+] = Reference(FHIR-Output-Observation-AgeAtOnset)
 * section[results_section]
   * title = "Results"
   * code = $loinc#30954-2
@@ -131,3 +135,22 @@ Description: "Composition mapped from the Myra Jones (v9) CCD header, demonstrat
   * text.status = #generated
   * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dr. Samir Khan, primary care physician, Community Urgent Care, since 2012.</div>"
   * entry = Reference(FHIR-Output-CareTeam)
+* section[plan_of_treatment_section]
+  * title = "Plan of Care"
+  * code = $loinc#18776-5
+  * text.status = #generated
+  * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Goals: weight loss; food security.</div>"
+  * entry[0] = Reference(FHIR-Output-Goal-Weight)
+  * entry[+] = Reference(FHIR-Output-Goal-FoodSecurityPlan)
+* section[health_concerns_section]
+  * title = "Health Concerns"
+  * code = $loinc#75310-3
+  * text.status = #generated
+  * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Ongoing asthma management; obesity; food insecurity; smoking cessation.</div>"
+  * entry = Reference(Basic-HealthConcern)
+* section[+]
+  * title = "Reason for Referral"
+  * code = $loinc#42349-1
+  * text.status = #generated
+  * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Referred to gastroenterology for chronic abdominal symptoms and follow-up of hepatic lesion.</div>"
+  * entry = Reference(Basic-ReferralReason)
