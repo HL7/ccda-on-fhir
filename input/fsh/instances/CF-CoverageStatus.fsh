@@ -22,7 +22,7 @@ Usage: #definition
 * url = "http://hl7.org/fhir/us/ccda/ConceptMap/CF-CoverageStatus"
 * name = "CCDAtoFHIRCoverageStatus"
 * title = "C-CDA Policy Activity statusCode to FHIR Coverage status"
-* description = "C-CDA Policy Activity statusCode (v3 ActStatus) to FHIR Coverage status. The Coverage Activity statusCode (fixed completed) is record boilerplate and is not the source. Row comments carry the semantic reasoning where the vocabularies diverge."
+* description = "C-CDA Policy Activity statusCode (v3 ActStatus) to FHIR Coverage status. The Policy Activity template fixes statusCode to completed, so conformant documents always send that value and Coverage.status is derived from the coverage participant's time range (see the completed row); the other rows cover real-world documents that vary from the template. The Coverage Activity statusCode is likewise fixed and is not a source. Row comments carry the semantic reasoning where the vocabularies diverge."
 * sourceUri = "http://terminology.hl7.org/ValueSet/v3-ActStatus"
 * targetUri = "http://hl7.org/fhir/ValueSet/fm-status"
 * group
@@ -55,10 +55,8 @@ Usage: #definition
     * code = #completed
     * display = "completed"
     * target
-      * code = #cancelled
-      * display = "Cancelled"
-      * equivalence = #wider
-      * comment = "The financial-resource-status vocabulary has no expired/completed value, so coverage that ended normally also lands on cancelled."
+      * equivalence = #unmatched
+      * comment = "In conformant documents this value is constant: the Policy Activity template fixes statusCode to completed (CONF:4537-19109), so it carries no coverage-state signal. Derive Coverage.status from the coverage participant's time range instead: an open or currently in-force period maps to active; an ended period maps to cancelled."
   * element[+]
     * code = #held
     * display = "held"
