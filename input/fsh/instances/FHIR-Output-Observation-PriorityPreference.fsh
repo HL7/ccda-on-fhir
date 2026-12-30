@@ -6,6 +6,6 @@ Description: "Generic conversion (D-doc-7) of the Patient Priority Preference ob
   * system = "urn:ietf:rfc:3986"
   * value = "urn:uuid:7d66f448-ba82-4291-a9da-9e5db5e58803"
 * status = #final
-* code = $sct#225773000 "preference"
+* code = $sct#225773000 "Preferences"
 * subject = Reference(FHIR-Output-Patient)
 * valueCodeableConcept = $sct#394849002 "High priority"
