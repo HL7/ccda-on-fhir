@@ -35,22 +35,7 @@ Usage: #definition
       * code = #stopped
       * display = "Stopped"
       * equivalence = #equivalent
-      * comment = "Both represent an activity halted after it began."
-  * element[+]
-    * code = #active
-    * display = "active"
-    * target
-      * code = #in-progress
-      * display = "In Progress"
-      * equivalence = #equivalent
-  * element[+]
-    * code = #cancelled
-    * display = "cancelled"
-    * target
-      * code = #cancelled
-      * display = "Cancelled"
-      * equivalence = #wider
-      * comment = "FHIR cancelled also receives v3 obsolete."
+      * comment = "Both represent a dispense halted after it began."
   * element[+]
     * code = #completed
     * display = "completed"
@@ -58,42 +43,3 @@ Usage: #definition
       * code = #completed
       * display = "Completed"
       * equivalence = #equivalent
-  * element[+]
-    * code = #held
-    * display = "held"
-    * target
-      * code = #on-hold
-      * display = "On Hold"
-      * equivalence = #wider
-      * comment = "on-hold also receives v3 suspended."
-  * element[+]
-    * code = #new
-    * display = "new"
-    * target
-      * code = #preparation
-      * display = "Preparation"
-      * equivalence = #inexact
-      * comment = "Preparation implies staging has begun (e.g., initial compounding); v3 new asserts only a preliminary, not-yet-active state. No containment direction is claimed."
-  * element[+]
-    * code = #nullified
-    * display = "nullified"
-    * target
-      * code = #entered-in-error
-      * display = "Entered in Error"
-      * equivalence = #equivalent
-  * element[+]
-    * code = #obsolete
-    * display = "obsolete"
-    * target
-      * code = #cancelled
-      * display = "Cancelled"
-      * equivalence = #wider
-      * comment = "Obsolete (superseded by a newer instance) has no dispense-status equivalent; semantically a flavor of cancellation (consistent with the Goal and Coverage status maps)."
-  * element[+]
-    * code = #suspended
-    * display = "suspended"
-    * target
-      * code = #on-hold
-      * display = "On Hold"
-      * equivalence = #wider
-      * comment = "on-hold also receives v3 held."

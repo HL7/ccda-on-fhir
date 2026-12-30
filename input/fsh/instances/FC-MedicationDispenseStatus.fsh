@@ -29,48 +29,11 @@ Usage: #definition
   * source = "http://terminology.hl7.org/CodeSystem/medicationdispense-status"
   * target = "http://terminology.hl7.org/CodeSystem/v3-ActStatus|4.0.0"
   * element[0]
-    * code = #preparation
-    * display = "Preparation"
-    * target
-      * code = #new
-      * display = "new"
-      * equivalence = #equivalent
-  * element[+]
-    * code = #in-progress
-    * display = "In Progress"
-    * target
-      * code = #active
-      * display = "active"
-      * equivalence = #equivalent
-  * element[+]
-    * code = #cancelled
-    * display = "Cancelled"
-    * target
-      * code = #cancelled
-      * display = "cancelled"
-      * equivalence = #inexact
-      * comment = "FHIR cancelled absorbs v3 obsolete on the way in. No containment direction is claimed."
-  * element[+]
-    * code = #on-hold
-    * display = "On Hold"
-    * target
-      * code = #suspended
-      * display = "suspended"
-      * equivalence = #inexact
-      * comment = "on-hold absorbs v3 held and suspended; suspended is chosen as the active-then-paused reading. No containment direction is claimed."
-  * element[+]
     * code = #completed
     * display = "Completed"
     * target
       * code = #completed
       * display = "completed"
-      * equivalence = #equivalent
-  * element[+]
-    * code = #entered-in-error
-    * display = "Entered in Error"
-    * target
-      * code = #nullified
-      * display = "nullified"
       * equivalence = #equivalent
   * element[+]
     * code = #stopped
@@ -80,16 +43,48 @@ Usage: #definition
       * display = "aborted"
       * equivalence = #equivalent
   * element[+]
+    * code = #cancelled
+    * display = "Cancelled"
+    * target
+      * code = #aborted
+      * display = "aborted"
+      * equivalence = #wider
+      * comment = "The 2.1 Medication Fill Status binding offers only completed and aborted; aborted covers every will-not-complete reading."
+  * element[+]
     * code = #declined
     * display = "Declined"
     * target
-      * code = #cancelled
-      * display = "cancelled"
-      * equivalence = #inexact
-      * comment = "v3 ActStatus has no refusal / not-picked-up state; cancelled is the closest reading. No containment direction is claimed."
+      * code = #aborted
+      * display = "aborted"
+      * equivalence = #wider
+      * comment = "The 2.1 Medication Fill Status binding offers only completed and aborted; aborted covers every will-not-complete reading."
+  * element[+]
+    * code = #preparation
+    * display = "Preparation"
+    * target
+      * equivalence = #unmatched
+      * comment = "Not representable in the 2.1 Medication Fill Status binding; an unfinished dispense is not exchanged as a 2.1 Medication Dispense entry."
+  * element[+]
+    * code = #in-progress
+    * display = "In Progress"
+    * target
+      * equivalence = #unmatched
+      * comment = "Not representable in the 2.1 Medication Fill Status binding; an unfinished dispense is not exchanged as a 2.1 Medication Dispense entry."
+  * element[+]
+    * code = #on-hold
+    * display = "On Hold"
+    * target
+      * equivalence = #unmatched
+      * comment = "Not representable in the 2.1 Medication Fill Status binding; an unfinished dispense is not exchanged as a 2.1 Medication Dispense entry."
+  * element[+]
+    * code = #entered-in-error
+    * display = "Entered in Error"
+    * target
+      * equivalence = #unmatched
+      * comment = "Not representable in the 2.1 Medication Fill Status binding; an erroneous dispense record is not exchanged."
   * element[+]
     * code = #unknown
     * display = "Unknown"
     * target
       * equivalence = #unmatched
-      * comment = "ActStatus has no unknown code; send statusCode nullFlavor=UNK, which a ConceptMap target cannot carry."
+      * comment = "Not representable in the 2.1 Medication Fill Status binding."
