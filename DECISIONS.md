@@ -824,3 +824,13 @@ real-world documents that vary from the template. FHIR-Output-Coverage created
 with status active (open period from 2010-01-01). OPEN: the FC direction has
 the mirror problem — writing any status other than completed produces a
 non-conformant Policy Activity — FC-CoverageStatus to be reconciled.
+
+## D-cov-2 second addendum — Coverage status ConceptMaps removed [approved 2026-12-30]
+
+With Policy Activity statusCode fixed to completed, a status ConceptMap maps a
+constant and is pointless. Both CF-CoverageStatus and FC-CoverageStatus removed.
+Coverage.status derives from the COV participant's time range alone: past
+period → cancelled; currently in force (or open) → active; not yet begun →
+draft. FHIR→CDA writes statusCode completed always (template-fixed), with
+coverage currency expressed through the COV participant time — this also
+resolves the OPEN mirror item from the first addendum.
