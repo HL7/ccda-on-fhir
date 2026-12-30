@@ -10,5 +10,5 @@ Description: "Generic conversion (D-doc-7 residual rule: act -> Basic) of the Re
 * identifier
   * system = "urn:ietf:rfc:3986"
   * value = "urn:uuid:642e051d-80c6-4360-bc7b-72b706816662"
-* code = $loinc#42349-1 "Reason for referral"
+* code = $loinc#42349-1 "Reason for referral (narrative)"
 * subject = Reference(FHIR-Output-Patient)

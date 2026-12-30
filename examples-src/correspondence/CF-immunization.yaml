@@ -60,6 +60,3 @@ rows:
   - cda: consumable/manufacturedProduct/manufacturedMaterial/code/translation/@code
     fhir: FHIR-Output-Immunization.vaccineCode.coding[1].code
     note: "NDC translation (unpadded 10-digit FDA form; D-imm-2 addendum)"
-  - cda: consumable/manufacturedProduct/manufacturedMaterial/code/translation/@displayName
-    fhir: FHIR-Output-Immunization.vaccineCode.coding[1].display
-    transform: display
