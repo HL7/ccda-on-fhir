@@ -39,7 +39,7 @@ dependencies:
 # │                              Parameters                                     │
 # ╰─────────────────────────────────────────────────────────────────────────────╯
 parameters:
-  path-expansion-params: 'fsh-generated/resources/Parameters-exp-params.json'
+  path-expansion-params: 'Parameters-exp-params.json'
 
 copyrightYear: 2020+
 releaseLabel: STU2.1
