@@ -135,6 +135,12 @@ Description: "Composition mapped from the Myra Jones (v9) CCD header, demonstrat
   * text.status = #generated
   * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dr. Samir Khan, primary care physician, Community Urgent Care, since 2012.</div>"
   * entry = Reference(FHIR-Output-CareTeam)
+* section[+]
+  * title = "Assessment"
+  * code = $loinc#51848-0
+  * text.status = #generated
+  * text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Clinician assessment and plan narrative; see the CarePlan resource.</div>"
+  * entry = Reference(FHIR-Output-CarePlan)
 * section[plan_of_treatment_section]
   * title = "Plan of Care"
   * code = $loinc#18776-5

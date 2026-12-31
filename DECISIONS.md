@@ -870,3 +870,21 @@ demonstrates them.
    diagnostics = source CDA XPath; details.text = plain language. Transform
    Provenance lives inside the document bundle (D-doc-3); OO outside it in the
    transaction wrapper (D-doc-4).
+
+## D-ap-1 — Assessment & Plan of Treatment: narrative CarePlan map [approved 2026-12-31]
+
+USCDI's Assessment and Plan of Treatment groups structured assessment
+observations with the clinician's narrative A&P; this guide addresses them
+separately (observations on Health Status Assessments; narrative on the new
+Assessment & Plan page). Map: Assessment Section (51848-0) or combined
+Assessment and Plan Section (51847-2) -> one US Core CarePlan. The narrative
+is the payload: section text -> CarePlan.text.div with text.status =
+`additional` (sourced from the document, not generated from structured data);
+a one-line summary may populate .description. status = `unknown` by design
+(the source asserts none; no inference from document currency). intent =
+`plan` (the section is the plan; the assessment half sharing the narrative
+does not change the intent). category fixed by US Core (assess-plan). A
+separate Plan of Treatment Section is not folded into CarePlan - its entries
+keep their own maps. Myra v9 gained a narrative-only Assessment section
+(every statement traces to existing content); demonstrated via
+FHIR-Output-CarePlan and the CF-assessmentplan pair.

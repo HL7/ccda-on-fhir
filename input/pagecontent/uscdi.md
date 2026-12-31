@@ -85,7 +85,7 @@ Mapped elements by guide version:
 |Health Status Assessments|Mental/Cognitive Status|v3|New|2.1.0|||
 |Health Status Assessments|Pregnancy Status|v3|Mapped|2.0.0|[Social History](CF-social.html)||
 |Health Status Assessments|Smoking Status|v1|Mapped|2.0.0|[Social History](CF-social.html)|Its own class in v1–v2; moved here in v3.|
-|Health Status Assessments|SDOH Assessment|v2|New|2.1.0||In Assessment and Plan of Treatment v2–v3; moved here in v4.|
+|Health Status Assessments|SDOH Assessment|v2|New|2.1.0|[Health Status Assessments](CF-assessments.html)|In Assessment and Plan of Treatment v2–v3; moved here in v4.|
 |Health Status Assessments|Alcohol Use|v4|Deferred||||
 |Health Status Assessments|Substance Use|v4|Deferred||||
 |Health Status Assessments|Physical Activity|v4|Deferred||||
@@ -144,7 +144,7 @@ Mapped elements by guide version:
 |Patient Demographics/Information|Related Person’s Relationship|v3|Mapped|2.0.0|[Participations](CF-participations.html)||
 |Patient Demographics/Information|Occupation|v3|New|2.1.0|||
 |Patient Demographics/Information|Occupation Industry|v3|New|2.1.0|||
-|Patient Summary and Plan|Assessment and Plan of Treatment|v1|New|2.1.0||Its own class in v1–v3; moved here in v4.|
+|Patient Summary and Plan|Assessment and Plan of Treatment|v1|New|2.1.0|[Assessment & Plan](CF-assessmentplan.html)|Its own class in v1–v3; moved here in v4. Narrative element: Assessment Section → US Core CarePlan (narrative payload); distinct from the structured assessment observations.|
 |Patient Summary and Plan|Care Plan|v6|Deferred||||
 |Problems|Problems|v1|Mapped|1.2.0|[Problems](CF-problems.html)||
 |Problems|SDOH Problems/Health Concerns|v2|Mapped|1.2.0|[Problems](CF-problems.html)||
