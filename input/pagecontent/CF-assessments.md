@@ -4,6 +4,8 @@ This page provides a mapping from CDA to FHIR. For guidance on how to read the t
 
 Health Status Assessments (a USCDI v3 data class) cover a patient's functional status, disability status, and mental/cognitive status, along with SDOH screenings. In C-CDA these are typically instrument-derived [Assessment Scale Observations](https://hl7.org/cda/us/ccda/3.0.0/StructureDefinition-AssessmentScaleObservation.html) hosted in the Functional Status Section (`47420-5`), the Mental Status Section (`10190-7`), or — for SDOH screening instruments — the Social History Section or as supporting observations beneath a problem. In FHIR they map to the [US Core Screening Assessment Observation](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-observation-screening-assessment.html).
 
+Note that USCDI groups these assessment observations with the "Assessment and Plan of Treatment", usually interpreted as a sections of a Note. That requirement is mapped to the CarePlan resource.
+
 ### Categories
 
 Every Screening Assessment Observation carries the required category `survey` from [Observation Category Codes](https://terminology.hl7.org/CodeSystem-observation-category.html). A second, domain classifier category from [US Core Category](https://hl7.org/fhir/us/core/CodeSystem-us-core-category.html) (`http://hl7.org/fhir/us/core/CodeSystem/us-core-category`) identifies which USCDI element the assessment serves:

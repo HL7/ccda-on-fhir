@@ -10,4 +10,4 @@ Description: "FHIR resource produced by the CDA-to-FHIR mapping example for the 
 * intent = #plan
 * category = http://hl7.org/fhir/us/core/CodeSystem/careplan-category#assess-plan
 * subject = Reference(FHIR-Output-Patient)
-* description = "69-year-old woman seen for follow-up of chronic conditions."
+
