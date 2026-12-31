@@ -9,7 +9,8 @@ Description: "FHIR resource produced by the CDA-to-FHIR mapping example for Enco
   * value = "urn:uuid:2a620155-9d11-439e-92b3-5d9815ff4de8"
 * status = #finished
 * class = http://terminology.hl7.org/CodeSystem/v3-ActCode#AMB "ambulatory"
-* type = http://www.ama-assn.org/go/cpt#99213 "Office/outpatient established low mdm 20-29 min"
+* type = http://www.ama-assn.org/go/cpt#99213
+* type.text = "Office/outpatient established low mdm 20-29 min"
 * subject = Reference(FHIR-Output-Patient)
 * participant
   * individual.display = "Dr. Samir Khan"

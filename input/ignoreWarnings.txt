@@ -30,3 +30,54 @@ The html source contains the word 'SHALL' but it is not in a text phrase marked 
 # The FCD document-bundle profile pins only the Composition as the first entry
 # (open slicing); all other document content intentionally matches no slice.
 This element does not match any known slice defined in the profile http://hl7.org/fhir/uv/fhir-clinical-document/StructureDefinition/clinical-document-bundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+
+# CPT is AMA-licensed; tx.fhir.org holds only a fragment, which lacks this real
+# E/M code (office/outpatient established visit, used on the encounter).
+# Trailing % = publisher wildcard, so the annual CPT version bump doesn't break it.
+Unknown Code '99213' in the CodeSystem 'http://www.ama-assn.org/go/cpt' version '%
+
+# {spray} is valid UCUM (an annotated count of actuations); the annotation is
+# deliberate and carries the counted thing. Advisory only.
+UCUM Codes that contain human readable annotations like %
+
+# More example/sample identifier namespaces from the Myra source data.
+No definition could be found for URL value 'urn:oid:1.2.840.114350.1.13.6289.1.7.2.768076'
+No definition could be found for URL value 'urn:oid:1.3.6.1.4.1.22812.20.1.1.4.5'
+No definition could be found for URL value 'urn:oid:2.16.840.1.113883.19'
+No definition could be found for URL value 'urn:oid:2.16.840.1.113883.3.42.126.100001.19'
+
+# Real code/identifier systems the validator has no definition for:
+# Source of Payment Typology (PHDSC) - urn:oid form is standard usage (Coverage.type).
+No definition could be found for URL value 'urn:oid:2.16.840.1.113883.3.221.5'
+# The NPI OID used as an identifier namespace in the source data (member and
+# payer ids in the Payers section - a source-data quirk carried faithfully;
+# the values are not NPIs, so asserting the us-npi URL would be wrong).
+No definition could be found for URL value 'urn:oid:2.16.840.1.113883.4.6'
+
+# THO publishes condition-category as draft; US Core's active value set uses it.
+# HL7 terminology maturity housekeeping, not an IG issue.
+Reference to draft CodeSystem http://terminology.hl7.org/CodeSystem/condition-category|%
+
+# tx.fhir.org cross-checks CodeableConcept codings against loaded OHDSI/OMOP
+# crosswalks. Our Z59.48 + 445281000124101 pairing is source-faithful and
+# Gravity-aligned; the OHDSI map simply prefers a different SNOMED target.
+This CodeableConcept has the codes http://hl7.org/fhir/sid/icd-10-cm#Z59.48 and http://snomed.info/sct#445281000124101, but the ConceptMap %
+
+# The publisher pins bundle codings to code-system versions from dependency
+# manifests; US Core 6.1 carries RxNorm 06052023, a retired monthly release.
+# Our codings are unversioned; RxNorm monthlies churn. Wildcarded.
+A definition for CodeSystem 'http://www.nlm.nih.gov/research/umls/rxnorm' version '%
+
+# urn:hl7ii is an unregistered scheme by design (see D-hdr-9); meta.source
+# carries the custodian II and is not expected to resolve.
+No definition could be found for URL value 'urn:hl7ii:%
+
+# Performer is populated wherever the source asserts one (e.g., imaging
+# organizer author, smoking status); observations without one reflect the
+# source, per the native-first participation rule. Best-practice advisory.
+Best Practice Recommendation: In general, all observations should have a performer%
+
+# SNOMED-internal laterality hint on Costochondritis (64109004): the flagged
+# code 50016007 is the concept's defining finding site, not a code in our
+# content. The source document states no side, so none is asserted.
+50016007 ('Structure of costal cartilage') can be on either side, but no side is given - in the code, the body site, or a laterality
