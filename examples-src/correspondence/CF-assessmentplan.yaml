@@ -1,13 +1,14 @@
 # Correspondence: Assessment Section (narrative only) -> US Core CarePlan
-# (Myra v9). The narrative is the payload; the summary paragraph doubles as
-# CarePlan.description, giving the pair its checked row. status/intent/
-# category have no CDA source (see the map page).
+# (Myra v9). The narrative is the payload; there is no CDA source for any
+# CarePlan scalar, so the single row pairs narrative to narrative
+# (presence-checked; markup differs by design).
 selector:
   headerPath: component/structuredBody/component/section[code/@code="51848-0"]
 resources:
   - FHIR-Output-CarePlan
 rows:
   - cda: text/paragraph
-    fhir: FHIR-Output-CarePlan.description
-    transform: trim
+    fhir: FHIR-Output-CarePlan.text.div
+    transform: display
     uscdi: "Assessment and Plan of Treatment / Assessment and Plan of Treatment"
+    note: "narrative-to-narrative: content equivalence is by the narrative rule, not string-checked"

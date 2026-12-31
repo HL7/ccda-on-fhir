@@ -10,7 +10,7 @@ One CarePlan per Assessment Section (`51848-0`) or combined Assessment and Plan 
 
 |C-CDA|FHIR CarePlan|Transform Steps|
 |:----|:----|:----|
-|/text|.text.div|The narrative is the payload. `text.status` = `additional` — the narrative comes from the source document, not from the resource's structured data. The generic [section-narrative rule](mappingGuidance.html#narrative-text) applies, and here the same text also serves as the resource narrative. A one-line summary may also populate `.description`.|
+|/text|.text.div|The narrative is the payload. `text.status` = `additional` — the narrative comes from the source document, not from the resource's structured data. The generic [section-narrative rule](mappingGuidance.html#narrative-text) applies, and here the same text also serves as the resource narrative.|
 ||.status|`unknown` — deliberate: the source asserts no status, and this guide does not infer one from document currency.|
 ||.intent|`plan` — the section is the clinician's plan of treatment; the assessment half sharing the narrative does not change the resource's intent.|
 ||.category|Fixed by US Core: `assess-plan`.|
