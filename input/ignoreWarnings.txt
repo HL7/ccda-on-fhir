@@ -26,3 +26,7 @@ Reference to draft CodeSystem http://terminology.hl7.org/CodeSystem/organization
 
 # "SHALL" is being mentioned, not used.
 The html source contains the word 'SHALL' but it is not in a text phrase marked as a conformance clause: 'In addition to the context of the previous section, CDA often requires elements to be present but the usage of a null value (@nullFlavor) is allowed. Generally when a CDA element is required (i.e. SHALL [1..1]), implementers will need to do one of the following when converting data into CDA:'
+
+# The FCD document-bundle profile pins only the Composition as the first entry
+# (open slicing); all other document content intentionally matches no slice.
+This element does not match any known slice defined in the profile http://hl7.org/fhir/uv/fhir-clinical-document/StructureDefinition/clinical-document-bundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
