@@ -57,3 +57,8 @@ No definition could be found for URL value 'urn:oid:2.16.840.1.113883.4.6'
 # THO publishes condition-category as draft; US Core's active value set uses it.
 # HL7 terminology maturity housekeeping, not an IG issue.
 Reference to draft CodeSystem http://terminology.hl7.org/CodeSystem/condition-category|%
+
+# tx.fhir.org cross-checks CodeableConcept codings against loaded OHDSI/OMOP
+# crosswalks. Our Z59.48 + 445281000124101 pairing is source-faithful and
+# Gravity-aligned; the OHDSI map simply prefers a different SNOMED target.
+This CodeableConcept has the codes http://hl7.org/fhir/sid/icd-10-cm#Z59.48 and http://snomed.info/sct#445281000124101, but the ConceptMap %
