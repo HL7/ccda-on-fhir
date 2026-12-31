@@ -39,3 +39,17 @@ Unknown Code '99213' in the CodeSystem 'http://www.ama-assn.org/go/cpt' version 
 # {spray} is valid UCUM (an annotated count of actuations); the annotation is
 # deliberate and carries the counted thing. Advisory only.
 UCUM Codes that contain human readable annotations like %
+
+# More example/sample identifier namespaces from the Myra source data.
+No definition could be found for URL value 'urn:oid:1.2.840.114350.1.13.6289.1.7.2.768076'
+No definition could be found for URL value 'urn:oid:1.3.6.1.4.1.22812.20.1.1.4.5'
+No definition could be found for URL value 'urn:oid:2.16.840.1.113883.19'
+No definition could be found for URL value 'urn:oid:2.16.840.1.113883.3.42.126.100001.19'
+
+# Real code/identifier systems the validator has no definition for:
+# Source of Payment Typology (PHDSC) - urn:oid form is standard usage (Coverage.type).
+No definition could be found for URL value 'urn:oid:2.16.840.1.113883.3.221.5'
+# The NPI OID used as an identifier namespace in the source data (member and
+# payer ids in the Payers section - a source-data quirk carried faithfully;
+# the values are not NPIs, so asserting the us-npi URL would be wrong).
+No definition could be found for URL value 'urn:oid:2.16.840.1.113883.4.6'
