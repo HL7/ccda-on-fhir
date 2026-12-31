@@ -71,3 +71,8 @@ A definition for CodeSystem 'http://www.nlm.nih.gov/research/umls/rxnorm' versio
 # urn:hl7ii is an unregistered scheme by design (see D-hdr-9); meta.source
 # carries the custodian II and is not expected to resolve.
 No definition could be found for URL value 'urn:hl7ii:%
+
+# Performer is populated wherever the source asserts one (e.g., imaging
+# organizer author, smoking status); observations without one reflect the
+# source, per the native-first participation rule. Best-practice advisory.
+Best Practice Recommendation: In general, all observations should have a performer%
