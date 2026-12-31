@@ -160,6 +160,7 @@
 <artifact id="Patient/FHIR-Input-Patient" key="Patient-FHIR-Input-Patient" name="FHIR-Input-Patient"/>
 <artifact id="Procedure/FHIR-Input-Procedure" key="Procedure-FHIR-Input-Procedure" name="FHIR-Input-Procedure"/>
 <artifact id="AllergyIntolerance/FHIR-Output-AllergyIntolerance" key="AllergyIntolerance-FHIR-Output-AllergyIntolerance" name="FHIR-Output-AllergyIntolerance"/>
+<artifact id="CarePlan/FHIR-Output-CarePlan" key="CarePlan-FHIR-Output-CarePlan" name="FHIR-Output-CarePlan"/>
 <artifact id="CareTeam/FHIR-Output-CareTeam" key="CareTeam-FHIR-Output-CareTeam" name="FHIR-Output-CareTeam"/>
 <artifact id="Condition/FHIR-Output-Condition" key="Condition-FHIR-Output-Condition" name="FHIR-Output-Condition"/>
 <artifact id="Condition/FHIR-Output-Condition-EncounterDx" key="Condition-FHIR-Output-Condition-EncounterDx" name="FHIR-Output-Condition-EncounterDx"/>
@@ -267,6 +268,7 @@
 <page key="artifacts" name="Artifacts Summary"/>
 <page deprecated="true" key="background" name="Background"/>
 <page key="CF-allergies" name="C-CDA to FHIR Allergies"/>
+<page key="CF-assessmentplan" name="C-CDA to FHIR Assessment &amp; Plan"/>
 <page key="CF-careteam" name="C-CDA to FHIR Care Team"/>
 <page key="CF-coverage" name="C-CDA to FHIR Coverage (Insurance)"/>
 <page key="CF-encounters" name="C-CDA to FHIR Encounters"/>

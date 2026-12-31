@@ -22,12 +22,11 @@
 <div class="border codeArea">{
   "<span class="field">resourceType</span>": "<span class="value">CarePlan</span>",
   "<span class="field">id</span>": "<span class="value">FHIR-Output-CarePlan</span>",
-  "<span class="field">text</span>": {
-    "<span class="field">status</span>": "<span class="value">additional</span>",
-    "<span class="field">div</span>": <mark class="color10">"<span class="value">&lt;div xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;&lt;p&gt;69-year-old woman seen for follow-up of chronic conditions.&lt;/p&gt;&lt;/div&gt;</span>"</mark>
+  "<span class="field">meta</span>": {
+    "<span class="field">profile</span>": [
+      "<span class="value">http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan</span>"
+    ]
   },
-  "<span class="field">status</span>": "<span class="value">unknown</span>",
-  "<span class="field">intent</span>": "<span class="value">plan</span>",
   "<span class="field">category</span>": [
     {
       "<span class="field">coding</span>": [
@@ -38,6 +37,12 @@
       ]
     }
   ],
+  "<span class="field">text</span>": {
+    "<span class="field">status</span>": "<span class="value">additional</span>",
+    "<span class="field">div</span>": <mark class="color10">"<span class="value">&lt;div xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;&lt;p&gt;69-year-old woman seen for follow-up of chronic conditions.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Asthma: symptom control improved on albuterol/ipratropium combination inhaler; continue current regimen and overdose precautions.&lt;/li&gt;&lt;li&gt;Obesity: BMI 32.4; weight-loss goal in place. Encourage diet and activity; reassess at next visit.&lt;/li&gt;&lt;li&gt;Food insecurity: screened at risk (Hunger Vital Sign); referred to food pantry program and goal of food security established.&lt;/li&gt;&lt;li&gt;Tobacco use: current every day smoker; cessation counseling offered, patient contemplating.&lt;/li&gt;&lt;li&gt;Pneumonia (2012): resolved; no residual findings on imaging.&lt;/li&gt;&lt;li&gt;Preventive: influenza vaccination current; hepatitis B declined; fall risk low (Morse 25).&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</span>"</mark>
+  },
+  "<span class="field">status</span>": "<span class="value">unknown</span>",
+  "<span class="field">intent</span>": "<span class="value">plan</span>",
   "<span class="field">subject</span>": {
     "<span class="field">reference</span>": "<span class="value">Patient/FHIR-Output-Patient</span>"
   }
