@@ -27,7 +27,7 @@ dependencies:
   hl7.fhir.uv.xver-r5.r4:
     version: 0.1.0
     uri: http://hl7.org/fhir/uv/xver/ImplementationGuide/hl7.fhir.uv.xver-r5.r4
-  hl7.fhir.uv.extensions.r4: 5.4.1
+  hl7.fhir.uv.extensions.r4: 5.1.0
   # Direct dependency on the current VSAC snapshot, overriding the transitive
   # us.nlm.vsac 0.11.0 that arrives via US Core 6.1.0. The 2023 snapshot's
   # intensional value sets pin SNOMED US 20230301, which tx.fhir.org no longer
