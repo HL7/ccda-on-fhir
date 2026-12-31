@@ -76,3 +76,8 @@ No definition could be found for URL value 'urn:hl7ii:%
 # organizer author, smoking status); observations without one reflect the
 # source, per the native-first participation rule. Best-practice advisory.
 Best Practice Recommendation: In general, all observations should have a performer%
+
+# SNOMED-internal laterality hint on Costochondritis (64109004): the flagged
+# code 50016007 is the concept's defining finding site, not a code in our
+# content. The source document states no side, so none is asserted.
+50016007 ('Structure of costal cartilage') can be on either side, but no side is given - in the code, the body site, or a laterality
