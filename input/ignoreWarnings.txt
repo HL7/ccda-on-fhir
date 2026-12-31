@@ -30,3 +30,8 @@ The html source contains the word 'SHALL' but it is not in a text phrase marked 
 # The FCD document-bundle profile pins only the Composition as the first entry
 # (open slicing); all other document content intentionally matches no slice.
 This element does not match any known slice defined in the profile http://hl7.org/fhir/uv/fhir-clinical-document/StructureDefinition/clinical-document-bundle|1.1.0 (this may not be a problem, but you should check that it's not intended to match a slice)
+
+# CPT is AMA-licensed; tx.fhir.org holds only a fragment, which lacks this real
+# E/M code (office/outpatient established visit, used on the encounter).
+# Trailing % = publisher wildcard, so the annual CPT version bump doesn't break it.
+Unknown Code '99213' in the CodeSystem 'http://www.ama-assn.org/go/cpt' version '%
