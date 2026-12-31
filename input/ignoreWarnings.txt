@@ -53,3 +53,7 @@ No definition could be found for URL value 'urn:oid:2.16.840.1.113883.3.221.5'
 # payer ids in the Payers section - a source-data quirk carried faithfully;
 # the values are not NPIs, so asserting the us-npi URL would be wrong).
 No definition could be found for URL value 'urn:oid:2.16.840.1.113883.4.6'
+
+# THO publishes condition-category as draft; US Core's active value set uses it.
+# HL7 terminology maturity housekeeping, not an IG issue.
+Reference to draft CodeSystem http://terminology.hl7.org/CodeSystem/condition-category|%
