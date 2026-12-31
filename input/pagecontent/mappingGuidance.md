@@ -70,6 +70,8 @@ In general, CDA `@extension` maps directly to `identifier.value`. How `@root` is
 
 If a CDA id contains a `@nullFlavor` (or a known coding system such as SSN or NPI with no extension), a FHIR Identifier may be created using a data-absent-reason extension explaining the missing data. If the CDA id has a `@root`, place the extension on the `Identifier.value` element (for example, to indicate an unknown NPI); if the CDA id has only a `@nullFlavor`, the extension may be placed on the Identifier element itself.
 
+We also use the custodian id in FHIR meta.source. Since this is a URI, not an identifiers, we use the hl7ii schema: urn:hl7ii:{root}:{extension}.
+
 #### FHIR Identifier → CDA id with Example Mapping
 
 |Case|Approach|identifier.system|identifier.value|CDA id@root|CDA id@extension|

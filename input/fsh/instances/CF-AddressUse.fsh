@@ -34,7 +34,7 @@ Usage: #definition
     * target
       * code = #old
       * display = "Old / Incorrect"
-      * equivalence = #wider
+      * equivalence = #equivalent
   * element[+]
     * code = #CONF
     * display = "confidential address"

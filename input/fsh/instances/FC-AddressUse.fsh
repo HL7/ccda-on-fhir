@@ -55,7 +55,7 @@ Usage: #definition
     * target
       * code = #BAD
       * display = "bad address"
-      * equivalence = #wider
+      * equivalence = #equivalent
   * element[+]
     * code = #billing
     * display = "Billing"
