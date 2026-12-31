@@ -35,3 +35,7 @@ This element does not match any known slice defined in the profile http://hl7.or
 # E/M code (office/outpatient established visit, used on the encounter).
 # Trailing % = publisher wildcard, so the annual CPT version bump doesn't break it.
 Unknown Code '99213' in the CodeSystem 'http://www.ama-assn.org/go/cpt' version '%
+
+# {spray} is valid UCUM (an annotated count of actuations); the annotation is
+# deliberate and carries the counted thing. Advisory only.
+UCUM Codes that contain human readable annotations like %

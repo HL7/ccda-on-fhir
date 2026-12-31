@@ -31,7 +31,7 @@ Description: "FHIR resource produced by the CDA-to-FHIR mapping example for Medi
   * doseAndRate.doseQuantity.value = 1
   * maxDosePerPeriod
     * numerator = 6 '{spray}' "spray"
-    * denominator = 1 '{day}' "day"
+    * denominator = 1 'd' "day"
 * dispenseRequest
   * validityPeriod.end = "2012-11-06"
   * numberOfRepeatsAllowed = 1
