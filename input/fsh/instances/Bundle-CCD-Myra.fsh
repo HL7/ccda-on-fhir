@@ -3,6 +3,7 @@ InstanceOf: Bundle
 Title: "CCD Document Bundle Example (Myra Jones)"
 Usage: #example
 Description: "Complete FHIR document for the Myra Jones CCD: Composition-CCD-Myra as the first entry, followed by every resource reachable from it (v9 wave: USCDI v3 instances, personas, and the Encounter Provenance) (SUSHI copies the shared standalone instances in, so the bundle can never drift from them). Conforms to the FHIR Clinical Documents bundle profile; Bundle.identifier carries the ClinicalDocument/id per the header map; timestamp equals Composition.date."
+* meta.source = "urn:hl7ii:1.3.6.1.4.1.22812.3.2009316.3:3"
 * meta.profile = "http://hl7.org/fhir/uv/fhir-clinical-document/StructureDefinition/clinical-document-bundle"
 * identifier
   * system = "urn:ietf:rfc:3986"

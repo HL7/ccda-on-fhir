@@ -5,7 +5,7 @@ Description: "Supporting example instance (Patient) referenced by the document p
 * meta
   * versionId = "9"
   * lastUpdated = "2020-09-09T21:58:13.238+00:00"
-  * source = "#T77feouCUwFbnN3H"
+  * source = "urn:hl7ii:2.16.840.1.113883.4.6:1144221847"
   * profile = "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient"
 * extension[0]
   * extension[0]

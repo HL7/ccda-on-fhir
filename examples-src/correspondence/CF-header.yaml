@@ -75,3 +75,8 @@ rows:
     transform: uuid-to-urn
     scope: header
     note: "RPLC -> relatesTo.code=replaces; target = the replaced document id"
+  - cda: custodian/assignedCustodian/representedCustodianOrganization/id/@root
+    fhir: Composition-CCD-Myra.meta.source
+    transform: hl7ii-root
+    scope: header
+    note: "custodian II as urn:hl7ii:root[:extension] on every transformed resource - the guide's stated meta.source convention"

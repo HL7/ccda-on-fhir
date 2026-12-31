@@ -5,6 +5,7 @@ Usage: #example
 Description: "Composition mapped from the Myra Jones (v9) CCD header, demonstrating the C-CDA header -> FHIR Composition maps and seeding the complete document example. v9 header additions demonstrated here: setId -> identifier, versionNumber -> cross-version Composition.version extension, legalAuthenticator -> attester (legal), authenticator -> attester (professional), relatedDocument -> relatesTo (replaces). The document id still maps to Bundle.identifier only. dataEnterer and informant are present in v9 source but await a decided Composition carrier. Section entries reference the shared standalone map-example instances."
 // The document id goes to Bundle.identifier only (D-hdr identifier addendum);
 // Composition.identifier carries the v9 setId (series identity).
+* meta.source = "urn:hl7ii:1.3.6.1.4.1.22812.3.2009316.3:3"
 * extension[0]
   * url = "http://hl7.org/fhir/5.0/StructureDefinition/extension-Composition.version"
   * valueString = "2"

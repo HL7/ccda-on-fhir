@@ -5,7 +5,7 @@ Description: "Supporting example instance (Observation Vitals) referenced by the
 * meta
   * versionId = "6"
   * lastUpdated = "2020-08-12T21:30:21.122+00:00"
-  * source = "#csn482LCsnDWyxbW"
+  * source = "urn:hl7ii:2.16.840.1.113883.4.6:1144221847"
 * status = #final
 * category[VSCat] = $observation-category#vital-signs "Vital Signs"
   * text = "Vital Signs"

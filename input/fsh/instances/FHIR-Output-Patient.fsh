@@ -2,6 +2,7 @@ Instance: FHIR-Output-Patient
 InstanceOf: Patient
 Usage: #example
 Description: "FHIR resource produced by the CDA-to-FHIR mapping example for Patient."
+* meta.source = "urn:hl7ii:1.3.6.1.4.1.22812.3.2009316.3:3"
 * extension[0]
   * extension[0]
     * url = "ombCategory"

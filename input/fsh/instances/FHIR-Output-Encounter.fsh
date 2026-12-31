@@ -2,6 +2,7 @@ Instance: FHIR-Output-Encounter
 InstanceOf: Encounter
 Usage: #example
 Description: "FHIR resource produced by the CDA-to-FHIR mapping example for Encounter (Myra Jones v8 urgent-care visit). class inferred from the outpatient encounter type (not directly mapped); status finished per EVN mood with a past effectiveTime."
+* meta.source = "urn:hl7ii:1.3.6.1.4.1.22812.3.2009316.3:3"
 * meta.profile = "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
 * identifier
   * system = "urn:ietf:rfc:3986"

@@ -2,6 +2,7 @@ Instance: FHIR-Output-AllergyIntolerance
 InstanceOf: AllergyIntolerance
 Usage: #example
 Description: "FHIR resource produced by the CDA-to-FHIR mapping example for AllergyIntolerance. Faithful map of the Myra Jones (v8) aspirin allergy concern act."
+* meta.source = "urn:hl7ii:1.3.6.1.4.1.22812.3.2009316.3:3"
 * meta.profile = "http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance"
 * identifier[0]
   * system = "urn:oid:1.3.6.1.4.1.22812.3.2009316.3.4.10.2"

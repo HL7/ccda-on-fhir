@@ -2,6 +2,7 @@ Instance: FHIR-Output-Observation-PHQ2
 InstanceOf: Observation
 Usage: #example
 Description: "FHIR resource produced by the CDA-to-FHIR mapping example for a mental/cognitive assessment (Myra Jones v9 Mental Status Section, PHQ-2 total). Categories: survey plus the cognitive-status domain classifier."
+* meta.source = "urn:hl7ii:1.3.6.1.4.1.22812.3.2009316.3:3"
 * meta.profile = "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-screening-assessment"
 * identifier
   * system = "urn:ietf:rfc:3986"

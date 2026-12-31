@@ -2,6 +2,7 @@ Instance: FHIR-Output-Immunization
 InstanceOf: Immunization
 Usage: #example
 Description: "FHIR resource produced by the CDA-to-FHIR mapping example for Immunization."
+* meta.source = "urn:hl7ii:1.3.6.1.4.1.22812.3.2009316.3:3"
 * identifier
   * value = "urn:uuid:e6f1ba43-c0ed-4b9b-9f12-f435d8ad8f92"
   * system = "urn:ietf:rfc:3986"

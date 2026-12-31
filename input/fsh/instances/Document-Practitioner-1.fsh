@@ -5,7 +5,7 @@ Description: "Supporting example instance (Practitioner 1) referenced by the doc
 * meta
   * versionId = "13"
   * lastUpdated = "2020-09-27T15:56:26.213+00:00"
-  * source = "#M6c1wK1icMwvk3Ul"
+  * source = "urn:hl7ii:2.16.840.1.113883.4.6:1144221847"
   * profile = "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
 * identifier
   * system = "http://hl7.org/fhir/sid/us-npi"

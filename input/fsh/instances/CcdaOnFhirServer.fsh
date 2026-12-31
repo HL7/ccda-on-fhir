@@ -4,7 +4,6 @@ Usage: #definition
 * meta
   * versionId = "12"
   * lastUpdated = "2020-08-13T15:57:20.047+00:00"
-  * source = "#CXWcf7GLdy7BZgYk"
 * url = "http://hl7.org/fhir/us/ccda/CapabilityStatement/CcdaOnFhirServer"
 * version = "2.0.0"
 * name = "CcdaOnFhirServer"

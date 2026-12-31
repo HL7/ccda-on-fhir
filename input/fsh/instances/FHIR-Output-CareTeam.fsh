@@ -2,6 +2,7 @@ Instance: FHIR-Output-CareTeam
 InstanceOf: CareTeam
 Usage: #example
 Description: "FHIR resource produced by the CDA-to-FHIR mapping example for the Care Team Organizer (Myra Jones v9). The member act's performer becomes a participant whose member is a PractitionerRole referencing the Practitioner (D-hdr-3); participant.role is sourced from the performer's sdtc:functionCode; the member act's statusCode rides the careteam-member-status extension (D-ct-1)."
+* meta.source = "urn:hl7ii:1.3.6.1.4.1.22812.3.2009316.3:3"
 * meta.profile = "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam"
 * identifier
   * system = "urn:ietf:rfc:3986"

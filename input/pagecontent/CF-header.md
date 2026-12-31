@@ -17,6 +17,7 @@ This page provides mappings from the C-CDA `ClinicalDocument` header to FHIR doc
 |/recordTarget|subject → **Patient**|See [Patient](CF-patient.html)|
 |/author|.author + **Provenance**|See [Participation](CF-participations.html)|
 |/custodian|.custodian → **Organization**||
+|/custodian/assignedCustodian/representedCustodianOrganization/id|meta.source (every transformed resource)|The information source is the custodian. Encode the II as `urn:hl7ii:root[:extension]` — the II-as-URI form proposed in HL7 Datatypes R2 Issue 94 (2007) and used by HL7 publication tooling ("Other Identifiers" on template pages); it is not an IANA-registered URN scheme and has no normative definition, so this row is its operative definition for this guide. Stated as this guide's convention: `meta.source` is 0..1 and open-ended in core, so receivers with their own convention may clash — see the decision log.|
 |/legalAuthenticator|.attester (mode=legal)||
 |/authenticator|.attester (mode=professional)||
 |/documentationOf/serviceEvent|.event (code, period)||

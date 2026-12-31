@@ -892,3 +892,11 @@ FHIR-Output-CarePlan and the CF-assessmentplan pair.
 D-ap-1 amendment (2026-12-31): .description dropped - no CDA source; the
 narrative is the only payload. Example row pairs narrative to narrative,
 presence-checked.
+
+D-hdr-9 addendum (2026-12-31): urn:hl7ii provenance recorded - HL7 Datatypes
+R2 Issue 94 (2007, approved wiki proposal, explicitly an unregistered
+scheme); Grahame Grieve's June 2014 blog; live use by HL7 publication
+tooling (template-page "Other Identifiers"). NOT adopted by the published
+IHE Appendix Z (Rev 2.5 specifies the two-part Identifier mapping instead,
+which cannot yield the single URI meta.source needs) and not IANA-registered.
+The CF-header row is the operative definition for this guide.

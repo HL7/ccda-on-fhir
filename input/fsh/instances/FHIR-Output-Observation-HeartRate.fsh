@@ -2,6 +2,7 @@ Instance: FHIR-Output-Observation-HeartRate
 InstanceOf: Observation
 Usage: #example
 Description: "FHIR resource produced by the CDA-to-FHIR mapping example for a vital sign (heart rate) from the Myra Jones (v8) Vital Signs organizer."
+* meta.source = "urn:hl7ii:1.3.6.1.4.1.22812.3.2009316.3:3"
 * meta.profile = "http://hl7.org/fhir/us/core/StructureDefinition/us-core-heart-rate"
 * identifier
   * system = "urn:oid:2.16.840.1.113883.3.42.126.100001.19"

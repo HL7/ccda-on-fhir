@@ -5,7 +5,7 @@ Description: "Example composition for the Care Plan document profile."
 * meta
   * versionId = "6"
   * lastUpdated = "2020-08-19T04:55:46.030+00:00"
-  * source = "#jOiomrQ69OIQipUi"
+  * source = "urn:hl7ii:2.16.840.1.113883.4.6:1144221847"
   * profile = "http://hl7.org/fhir/us/ccda/StructureDefinition/Care-Plan-Document"
 * language = #en-US
 * extension[0]
