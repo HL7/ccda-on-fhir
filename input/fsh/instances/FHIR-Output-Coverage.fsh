@@ -2,6 +2,7 @@ Instance: FHIR-Output-Coverage
 InstanceOf: Coverage
 Usage: #example
 Description: "FHIR resource produced by the CDA-to-FHIR mapping example for the Policy Activity (Myra Jones v9 Payers section, Medicare). status is active per the date rule: the template fixes Policy Activity statusCode to completed, so status derives from the COV participant's time range (past period = cancelled, current = active, future = draft; here an open period from 2010-01-01). The member id populates the US Core memberid identifier slice (type MB) and subscriberId; the Coverage Activity's group id populates a plain identifier and a Coverage.class whose type is unknown (data-absent-reason) because C-CDA cannot distinguish group from plan ids (D-cov-2); the Coverage Activity effectiveTime rides the coverage-verified-date extension (D-cov-1)."
+* meta.source = "urn:hl7ii:1.3.6.1.4.1.22812.3.2009316.3:3"
 * meta.profile = "http://hl7.org/fhir/us/core/StructureDefinition/us-core-coverage"
 * extension
   * url = "http://hl7.org/fhir/us/ccda/StructureDefinition/coverage-verified-date"

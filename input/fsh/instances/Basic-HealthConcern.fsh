@@ -2,6 +2,7 @@ Instance: Basic-HealthConcern
 InstanceOf: Basic
 Usage: #example
 Description: "Generic conversion (D-doc-7 residual rule: act -> Basic) of the Health Concern Act (asthma) from the Health Concerns section (Myra v9), a domain awaiting conversion. Basic.code carries the act's code; the unmapped-source extension carries the verbatim CDA fragment (sub-entries included) - fidelity by carriage, not modeling."
+* meta.source = "urn:hl7ii:1.3.6.1.4.1.22812.3.2009316.3:3"
 * extension
   * url = "http://hl7.org/fhir/us/ccda/StructureDefinition/unmapped-source"
   * valueAttachment

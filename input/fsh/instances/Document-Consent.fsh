@@ -5,7 +5,7 @@ Description: "Supporting example instance (Consent) referenced by the document p
 * meta
   * versionId = "7"
   * lastUpdated = "2020-08-13T00:30:34.762+00:00"
-  * source = "#OBOGLY1IcS3QsGrB"
+  * source = "urn:hl7ii:2.16.840.1.113883.4.6:1144221847"
 * status = #active
 * scope = $consentscope#patient-privacy
 * category = $loinc#59284-0

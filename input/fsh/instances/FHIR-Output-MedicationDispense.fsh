@@ -2,6 +2,7 @@ Instance: FHIR-Output-MedicationDispense
 InstanceOf: MedicationDispense
 Usage: #example
 Description: "FHIR resource produced by the CDA-to-FHIR mapping example for the Medication Dispense (Myra Jones v9, supply EVN under the albuterol Medication Activity). status per ConceptMap CF-MedicationDispenseStatus (completed -> completed); the containing Medication Activity's MedicationRequest is the authorizing prescription; repeatNumber is not mapped (each fill is its own MedicationDispense)."
+* meta.source = "urn:hl7ii:1.3.6.1.4.1.22812.3.2009316.3:3"
 * meta.profile = "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense"
 * identifier
   * system = "urn:ietf:rfc:3986"

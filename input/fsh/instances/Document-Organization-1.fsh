@@ -2,6 +2,7 @@ Instance: Document-Organization-1
 InstanceOf: Organization
 Usage: #example
 Description: "Supporting example instance (Organization 1) referenced by the document profile examples."
+* meta.source = "urn:hl7ii:1.3.6.1.4.1.22812.3.2009316.3:3"
 * meta
   * versionId = "6"
   * lastUpdated = "2020-08-12T21:30:18.994+00:00"

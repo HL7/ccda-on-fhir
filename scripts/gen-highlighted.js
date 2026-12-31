@@ -258,6 +258,8 @@ const TRANSFORMS = {
   'boolean':       (c, f) => (c === 'true') === f,
   /** CDA id/@root OID vs FHIR identifier.system as urn:oid:<root>. */
   'oid-to-urn':    (c, f) => `urn:oid:${c}` === f,
+  /** CDA II root vs FHIR uri as urn:hl7ii:<root>[:<extension>]. */
+  'hl7ii-root':    (c, f) => typeof f === 'string' && f.startsWith(`urn:hl7ii:${c}`),
   /** CDA codeSystem OID vs FHIR system URI via the OID lookup table; OIDs not
    * in the registry fall back to the canonical urn:oid:<oid> form. */
   'oid-to-uri':    (c, f) => (OID2URI[c] !== undefined ? OID2URI[c] : `urn:oid:${c}`) === f,

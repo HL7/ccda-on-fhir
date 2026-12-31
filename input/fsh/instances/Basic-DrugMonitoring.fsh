@@ -2,6 +2,7 @@ Instance: Basic-DrugMonitoring
 InstanceOf: Basic
 Usage: #example
 Description: "Generic conversion (D-doc-7 residual rule: act -> Basic) of the Drug Monitoring Act nested in the albuterol Medication Activity (Myra v9). The flattened containment is recorded in the transform OperationOutcome; the unmapped-source extension carries the verbatim fragment."
+* meta.source = "urn:hl7ii:1.3.6.1.4.1.22812.3.2009316.3:3"
 * extension
   * url = "http://hl7.org/fhir/us/ccda/StructureDefinition/unmapped-source"
   * valueAttachment

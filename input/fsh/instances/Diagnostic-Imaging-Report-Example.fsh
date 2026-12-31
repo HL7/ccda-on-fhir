@@ -5,7 +5,7 @@ Description: "Example composition for the Diagnostic Imaging Report document pro
 * meta
   * versionId = "4"
   * lastUpdated = "2020-08-12T21:30:12.638+00:00"
-  * source = "#csn482LCsnDWyxbW"
+  * source = "urn:hl7ii:2.16.840.1.113883.4.6:1144221847"
   * profile = "http://hl7.org/fhir/us/ccda/StructureDefinition/Diagnostic-Imaging-Report"
 * language = #en-US
 * identifier

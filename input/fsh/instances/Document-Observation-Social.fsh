@@ -5,7 +5,7 @@ Description: "Supporting example instance (Observation Social) referenced by the
 * meta
   * versionId = "6"
   * lastUpdated = "2020-08-12T21:30:13.468+00:00"
-  * source = "#csn482LCsnDWyxbW"
+  * source = "urn:hl7ii:2.16.840.1.113883.4.6:1144221847"
   * profile = "http://hl7.org/fhir/us/core/StructureDefinition/us-core-smokingstatus"
 * status = #final
 * category = $observation-category#social-history "Social History"

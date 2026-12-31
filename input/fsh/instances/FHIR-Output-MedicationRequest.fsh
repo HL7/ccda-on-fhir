@@ -2,6 +2,7 @@ Instance: FHIR-Output-MedicationRequest
 InstanceOf: MedicationRequest
 Usage: #example
 Description: "FHIR resource produced by the CDA-to-FHIR mapping example for MedicationRequest. Faithful map of the Myra Jones (v8) albuterol/ipratropium Medication Activity (id cdbd33f0-...). NOTE: intent value is a placeholder pending MedMaps decisions (see decision log D-med-2)."
+* meta.source = "urn:hl7ii:1.3.6.1.4.1.22812.3.2009316.3:3"
 * meta.profile = "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest"
 * identifier
   * system = "urn:ietf:rfc:3986"

@@ -2,6 +2,7 @@ Instance: FHIR-Output-DiagnosticReport
 InstanceOf: DiagnosticReport
 Usage: #example
 Description: "FHIR resource produced by the CDA-to-FHIR mapping example for the Results organizer (Myra Jones v8 urinalysis battery). NOTE: issued is required by us-core-9 but has no source in this organizer (no author participation); value synthesized from effectiveTime/high — flagged for committee (see D-result-2)."
+* meta.source = "urn:hl7ii:1.3.6.1.4.1.22812.3.2009316.3:3"
 * meta.profile = "http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-lab"
 * identifier
   * system = "urn:oid:1.3.6.1.4.1.22812.20.1.1.4.5"

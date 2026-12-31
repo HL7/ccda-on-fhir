@@ -5,7 +5,7 @@ Description: "Supporting example instance (MedicationStatement) referenced by th
 * meta
   * versionId = "7"
   * lastUpdated = "2020-08-13T00:27:42.879+00:00"
-  * source = "#DEai5xNhh8KqJU2w"
+  * source = "urn:hl7ii:2.16.840.1.113883.4.6:1144221847"
 * status = #active
 * medicationCodeableConcept = $rxnorm#206765 "Prinivil 10 MG Oral Tablet"
   * text = "lisinopril oral 10 mg"

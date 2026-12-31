@@ -5,7 +5,7 @@ Description: "Example composition for the Operative Note document profile."
 * meta
   * versionId = "4"
   * lastUpdated = "2020-08-12T21:30:19.501+00:00"
-  * source = "#csn482LCsnDWyxbW"
+  * source = "urn:hl7ii:2.16.840.1.113883.4.6:1144221847"
   * profile = "http://hl7.org/fhir/us/ccda/StructureDefinition/Operative-Note"
 * language = #en-US
 * identifier
