@@ -168,6 +168,8 @@ pages:
           title: C-CDA to FHIR Allergies
         CF-assessments.md:
           title: C-CDA to FHIR Health Status Assessments
+        CF-assessmentplan.md:
+          title: C-CDA to FHIR Assessment & Plan
         CF-careteam.md:
           title: C-CDA to FHIR Care Team
         CF-coverage.md:

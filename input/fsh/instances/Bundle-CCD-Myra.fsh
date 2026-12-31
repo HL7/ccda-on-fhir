@@ -159,3 +159,6 @@ Description: "Complete FHIR document for the Myra Jones CCD: Composition-CCD-Myr
 * entry[+]
   * fullUrl = "http://example.org/fhir/Provenance/FHIR-Output-Provenance-Transform"
   * resource = FHIR-Output-Provenance-Transform
+* entry[+]
+  * fullUrl = "http://example.org/fhir/CarePlan/FHIR-Output-CarePlan"
+  * resource = FHIR-Output-CarePlan

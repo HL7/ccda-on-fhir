@@ -2160,6 +2160,24 @@
                     </entry>
                 </section>
             </component>
+                        <component>
+                <section>
+                    <templateId root="2.16.840.1.113883.10.20.22.2.8"/>
+                    <code code="51848-0" codeSystem="2.16.840.1.113883.6.1" displayName="Assessment note"/>
+                    <title>Assessment</title>
+                    <text>
+                        <paragraph>69-year-old woman seen for follow-up of chronic conditions.</paragraph>
+                        <list>
+                            <item>Asthma: symptom control improved on albuterol/ipratropium combination inhaler; continue current regimen and overdose precautions.</item>
+                            <item>Obesity: BMI 32.4; weight-loss goal in place. Encourage diet and activity; reassess at next visit.</item>
+                            <item>Food insecurity: screened at risk (Hunger Vital Sign); referred to food pantry program and goal of food security established.</item>
+                            <item>Tobacco use: current every day smoker; cessation counseling offered, patient contemplating.</item>
+                            <item>Pneumonia (2012): resolved; no residual findings on imaging.</item>
+                            <item>Preventive: influenza vaccination current; hepatitis B declined; fall risk low (Morse 25).</item>
+                        </list>
+                    </text>
+                </section>
+            </component>
             <component>
                 <section>
                     <templateId root="2.16.840.1.113883.10.20.22.2.10" extension="2014-06-09"/>
