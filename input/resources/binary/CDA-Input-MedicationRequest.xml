@@ -18,7 +18,7 @@
                             <doseQuantity value="1"/>
                             <maxDoseQuantity>
                                 <numerator value="6" unit="{spray}"/>
-                                <denominator value="1" unit="{day}"/>
+                                <denominator value="1" unit="d"/>
                             </maxDoseQuantity>
                             <administrationUnitCode code="C48501" codeSystem="2.16.840.1.113883.3.26.1.1" codeSystemName="National Cancer Institute (NCI) Thesaurus" displayName="Inhalation dosing unit"/>
                             <consumable>

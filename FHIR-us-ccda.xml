@@ -123,6 +123,7 @@
 <artifact id="PractitionerRole/Document-PractitionerRole" key="PractitionerRole-Document-PractitionerRole" name="Document-PractitionerRole"/>
 <artifact id="Procedure/Document-Procedure" key="Procedure-Document-Procedure" name="Document-Procedure"/>
 <artifact id="ServiceRequest/Document-ServiceRequest" key="ServiceRequest-Document-ServiceRequest" name="Document-ServiceRequest"/>
+<artifact id="Parameters/exp-params" key="Parameters-exp-params" name="Expansion Parameters (US SNOMED CT edition)"/>
 <artifact deprecated="true" id="Binary/FC-allergy" key="Binary-FC-allergy" name="FC-allergy"/>
 <artifact deprecated="true" id="AllergyIntolerance/FC-allergy" key="AllergyIntolerance-FC-allergy" name="FC-allergy-example"/>
 <artifact deprecated="true" id="Binary/FC-immunization" key="Binary-FC-immunization" name="FC-immunization"/>
