@@ -888,3 +888,7 @@ separate Plan of Treatment Section is not folded into CarePlan - its entries
 keep their own maps. Myra v9 gained a narrative-only Assessment section
 (every statement traces to existing content); demonstrated via
 FHIR-Output-CarePlan and the CF-assessmentplan pair.
+
+D-ap-1 amendment (2026-12-31): .description dropped - no CDA source; the
+narrative is the only payload. Example row pairs narrative to narrative,
+presence-checked.
