@@ -18,7 +18,7 @@ rows:
     fhir: FHIR-Output-Encounter.type[0].coding[0].system
     transform: oid-to-uri
   - cda: code/@displayName
-    fhir: FHIR-Output-Encounter.type[0].coding[0].display
+    fhir: FHIR-Output-Encounter.type[0].text
     transform: display
   - cda: effectiveTime/@value
     fhir: FHIR-Output-Encounter.period.start
