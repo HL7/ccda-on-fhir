@@ -2,7 +2,7 @@
 	<blockquote class="stu-note">
 <p>This release completes the mapping of C-CDA to US Core 3.1.1 as scoped by USCDI 3, as well as the 
 construction of the document header and bundle.</p>
-<p>For background on the history of this IG as a document profiling effort, see the question in 
-Known Issues<a href="history.html">History</a> section.</p>
+<p>All content is under review. New content includes the document and header design and entries identified in the <a href="uscdi.html">USCDI crosswalk</a>.</p>
+<p>Please see the <a href="history.html">Known Issues</a> page.</p>
 	</blockquote>
 </div>
